@@ -1,0 +1,23 @@
+{
+  "name": "industry-bar-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "start": "astro dev",
+    "prebuild": "node scripts/sync-sheets.mjs",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview --host 0.0.0.0",
+    "check": "astro check",
+    "test:content": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.5",
+    "typescript": "^5.8.3"
+  },
+  "engines": { "node": ">=20.11" }
+}

@@ -1,0 +1,52 @@
+name: Build and deploy Industry Bar TEST
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [industry-bar-sheet-updated]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve GitHub Pages URL and base path
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          echo "SITE_URL=https://${GITHUB_REPOSITORY_OWNER}.github.io" >> "$GITHUB_ENV"
+          if [ "$REPO_NAME" = "${GITHUB_REPOSITORY_OWNER}.github.io" ]; then
+            echo "BASE_PATH=/" >> "$GITHUB_ENV"
+          else
+            echo "BASE_PATH=/$REPO_NAME/" >> "$GITHUB_ENV"
+          fi
+      - name: Install packages
+        run: npm install --no-audit --no-fund
+      - name: Test sheet parser
+        run: npm run test:content
+      - name: Build TEST website
+        env:
+          SITE_MODE: preview
+          PUBLIC_ALLOW_INDEXING: 'false'
+          MENU_CSV_URL: ${{ secrets.MENU_CSV_URL }}
+          EVENTS_CSV_URL: ${{ secrets.EVENTS_CSV_URL }}
+          FOOD_CSV_URL: ${{ secrets.FOOD_CSV_URL }}
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

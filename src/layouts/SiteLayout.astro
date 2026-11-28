@@ -1,0 +1,57 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, urlPath, isPreview } from '../lib/site.js';
+import '../styles/global.css';
+
+const {
+  title = 'Industry Bar | Cocktails & Good Company in Downtown Evansville',
+  description = site.description,
+  image = urlPath('og.jpg'),
+  schema = null,
+} = Astro.props;
+const canonical = Astro.url.href;
+const socialImage = new URL(image, Astro.site || Astro.url.origin).href;
+const noIndex = isPreview();
+const organizationSchema = {
+  '@context': 'https://schema.org', '@type': 'BarOrPub',
+  name: 'Industry Bar',
+  url: new URL(urlPath('/'), Astro.site || Astro.url.origin).href,
+  image: socialImage,
+  description: site.description,
+  address: { '@type': 'PostalAddress', ...site.address },
+};
+const jsonLd = [organizationSchema, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B172E" />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={urlPath('icons/favicon.png')} />
+    <link rel="apple-touch-icon" href={urlPath('icons/apple-touch-icon.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Industry Bar" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {noIndex && <div class="preview-strip"><span aria-hidden="true">◉</span> Design preview — details and menu are being finalized</div>}
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>import '../scripts/site.ts';</script>
+  </body>
+</html>

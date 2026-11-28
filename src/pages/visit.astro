@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { site } from '../lib/site.js';
+import Photo from '../components/Photo.astro';
+const maps = 'https://www.google.com/maps/search/?api=1&query=Industry%20Bar%2C%20101%20SE%201st%20St%2C%20Evansville%2C%20IN%2047708';
+const mapEmbed = 'https://maps.google.com/maps?q=101%20SE%201st%20St%2C%20Evansville%2C%20IN%2047708&t=&z=16&ie=UTF8&iwloc=&output=embed';
+---
+<SiteLayout title="Visit Industry Bar | Address & Directions in Evansville" description="Find Industry Bar at 101 SE 1st St in downtown Evansville, Indiana. Get directions and plan your visit.">
+  <section class="page-intro section-ivory"><div class="container page-intro-grid"><div><div class="eyebrow"><span class="eyebrow-line"></span> Come on in</div><h1>Find us <em>downtown.</em></h1><p>Your spot for cocktails, games, and good company in Evansville.</p><a class="button button-navy" href={maps} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a></div><Photo slug="pool-friends" alt="Guests enjoying their evening at Industry Bar" loading="eager" sizes="(max-width: 800px) 100vw, 42vw" /></div></section>
+  <section class="section-pad section-ivory visit-section"><div class="container visit-grid">
+    <div class="visit-information"><div class="eyebrow"><span class="eyebrow-line"></span> The details</div><h2>We'll save<br/><em>you a seat.</em></h2>
+      <div class="visit-detail"><span>Address</span><strong>{site.address.streetAddress}<br />{site.address.addressLocality}, {site.address.addressRegion} {site.address.postalCode}</strong></div>
+      <div class="visit-detail"><span>Hours</span><strong>Hours being confirmed</strong><small>Please check the bar's current updates before making a special trip.</small></div>
+      <div class="visit-detail"><span>Parking</span><strong>Parking guidance coming soon</strong></div>
+      <div class="visit-detail"><span>Keep in touch</span><a href={site.facebook} target="_blank" rel="noopener noreferrer">Industry Bar on Facebook ↗</a></div>
+    </div>
+    <div class="visit-map"><div id="map-frame" class="map-frame"><div class="map-placeholder"><div class="map-grid" aria-hidden="true"></div><div class="map-needle" aria-hidden="true">⌖</div><span>101 SE 1st St<br/>Evansville, IN</span></div></div><button type="button" id="load-map" data-map-src={mapEmbed} class="map-load">Load interactive map <span aria-hidden="true">↗</span></button><p class="map-footnote">Map loads from Google only when requested.</p></div>
+  </div></section>
+</SiteLayout>

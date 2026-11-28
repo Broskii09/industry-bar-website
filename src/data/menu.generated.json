@@ -1,0 +1,10 @@
+{
+  "source": "demo",
+  "generatedAt": null,
+  "items": [
+    {"id":"demo-01","name":"Example: Citrus & Soda","category":"Refreshing","ingredients":"Sample: citrus, soda, fresh herbs","description":"This is demonstration content, not an actual Industry Bar menu item.","price":null,"image":"cocktail-citrus","featured":true,"published":true},
+    {"id":"demo-02","name":"Example: Spirit-Forward","category":"Spirit-forward","ingredients":"Sample: whiskey, bitters, orange","description":"Replace with a verified seasonal cocktail from your shared sheet.","price":null,"image":"cocktail-red","featured":true,"published":true},
+    {"id":"demo-03","name":"Example: Seasonal Coupe","category":"Seasonal","ingredients":"Sample: botanical spirit, citrus, foam","description":"A temporary card to test the searchable menu experience.","price":null,"image":"cocktail-coupe","featured":true,"published":true},
+    {"id":"demo-04","name":"Example: Ginger & Lime","category":"Refreshing","ingredients":"Sample: ginger, lime, sparkling mixer","description":"A layout demonstration; availability is not implied.","price":null,"image":"cocktail-copper","featured":false,"published":true}
+  ]
+}

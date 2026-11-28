@@ -1,0 +1,16 @@
+{
+  "businessName": "Industry Bar",
+  "address": {
+    "streetAddress": "101 SE 1st St",
+    "addressLocality": "Evansville",
+    "addressRegion": "IN",
+    "postalCode": "47708",
+    "addressCountry": "US"
+  },
+  "phone": null,
+  "hours": null,
+  "parking": null,
+  "facebook": "https://www.facebook.com/share/1CQVo4jgzx/",
+  "instagram": null,
+  "description": "Cocktails, pool, darts, and games in downtown Evansville, Indiana."
+}

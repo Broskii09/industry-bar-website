@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Photo from '../components/Photo.astro';
+import { urlPath } from '../lib/site.js';
+const photos = [
+  ['group-toast','Friends raising drinks together','wide'],
+  ['cocktail-coupe','A cocktail in a coupe glass',''],
+  ['pool-friends','Friends smiling at the pool table',''],
+  ['darts-throw','A guest playing darts',''],
+  ['cocktail-red','A red cocktail on the bar',''],
+  ['pool-action','Lining up a shot at the pool table','wide'],
+  ['team-bar','People gathered at the bar',''],
+  ['cocktail-citrus','A citrus cocktail',''],
+  ['pool-detail','Billiard balls on blue pool-table felt',''],
+  ['bar-social','People seated at the bar',''],
+  ['cocktail-copper','A drink in a copper mug',''],
+  ['darts-wide','Guests playing darts',''],
+  ['cheers-detail','Drinks raised together',''],
+  ['pool-together','A shared pool-table moment',''],
+];
+---
+<SiteLayout title="Photo Gallery | Industry Bar, Evansville" description="A look inside Industry Bar in downtown Evansville: cocktails, pool, darts, and the people who make the atmosphere.">
+  <section class="gallery-title-block section-ivory"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> The gallery</div><h1>Life looks <em>good</em><br/>from here.</h1><p>Cocktails, friends, and a few very good nights.</p></div></section>
+  <section class="section-pad section-ivory gallery-section"><div class="container gallery-mosaic">{photos.map(([slug, alt, shape], index) => <button type="button" class={`gallery-tile ${shape==='wide'?'gallery-wide':''}`} data-gallery-src={urlPath(`images/${slug}.jpg`)} data-gallery-alt={alt} aria-label={`View photo ${index + 1}: ${alt}`}><Photo slug={slug} alt={alt} sizes="(max-width: 800px) 90vw, 35vw" /><span class="gallery-expand" aria-hidden="true">↗</span></button>)}</div></section>
+  <dialog id="gallery-dialog" class="gallery-dialog" aria-label="Enlarged gallery photograph"><button type="button" data-dialog-close aria-label="Close photograph" class="dialog-close">✕</button><img alt="" width="1200" height="800"/><p data-dialog-caption></p></dialog>
+  <section class="visit-band section-ochre"><div class="container visit-band-inner"><div><p class="eyebrow">See it for yourself</p><h2>Better <em>in person.</em></h2></div><a href={urlPath('visit/')} class="button button-navy">Plan your visit <span aria-hidden="true">↗</span></a></div></section>
+</SiteLayout>

@@ -1,0 +1,29 @@
+---
+import { urlPath } from '../lib/site.js';
+const {
+  slug,
+  alt,
+  className = '',
+  sizes = '(max-width: 800px) 100vw, 50vw',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  width = 1200,
+  height = 800
+} = Astro.props;
+---
+<picture class={`photo ${className}`}>
+  <source
+    type="image/webp"
+    srcset={`${urlPath(`images/${slug}-640.webp`)} 640w, ${urlPath(`images/${slug}-1280.webp`)} 1280w`}
+    sizes={sizes}
+  />
+  <img
+    src={urlPath(`images/${slug}.jpg`)}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+  />
+</picture>

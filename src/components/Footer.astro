@@ -1,0 +1,18 @@
+---
+import { urlPath, site } from '../lib/site.js';
+---
+<footer class="site-footer section-dark">
+  <div class="container footer-grid">
+    <div class="footer-signature">
+      <div class="eyebrow light">The good nights start here</div>
+      <p>See you<br /><em>around.</em></p>
+      <a class="button button-ochre" href={urlPath('menu/')}>Explore the menu <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-end">
+      <img class="footer-mascot" src={urlPath('brand/logo-mascot.svg')} width="124" height="137" alt="" loading="lazy" />
+      <div class="footer-address">{site.address.streetAddress}<br />{site.address.addressLocality}, {site.address.addressRegion} {site.address.postalCode}</div>
+      <div class="footer-links"><a href={urlPath('visit/')}>Directions</a><a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href={urlPath('about/')}>Our story</a></div>
+    </div>
+  </div>
+  <div class="container footnote"><span>© {new Date().getFullYear()} Industry Bar</span><span>Downtown Evansville, Indiana</span><a href="#site-top">Back to top ↑</a></div>
+</footer>

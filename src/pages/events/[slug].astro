@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { eventDate, urlPath } from '../../lib/site.js';
+import data from '../../data/events.generated.json';
+export function getStaticPaths() {
+  return data.items.filter(e => e.published).map(event => ({ params: { slug: event.slug }, props: { event } }));
+}
+const { event } = Astro.props;
+const past = new Date(event.end_at || event.start_at) < new Date();
+const schema = {
+  '@context':'https://schema.org', '@type':'Event', name:event.title,
+  startDate:event.start_at, endDate:event.end_at || undefined,
+  description:event.description,
+  eventStatus:'https://schema.org/EventScheduled',
+  location:{'@type':'Place', name:'Industry Bar', address:{'@type':'PostalAddress',streetAddress:'101 SE 1st St',addressLocality:'Evansville',addressRegion:'IN',postalCode:'47708',addressCountry:'US'}}
+};
+---
+<SiteLayout title={`${event.title} | Industry Bar Events`} description={event.description} schema={schema}>
+  <section class="page-intro section-ivory event-detail"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> Industry Bar event {past?'archive':'calendar'}</div><h1>{event.title}</h1><p>{eventDate(event.start_at)}</p>{past && <p class="content-notice">This event has already taken place.</p>}<p>{event.description}</p><a class="button button-navy" href={urlPath('/visit/')}>Location and directions <span aria-hidden="true">↗</span></a></div></section>
+</SiteLayout>

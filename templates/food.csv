@@ -1,0 +1,2 @@
+id,name,category,description,price,published
+sample-snack,Example item,Snacks,Optional only if confirmed,,FALSE

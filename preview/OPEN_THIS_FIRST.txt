@@ -1,0 +1,9 @@
+INDUSTRY BAR WEBSITE — STATIC DESIGN PREVIEW
+
+Open index.html in a desktop browser to start. Use top navigation to visit:
+- Cocktails (includes sample searchable menu)
+- Our Story
+- Gallery (click images for full-size dialog)
+- Visit (Google Map loads only if clicked)
+
+This is a design preview, not the canonical Astro build. Actual content is explicitly labeled sample where applicable. Source lives in the project src/ folder.
