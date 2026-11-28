@@ -57,7 +57,7 @@ h2{font-size:clamp(3.2rem,5.4vw,6.65rem)}
 .preview-strip{background:#d6b36e;color:var(--navy);font-size:.68rem;text-align:center;padding:7px 12px;letter-spacing:.09em;font-weight:700}
 .preview-strip span{font-size:1rem;margin-right:8px}
 /* Navigation */
-.site-header{position:relative;z-index:30;background:var(--almond);border-bottom:1px solid var(--border)}
+.site-header{position:sticky;top:0;z-index:30;background:var(--almond);border-bottom:1px solid var(--border)}
 .header-inner{min-height:96px;display:grid;grid-template-columns:180px 1fr 140px;gap:26px;align-items:center}
 .brand-lockup{display:block;width:154px}
 .brand-lockup img{width:154px;height:auto;max-height:75px;object-fit:contain}
