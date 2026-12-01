@@ -1,0 +1,61 @@
+---
+import Photo from './Photo.astro';
+import { stackPosition } from '../lib/hero-carousel.js';
+
+const photos = [
+  { slug: 'cocktail-coupe', title: 'At the bar', alt: 'A creamy cocktail served in a coupe glass on the bar' },
+  { slug: 'pool-action', title: 'Take your shot', alt: 'A guest lining up a shot over the blue pool table' },
+  { slug: 'group-toast', title: 'Good company', alt: 'Friends raising glasses together at Industry Bar' },
+  { slug: 'cocktail-red', title: 'A good pour', alt: 'A deep red cocktail garnished with citrus peel and a cherry' },
+  { slug: 'darts-throw', title: 'Game on', alt: 'A guest aiming at the dartboard at Industry Bar' },
+  { slug: 'pool-friends', title: 'Stay awhile', alt: 'Friends laughing together around the pool table' },
+];
+---
+<div
+  class="hero-art hero-carousel"
+  data-hero-carousel
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Industry Bar photos. Swipe left or right to shuffle."
+  tabindex="0"
+>
+  <div class="hero-carousel-stage" data-hero-stage>
+    {photos.map((photo, index) => (
+      <button
+        type="button"
+        class="hero-carousel-card"
+        data-hero-card
+        data-index={index}
+        data-photo-label={photo.title}
+        data-photo-slug={photo.slug}
+        data-position={stackPosition(index, 0, photos.length)}
+        aria-label={'Show ' + photo.title + ' photo'}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+        aria-hidden={stackPosition(index, 0, photos.length) === 'far' ? 'true' : 'false'}
+        tabindex={index === 0 || index === 1 || index === photos.length - 1 ? 0 : -1}
+      >
+        <Photo
+          slug={photo.slug}
+          alt={photo.alt}
+          loading={index < 2 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'auto'}
+          sizes="(max-width: 820px) 80vw, 38vw"
+        />
+      </button>
+    ))}
+    <div class="hero-carousel-stamp" aria-hidden="true"><span>SWIPE TO<br />EXPLORE</span><b>↗</b></div>
+    <span class="hero-rotated-label" aria-hidden="true">Good nights, different angles</span>
+  </div>
+  <div class="hero-carousel-controls">
+    <button class="hero-carousel-arrow" type="button" data-hero-prev aria-label="Previous photo"><span aria-hidden="true">←</span></button>
+    <div class="hero-carousel-status">
+      <span class="hero-carousel-count" data-hero-count aria-live="polite" aria-atomic="true">01 / 06</span>
+      <span class="hero-carousel-caption" data-hero-caption>At the bar</span>
+    </div>
+    <button class="hero-carousel-arrow" type="button" data-hero-next aria-label="Next photo"><span aria-hidden="true">→</span></button>
+    <span class="hero-carousel-hint" aria-hidden="true">Swipe, drag or tap a photo</span>
+  </div>
+</div>
+<script>
+  import '../scripts/hero-carousel.ts';
+</script>

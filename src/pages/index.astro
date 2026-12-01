@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Photo from '../components/Photo.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
 import menu from '../data/menu.generated.json';
 import eventsData from '../data/events.generated.json';
 import { urlPath, upcomingEvents, eventDate } from '../lib/site.js';
@@ -22,12 +23,7 @@ const demo = menu.source === 'demo';
         </div>
         <div class="hero-bottom"><span class="tiny-number">01 / 05</span><span>101 SE 1st St · Evansville</span></div>
       </div>
-      <div class="hero-art">
-        <div class="hero-main-photo"><Photo slug="cocktail-coupe" alt="A cocktail served in a coupe glass on the bar" loading="eager" fetchpriority="high" sizes="(max-width: 800px) 82vw, 36vw" /></div>
-        <div class="hero-side-photo"><Photo slug="pool-action" alt="A guest lining up a shot at the pool table" loading="eager" sizes="(max-width: 800px) 42vw, 18vw" /></div>
-        <div class="hero-rotated-label" aria-hidden="true">A good night, your way</div>
-        <div class="hero-stamp" aria-hidden="true"><span>INDUSTRY<br/>BAR</span><b>↗</b></div>
-      </div>
+      <HeroCarousel />
     </div>
   </section>
 
