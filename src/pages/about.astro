@@ -3,8 +3,33 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Photo from '../components/Photo.astro';
 import { urlPath } from '../lib/site.js';
 ---
-<SiteLayout title="Our Story | Industry Bar, Downtown Evansville" description="Get to know Industry Bar, a downtown Evansville gathering place for cocktails, conversation, games, and the hospitality community.">
+<SiteLayout title="Our Story | Industry Bar, Downtown Evansville" description="Discover the story of Industry Bar, opened in October 2024 in Evansville’s historic McCurdy building, and meet its owners, Ally and Zane.">
   <section class="page-intro section-ivory"><div class="container page-intro-grid"><div><div class="eyebrow"><span class="eyebrow-line"></span> Our story</div><h1>Built around<br/><em>the people.</em></h1><p>A place to pull up a chair, catch up, and make another night worth remembering.</p></div><Photo slug="team-bar" alt="People gathered together at the Industry Bar counter" loading="eager" sizes="(max-width: 800px) 100vw, 42vw" /></div></section>
-  <section class="section-pad section-dark story-section"><div class="container story-grid"><div><p class="eyebrow light">Why we're here</p><h2>From the industry.<br/><em>For the community.</em></h2></div><div class="story-paragraph"><p>Industry Bar has roots in the people who know hospitality firsthand. Its downtown setting brings together good drinks and the simple pleasure of spending time with people you like.</p><p>Pull up to the bar, settle into a conversation, or challenge somebody to a game. The atmosphere is part of the experience.</p><p class="fine-print">Full founder history and dates will be added after owner approval.</p></div></div></section>
+  <section class="section-pad section-dark story-section" aria-labelledby="industry-story-heading">
+    <div class="container story-grid">
+      <div>
+        <p class="eyebrow light">About Industry Bar</p>
+        <h2 id="industry-story-heading">From the industry.<br/><em>For the community.</em></h2>
+      </div>
+      <div class="story-paragraph">
+        <p>Industry Bar opened in October 2024 on the first floor of the historic McCurdy building in downtown Evansville. Before Industry Bar, the space was home to Myriad Brewing, which is now located in Newburgh, Indiana.</p>
+        <p>Owners Ally and Zane wanted to create a downtown gathering place with after-work vibes that could carry on until 3:00 a.m. Their vision was a place to unwind late into the night without the atmosphere of a nightclub.</p>
+        <p>In May 2024, Myriad owners Jamie and Jason Elliot told Ally, who worked for them at the time, about their plans to focus on the Newburgh location. Ally and her partner, Zane, recognized the opportunity to bring their dream business to life.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section-pad section-ivory owners-section" aria-labelledby="owners-heading">
+    <div class="container story-grid">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> About the owners</p>
+        <h2 id="owners-heading">Meet Ally<br/><em>&amp; Zane.</em></h2>
+      </div>
+      <div class="story-paragraph">
+        <p>Ally and Zane met in 2020 and began working toward their dream bar in 2024. Both started in the food service industry at just sixteen years old, and between them they've done nearly every job: bussing tables, working in kitchens, making deliveries, serving guests, and bartending.</p>
+        <p>Their passion for creating fun, welcoming experiences inspired them to build a place that reflected their own vision of a great night out in Evansville.</p>
+        <p>When the opportunity to open Industry Bar arose, they worked alongside Ally's former bosses at Myriad, Jason and Jamie Elliot, and many others to make that vision a reality. Today, you'll find Ally and Zane working at Industry Bar or supporting other local downtown businesses.</p>
+      </div>
+    </div>
+  </section>
   <section class="section-pad section-ivory"><div class="container"><div class="section-heading-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> A place to unwind</div><h2>Make yourself <em>at home.</em></h2></div><a class="text-link" href={urlPath('gallery/')}>See the space <span aria-hidden="true">↗</span></a></div><div class="about-photo-pair"><Photo slug="pool-together" alt="Friends enjoying a game of pool" sizes="(max-width: 800px) 100vw, 55vw" /><Photo slug="darts-wide" alt="Dart machines and people playing" sizes="(max-width: 800px) 100vw, 38vw" /></div></div></section>
 </SiteLayout>
