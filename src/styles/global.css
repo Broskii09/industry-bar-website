@@ -198,6 +198,10 @@ h2{font-size:clamp(3.2rem,5.4vw,6.65rem)}
 .owners-section h2 em{color:var(--ochre)}
 .owners-section .story-paragraph{color:#435066}
 .owners-section .story-paragraph p:last-child{margin-bottom:0}
+.owners-portrait{margin:32px 0 0;width:100%;aspect-ratio:1;box-shadow:14px 14px 0 var(--ochre);overflow:hidden;background:#ccb19d}
+.owners-portrait picture,.owners-portrait img{display:block;width:100%;height:100%}
+.owners-portrait img{object-fit:cover;object-position:center}
+@media(max-width:560px){.owners-portrait{margin-top:26px;box-shadow:9px 9px 0 var(--ochre)}}
 .about-photo-pair{display:grid;grid-template-columns:1.35fr .75fr;gap:22px;height:520px}
 /* Gallery */
 .gallery-title-block{padding:80px 0 30px}
