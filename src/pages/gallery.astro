@@ -19,9 +19,9 @@ const photos = [
   ['pool-together','A shared pool-table moment',''],
 ];
 ---
-<SiteLayout title="Photo Gallery | Industry Bar, Evansville" description="A look inside Industry Bar in downtown Evansville: cocktails, pool, darts, and the people who make the atmosphere.">
-  <section class="gallery-title-block section-ivory"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> The gallery</div><h1>Life looks <em>good</em><br/>from here.</h1><p>Cocktails, friends, and a few very good nights.</p></div></section>
+<SiteLayout title="Photos | Industry Bar in Downtown Evansville" description="See photos from Industry Bar in Evansville, including cocktails, pool, darts, and the people who spend their nights here.">
+  <section class="gallery-title-block section-ivory"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> Inside Industry</div><h1>Take a <em>look around.</em></h1><p>From the pool table to the bar, here's a little of what goes on at Industry.</p></div></section>
   <section class="section-pad section-ivory gallery-section"><div class="container gallery-mosaic">{photos.map(([slug, alt, shape], index) => <button type="button" class={`gallery-tile ${shape==='wide'?'gallery-wide':''}`} data-gallery-src={urlPath(`images/${slug}.jpg`)} data-gallery-alt={alt} aria-label={`View photo ${index + 1}: ${alt}`}><Photo slug={slug} alt={alt} sizes="(max-width: 800px) 90vw, 35vw" /><span class="gallery-expand" aria-hidden="true">↗</span></button>)}</div></section>
   <dialog id="gallery-dialog" class="gallery-dialog" aria-label="Enlarged gallery photograph"><button type="button" data-dialog-close aria-label="Close photograph" class="dialog-close">✕</button><img alt="" width="1200" height="800"/><p data-dialog-caption></p></dialog>
-  <section class="visit-band section-ochre"><div class="container visit-band-inner"><div><p class="eyebrow">See it for yourself</p><h2>Better <em>in person.</em></h2></div><a href={urlPath('visit/')} class="button button-navy">Plan your visit <span aria-hidden="true">↗</span></a></div></section>
+  <section class="visit-band section-ochre gallery-visit-band"><div class="container visit-band-inner"><div><p class="eyebrow">Come through</p><h2>Photos only tell<br/><em>half of it.</em></h2></div><a href={urlPath('visit/')} class="button button-navy">Find us <span aria-hidden="true">↗</span></a></div></section>
 </SiteLayout>
