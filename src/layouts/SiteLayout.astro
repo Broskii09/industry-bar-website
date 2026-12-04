@@ -5,7 +5,7 @@ import { site, urlPath, isPreview } from '../lib/site.js';
 import '../styles/global.css';
 
 const {
-  title = 'Industry Bar | Cocktails & Good Company in Downtown Evansville',
+  title = 'Industry Bar | Cocktails, Pool & Darts in Evansville, IN',
   description = site.description,
   image = urlPath('og.jpg'),
   schema = null,
@@ -48,7 +48,7 @@ const jsonLd = [organizationSchema, ...(schema ? (Array.isArray(schema) ? schema
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {noIndex && <div class="preview-strip"><span aria-hidden="true">◉</span> Design preview — details and menu are being finalized</div>}
+    {noIndex && <div class="preview-strip"><span aria-hidden="true">◉</span> Test site — content still being finalized</div>}
     <Header />
     <main id="main"><slot /></main>
     <Footer />
