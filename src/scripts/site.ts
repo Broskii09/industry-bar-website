@@ -35,7 +35,7 @@ function refreshMenu() {
     card.hidden = !visible;
     if (visible) shown++;
   }
-  if (resultCount) resultCount.textContent = `${shown} ${shown === 1 ? 'drink' : 'drinks'} shown`;
+  if (resultCount) resultCount.textContent = `Showing ${shown} ${shown === 1 ? 'cocktail' : 'cocktails'}`;
   if (emptyState) emptyState.hidden = shown > 0 || cards.length === 0;
 }
 search?.addEventListener('input', refreshMenu);
