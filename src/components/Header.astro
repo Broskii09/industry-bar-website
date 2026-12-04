@@ -1,7 +1,7 @@
 ---
 import { urlPath } from '../lib/site.js';
 const links = [
-  ['/', 'Home'], ['/menu/', 'Cocktails'], ['/about/', 'Our story'], ['/gallery/', 'Gallery'], ['/visit/', 'Visit']
+  ['/', 'Home'], ['/menu/', 'Menu'], ['/about/', 'Our Story'], ['/gallery/', 'Gallery'], ['/visit/', 'Visit']
 ];
 const current = Astro.url.pathname;
 ---
@@ -14,7 +14,7 @@ const current = Astro.url.pathname;
       {links.map(([href, label]) => <a href={urlPath(href)} aria-current={current === urlPath(href) ? 'page' : undefined}>{label}</a>)}
     </nav>
     <div class="header-actions">
-      <a class="header-visit" href={urlPath('/visit/')}>Find us <span aria-hidden="true">↗</span></a>
+      <a class="header-visit" href={urlPath('/visit/')}>Directions <span aria-hidden="true">↗</span></a>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span><span></span>
       </button>
