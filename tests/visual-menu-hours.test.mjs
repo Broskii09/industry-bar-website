@@ -14,7 +14,7 @@ test('demo homepage shows photography without rendering fictional cocktail names
   assert.match(home, /featured-gallery/);
   assert.match(home, /featured\.map\(\(item, index\)/);
   assert.match(home, /not an available drink list/);
-  assert.match(home, /\} : <div class="featured-grid">/);
+  assert.match(home, /<\/> : <div class="featured-grid">/);
 });
 
 test('demo menu hides item search and maintains the real Google Sheets menu path', () => {
