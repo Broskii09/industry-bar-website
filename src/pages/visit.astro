@@ -11,7 +11,14 @@ const mapEmbed = 'https://maps.google.com/maps?q=Industry%20Bar%2C%20101%20SE%20
   <section class="section-pad section-ivory visit-section"><div class="container visit-grid">
     <div class="visit-information"><div class="eyebrow"><span class="eyebrow-line"></span> Before you head over</div><h2>Plan <em>your visit.</em></h2>
       <div class="visit-detail"><span>Address</span><strong>{site.address.streetAddress}<br />{site.address.addressLocality}, {site.address.addressRegion} {site.address.postalCode}</strong></div>
-      <div class="visit-detail"><span>Hours</span><div class="visit-hours"><strong>See current hours on Google</strong><p>For today's opening hours and holiday updates, check Industry Bar's Google Business Profile.</p><a class="hours-link" href="https://maps.app.goo.gl/j4dMSNQJsBLusHBMA" target="_blank" rel="noopener noreferrer">View hours on Google Maps <span aria-hidden="true">↗</span></a></div></div>
+      <div class="visit-detail"><span>Hours</span><div class="visit-hours">
+        <strong>Weekly hours</strong>
+        <dl class="hours-list">
+          {site.hours.map(({day, open, close}) => <div class="hours-list-row"><dt>{day}</dt><dd>{open} – {close}<span class="sr-only"> the following day</span></dd></div>)}
+        </dl>
+        <p class="hours-note">Closing times are after midnight. Holiday and special-event hours may vary.</p>
+        <a class="hours-link" href={site.hoursUrl} target="_blank" rel="noopener noreferrer">Check special hours on Google Maps <span aria-hidden="true">↗</span></a>
+      </div></div>
       <div class="visit-detail"><span>Parking</span><strong>Parking information coming soon</strong></div>
       <div class="visit-detail"><span>Updates</span><FacebookLink label="Industry Bar on Facebook" /></div>
     </div>
