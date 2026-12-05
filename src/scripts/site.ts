@@ -66,21 +66,6 @@ document.querySelectorAll<HTMLButtonElement>('[data-gallery-src]').forEach(butto
 modal?.querySelector<HTMLButtonElement>('[data-dialog-close]')?.addEventListener('click', () => modal.close());
 modal?.addEventListener('click', event => { if (event.target === modal) modal.close(); });
 
-const mapButton = document.querySelector<HTMLButtonElement>('#load-map');
-mapButton?.addEventListener('click', () => {
-  const url = mapButton.dataset.mapSrc;
-  const frameBox = document.querySelector<HTMLElement>('#map-frame');
-  if (!url || !frameBox) return;
-  const frame = document.createElement('iframe');
-  frame.title = 'Map showing Industry Bar in downtown Evansville';
-  frame.loading = 'lazy';
-  frame.referrerPolicy = 'no-referrer-when-downgrade';
-  frame.src = url;
-  frame.setAttribute('allowfullscreen','');
-  frameBox.replaceChildren(frame);
-  mapButton.remove();
-});
-
 // Prevent a just-expired event from lingering between successful static rebuilds.
 const eventSection = document.querySelector<HTMLElement>('#upcoming-events');
 if (eventSection) {
