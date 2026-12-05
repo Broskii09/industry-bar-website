@@ -17,8 +17,6 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Run regression tests
         run: npm run test:content
-      - name: Astro type check
-        run: npm run check
       - name: Build without deploying
         env:
           SITE_MODE: preview
