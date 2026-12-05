@@ -1,0 +1,25 @@
+name: Validate visual-menu-hours review (no deployment)
+on:
+  push:
+    branches: [review/visual-menu-hours-dec2026]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Regression tests
+        run: npm run test:content
+      - name: Compile without deployment
+        env:
+          SITE_MODE: preview
+          PUBLIC_ALLOW_INDEXING: 'false'
+          SITE_URL: https://broskii09.github.io
+          BASE_PATH: /industry-bar-website/
+        run: npm run build
