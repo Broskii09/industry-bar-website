@@ -35,9 +35,11 @@ test('Google Business Profile is the hours destination and embedded map remains'
   const site = JSON.parse(read('src/data/site.json'));
   assert.equal(site.hoursUrl, 'https://maps.app.goo.gl/j4dMSNQJsBLusHBMA');
   assert.equal(site.hours.length, 7);
-  assert.deepEqual(site.hours[0], {day:'Monday',open:'4:00 PM',close:'1:30 AM'});
-  assert.deepEqual(site.hours[4], {day:'Friday',open:'2:00 PM',close:'2:30 AM'});
-  assert.deepEqual(site.hours[6], {day:'Sunday',open:'2:00 PM',close:'1:30 AM'});
+  assert.deepEqual(site.hours[0], {day:'Monday',open:'4:00 PM',close:'3:00 AM'});
+  assert.deepEqual(site.hours[4], {day:'Friday',open:'2:00 PM',close:'3:00 AM'});
+  assert.deepEqual(site.hours[6], {day:'Sunday',open:'2:00 PM',close:'3:00 AM'});
+  assert.ok(site.hours.every((row) => row.close === '3:00 AM'));
+  assert.deepEqual(site.hours.map((row) => row.open), ['4:00 PM','4:00 PM','4:00 PM','4:00 PM','2:00 PM','2:00 PM','2:00 PM']);
   assert.match(visit, /site\.hours\.map/);
   assert.match(visit, /Weekly hours/);
   assert.match(visit, /Check special hours on Google Maps/);
