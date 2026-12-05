@@ -13,9 +13,13 @@ const food = foodData.items.filter(item=>item.published);
   <section class="page-intro section-ivory"><div class="container page-intro-grid"><div><div class="eyebrow"><span class="eyebrow-line"></span> The cocktail menu</div><h1>What'll <em>it be?</em></h1><p>Browse cocktails and rotating selections. Looking for something specific? Search by drink name or ingredient.</p></div><Photo slug="cocktail-red" alt="A cocktail on the bar" loading="eager" sizes="(max-width: 800px) 100vw, 42vw" /></div></section>
   <section class="section-pad section-ivory menu-section">
     <div class="container">
-      {demo && <div class="demo-banner" role="note"><strong>Menu preview — not our current cocktail list.</strong><span>These sample entries are here to demonstrate the website. Actual selections and prices are still being confirmed.</span></div>}
+      {demo && <div class="demo-banner" role="note"><strong>Our online cocktail menu is being updated.</strong><span>Current selections and prices have not been confirmed for the website. Ask your bartender what's available when you visit.</span></div>}
       <div class="section-heading-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> Browse the menu</div><h2>Cocktails <em>& drinks.</em></h2></div><span class="menu-subtext">Selections change. Ask your bartender what's available tonight.</span></div>
-      {drinks.length > 0 ? <>
+      {demo ? <div class="menu-photo-preview" aria-label="Photos from Industry Bar, not an itemized menu">
+        <Photo slug="cocktail-red" alt="Cocktail at the bar" sizes="(max-width: 800px) 100vw, 32vw" />
+        <Photo slug="cocktail-coupe" alt="Cocktail in a coupe glass" sizes="(max-width: 800px) 100vw, 32vw" />
+        <Photo slug="bar-social" alt="Guests gathered at the bar" sizes="(max-width: 800px) 100vw, 32vw" />
+      </div> : drinks.length > 0 ? <>
         <div class="menu-toolbar"><label class="search-wrap"><span class="sr-only">Search cocktails by name or ingredient</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8"/></svg><input type="search" id="menu-search" placeholder="Search cocktails or ingredients" autocomplete="off" /></label><div class="filter-row" id="menu-filters" aria-label="Filter cocktails by category"><button type="button" data-filter="all" aria-pressed="true">All cocktails</button>{categories.map(category => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}</div></div>
         <p class="result-line" id="menu-results-count" role="status" aria-live="polite">Showing {drinks.length} cocktails</p>
         <div class="menu-grid" id="menu-grid">
