@@ -464,3 +464,23 @@ h2{font-size:clamp(3.2rem,5.4vw,6.65rem)}
   .gallery-visit-band h2{font-size:clamp(2.8rem,9.5vw,4.4rem)}
   .visit-band h2{font-size:clamp(2.8rem,9.5vw,4.7rem)}
 }
+
+
+/* Neighborhood copy review: scoped typography and recognizable social links. */
+.header-inner{grid-template-columns:180px minmax(0,1fr) 170px}
+.header-actions{gap:12px}
+.header-facebook{display:inline-flex;align-items:center;justify-content:center;width:30px;height:36px;flex:none;color:var(--navy);transition:color .2s}
+.header-facebook:hover{color:var(--ochre)}
+.facebook-icon{display:inline-block;flex:none;width:18px;height:18px}
+.social-link{display:inline-flex;align-items:center;gap:8px}
+.map-footnote a{text-decoration:underline;text-underline-offset:3px}
+.visit-map .map-frame{background:#cad0c9}
+.visit-map .map-frame iframe{display:block;width:100%;height:100%;border:0}
+.hero-copy #hero-title{font-size:clamp(3.35rem,6.3vw,7.6rem)}
+.intro-message h2{max-width:16ch}
+.footer-copy-refresh p{font-size:clamp(3.2rem,6.5vw,7.2rem)}
+.visit-page-intro h1{font-size:clamp(3rem,5.5vw,6.4rem)}
+.about-page-intro h1{font-size:clamp(3.15rem,5.6vw,6.5rem)}
+@media(max-width:1150px){.header-inner{grid-template-columns:160px minmax(0,1fr) 150px}.header-actions{gap:7px}.hero-copy #hero-title{font-size:clamp(3rem,5.65vw,6rem)}}
+@media(max-width:820px){.header-inner{grid-template-columns:1fr auto}.header-facebook{display:none}.mobile-facebook>span:first-child{display:inline-flex;align-items:center;gap:12px}.mobile-facebook .facebook-icon{width:19px;height:19px}.hero-copy #hero-title{font-size:clamp(3.25rem,9.25vw,6.5rem)}}
+@media(max-width:560px){.hero-copy #hero-title{font-size:clamp(2.75rem,11vw,4.4rem);white-space:normal}.visit-page-intro h1,.about-page-intro h1{font-size:clamp(2.65rem,9.8vw,4.3rem)}.footer-copy-refresh p{font-size:clamp(2.9rem,10vw,4.7rem)}}
