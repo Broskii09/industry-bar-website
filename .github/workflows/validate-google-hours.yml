@@ -1,0 +1,26 @@
+name: Validate Google hours display (no deployment)
+on:
+  push:
+    branches:
+      - review/visual-polish-menu-hours-dec2026
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run tests
+        run: npm run test:content
+      - name: Build preview without deployment
+        env:
+          SITE_MODE: preview
+          PUBLIC_ALLOW_INDEXING: 'false'
+          BASE_PATH: /industry-bar-website/
+          SITE_URL: https://broskii09.github.io
+        run: npm run build
