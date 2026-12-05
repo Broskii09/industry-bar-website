@@ -32,8 +32,15 @@ test('real menu and existing search/filter code remain available for future Shee
 });
 
 test('Google Business Profile is the hours destination and embedded map remains', () => {
-  assert.match(visit, /https:\/\/maps\.app\.goo\.gl\/j4dMSNQJsBLusHBMA/);
-  assert.match(visit, /View hours on Google Maps/);
+  const site = JSON.parse(read('src/data/site.json'));
+  assert.equal(site.hoursUrl, 'https://maps.app.goo.gl/j4dMSNQJsBLusHBMA');
+  assert.equal(site.hours.length, 7);
+  assert.deepEqual(site.hours[0], {day:'Monday',open:'4:00 PM',close:'1:30 AM'});
+  assert.deepEqual(site.hours[4], {day:'Friday',open:'2:00 PM',close:'2:30 AM'});
+  assert.deepEqual(site.hours[6], {day:'Sunday',open:'2:00 PM',close:'1:30 AM'});
+  assert.match(visit, /site\.hours\.map/);
+  assert.match(visit, /Weekly hours/);
+  assert.match(visit, /Check special hours on Google Maps/);
   assert.doesNotMatch(visit, /Hours coming soon/);
   assert.match(visit, /loading="lazy"/);
   assert.match(visit, /map-directions/);
