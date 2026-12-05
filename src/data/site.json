@@ -12,44 +12,44 @@
     {
       "day": "Monday",
       "open": "4:00 PM",
-      "close": "1:30 AM"
+      "close": "3:00 AM"
     },
     {
       "day": "Tuesday",
       "open": "4:00 PM",
-      "close": "1:30 AM"
+      "close": "3:00 AM"
     },
     {
       "day": "Wednesday",
       "open": "4:00 PM",
-      "close": "1:30 AM"
+      "close": "3:00 AM"
     },
     {
       "day": "Thursday",
       "open": "4:00 PM",
-      "close": "1:30 AM"
+      "close": "3:00 AM"
     },
     {
       "day": "Friday",
       "open": "2:00 PM",
-      "close": "2:30 AM"
+      "close": "3:00 AM"
     },
     {
       "day": "Saturday",
       "open": "2:00 PM",
-      "close": "2:30 AM"
+      "close": "3:00 AM"
     },
     {
       "day": "Sunday",
       "open": "2:00 PM",
-      "close": "1:30 AM"
+      "close": "3:00 AM"
     }
   ],
   "parking": null,
   "facebook": "https://www.facebook.com/share/1AQEXfMAya/",
   "instagram": null,
   "description": "Industry Bar is a neighborhood bar in downtown Evansville with cocktails, beer, pool, darts, and TVs to catch the game in the historic McCurdy building.",
-  "hoursSource": "Google Business Profile",
+  "hoursSource": "Owner-directed schedule",
   "hoursChecked": "2026-12-05",
   "hoursUrl": "https://maps.app.goo.gl/j4dMSNQJsBLusHBMA"
 }
