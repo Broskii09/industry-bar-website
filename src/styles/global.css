@@ -494,3 +494,27 @@ h2{font-size:clamp(3.2rem,5.4vw,6.65rem)}
   .visit-page-intro h1{font-size:clamp(2.75rem,9vw,4.3rem)}
   .footer-copy-refresh p{font-size:clamp(2.9rem,10.5vw,5rem)}
 }
+
+/* Preview polish: preserve real-sheet menu cards while presenting demo state honestly. */
+.featured-gallery .featured-bottom{grid-template-columns:minmax(0,1fr) 38px}
+.featured-gallery .featured-bottom h3{overflow-wrap:anywhere}
+.menu-photo-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.menu-photo-preview>.photo{height:clamp(250px,28vw,390px)}
+.visit-hours .hours-link{display:inline-flex;align-items:center;gap:10px;font-weight:800;line-height:1.5;text-decoration:underline;text-underline-offset:5px}
+.visit-hours .hours-link:hover{text-decoration-thickness:2px}
+.visit-hours .hours-note{font-size:.85rem;color:var(--muted);line-height:1.55;margin:11px 0 0;max-width:33ch}
+.page-intro h1,.gallery-title-block h1{overflow-wrap:break-word}
+@media(min-width:821px) and (max-width:1150px){
+  .header-inner{grid-template-columns:150px minmax(0,1fr) 175px;gap:16px}
+  .desktop-nav{gap:clamp(8px,1.2vw,18px)}
+  .desktop-nav a,.header-visit{letter-spacing:.08em}
+}
+@media(max-width:820px){
+  .menu-photo-preview{gap:14px}
+  .menu-photo-preview>.photo{height:260px}
+}
+@media(max-width:560px){
+  .menu-photo-preview{grid-template-columns:1fr;gap:18px}
+  .menu-photo-preview>.photo{height:280px}
+  .visit-hours .hours-note{max-width:none}
+}
