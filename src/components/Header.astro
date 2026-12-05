@@ -1,5 +1,6 @@
 ---
 import { urlPath } from '../lib/site.js';
+import FacebookLink from './FacebookLink.astro';
 const links = [
   ['/', 'Home'], ['/menu/', 'Menu'], ['/about/', 'Our Story'], ['/gallery/', 'Gallery'], ['/visit/', 'Visit']
 ];
@@ -14,6 +15,7 @@ const current = Astro.url.pathname;
       {links.map(([href, label]) => <a href={urlPath(href)} aria-current={current === urlPath(href) ? 'page' : undefined}>{label}</a>)}
     </nav>
     <div class="header-actions">
+      <FacebookLink iconOnly={true} className="header-social" />
       <a class="header-visit" href={urlPath('/visit/')}>Directions <span aria-hidden="true">↗</span></a>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span><span></span>
@@ -22,5 +24,6 @@ const current = Astro.url.pathname;
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
     {links.map(([href, label]) => <a href={urlPath(href)} aria-current={current === urlPath(href) ? 'page' : undefined}>{label}<span aria-hidden="true">↗</span></a>)}
+    <FacebookLink label="Facebook" className="mobile-facebook" />
   </nav>
 </header>
