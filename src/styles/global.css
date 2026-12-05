@@ -540,3 +540,14 @@ h2{font-size:clamp(3.2rem,5.4vw,6.65rem)}
  .visit-hours p{font-size:.8rem}
  .hours-link{font-size:.82rem}
 }
+
+/* Business hours: readable weekly timetable at every viewport. */
+.hours-list{margin:8px 0 16px;display:grid;gap:0}
+.hours-list-row{display:grid;grid-template-columns:minmax(78px,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--border)}
+.hours-list-row dt{font-size:.91rem;font-weight:600}
+.hours-list-row dd{margin:0;text-align:right;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.visit-hours .hours-note{margin:0 0 15px;font-size:.79rem}
+@media(max-width:560px){
+ .hours-list-row{grid-template-columns:minmax(66px,1fr) auto;gap:8px}
+ .hours-list-row dt,.hours-list-row dd{font-size:.79rem}
+}
