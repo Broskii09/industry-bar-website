@@ -26,7 +26,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Start local build preview
         run: |
-          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/industry-preview.log 2>&1 &
+          ln -s . dist/industry-bar-website
+          python3 -m http.server 4321 --bind 127.0.0.1 --directory dist > /tmp/industry-preview.log 2>&1 &
           for i in $(seq 1 40); do
             curl --silent --fail http://127.0.0.1:4321/industry-bar-website/ > /dev/null && exit 0
             sleep 1
