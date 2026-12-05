@@ -29,7 +29,7 @@ test('hero has one carousel counter, one swipe hint, and no obstructive caption'
   const carousel = readFileSync(new URL('../src/components/HeroCarousel.astro', import.meta.url), 'utf8');
   assert.doesNotMatch(homepage, /class="tiny-number"/);
   assert.doesNotMatch(carousel, /hero-rotated-label/);
-  assert.match(carousel, /Swipe to explore/);
+  assert.match(carousel, /Swipe photos/);
   assert.equal((carousel.match(/data-hero-count/g) || []).length, 1);
-  assert.equal((carousel.match(/Swipe to explore/g) || []).length, 1);
+  assert.equal((carousel.match(/Swipe photos/g) || []).length, 1);
 });
