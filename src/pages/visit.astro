@@ -11,7 +11,7 @@ const mapEmbed = 'https://maps.google.com/maps?q=Industry%20Bar%2C%20101%20SE%20
   <section class="section-pad section-ivory visit-section"><div class="container visit-grid">
     <div class="visit-information"><div class="eyebrow"><span class="eyebrow-line"></span> Before you head over</div><h2>Plan <em>your visit.</em></h2>
       <div class="visit-detail"><span>Address</span><strong>{site.address.streetAddress}<br />{site.address.addressLocality}, {site.address.addressRegion} {site.address.postalCode}</strong></div>
-      <div class="visit-detail"><span>Hours</span><strong>Hours coming soon</strong><small>Check our Facebook page for current hours while we finish updating the website.</small></div>
+      <div class="visit-detail visit-hours"><span>Hours</span><div><a class="hours-link" href={site.googleBusinessProfile} target="_blank" rel="noopener noreferrer">View current hours on Google Maps <span aria-hidden="true">↗</span></a><p class="hours-note">Check our Google Business Profile for today's hours and holiday changes.</p></div></div>
       <div class="visit-detail"><span>Parking</span><strong>Parking information coming soon</strong></div>
       <div class="visit-detail"><span>Updates</span><FacebookLink label="Industry Bar on Facebook" /></div>
     </div>
