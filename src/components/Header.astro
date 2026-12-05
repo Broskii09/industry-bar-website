@@ -1,5 +1,6 @@
 ---
-import { urlPath } from '../lib/site.js';
+import { urlPath, site } from '../lib/site.js';
+import FacebookIcon from './FacebookIcon.astro';
 const links = [
   ['/', 'Home'], ['/menu/', 'Menu'], ['/about/', 'Our Story'], ['/gallery/', 'Gallery'], ['/visit/', 'Visit']
 ];
@@ -14,6 +15,7 @@ const current = Astro.url.pathname;
       {links.map(([href, label]) => <a href={urlPath(href)} aria-current={current === urlPath(href) ? 'page' : undefined}>{label}</a>)}
     </nav>
     <div class="header-actions">
+      <a class="header-facebook" href={site.facebook} target="_blank" rel="noopener noreferrer" aria-label="Industry Bar on Facebook" title="Industry Bar on Facebook"><FacebookIcon /></a>
       <a class="header-visit" href={urlPath('/visit/')}>Directions <span aria-hidden="true">↗</span></a>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span><span></span>
@@ -22,5 +24,6 @@ const current = Astro.url.pathname;
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
     {links.map(([href, label]) => <a href={urlPath(href)} aria-current={current === urlPath(href) ? 'page' : undefined}>{label}<span aria-hidden="true">↗</span></a>)}
+    <a class="mobile-facebook" href={site.facebook} target="_blank" rel="noopener noreferrer"><span><FacebookIcon /> Facebook</span><span aria-hidden="true">↗</span></a>
   </nav>
 </header>
