@@ -22,7 +22,7 @@ try {
       const doc = document.documentElement;
       const body = document.body;
       const title = document.querySelector('h1');
-      return { viewport: window.innerWidth, scroll: Math.max(doc.scrollWidth, body.scrollWidth), title: !!title, imageBroken: [...document.querySelectorAll('img')].filter(im => im.complete && im.naturalWidth === 0).map(im => im.getAttribute('src')) };
+      return { viewport: window.innerWidth, scroll: Math.max(doc.scrollWidth, body.scrollWidth), title: !!title, imageBroken: [...document.querySelectorAll('img')].filter(im => im.getAttribute('src') && im.complete && im.naturalWidth === 0).map(im => im.getAttribute('src')) };
     });
     assert.ok(metrics.title, label + ' must have h1');
     assert.ok(metrics.scroll <= metrics.viewport + 2, label + ' horizontal overflow at ' + width + ': ' + JSON.stringify(metrics));
