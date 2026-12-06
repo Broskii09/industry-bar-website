@@ -20,7 +20,7 @@ test('home shows neighborhood bar positioning and sports on existing games secti
 });
 
 test('Facebook URL stays centralized for header, mobile, footer, and Visit page', () => {
-  assert.equal(site.facebook, 'https://www.facebook.com/share/1AQEXfMAya/');
+  assert.equal(site.facebook, 'https://www.facebook.com/IndustryBarEvansville/');
   assert.match(social, /href=\{site\.facebook\}/);
   assert.match(header, /header-social/);
   assert.match(header, /mobile-facebook/);
@@ -41,4 +41,18 @@ test('owner-supplied story and portrait remain', () => {
   for (const phrase of ['Industry Bar opened in October 2024', 'In May 2024', 'Ally and Zane met in 2020', 'owners-portrait', 'ownersPortrait']) {
     assert.ok(about.includes(phrase), phrase);
   }
+});
+
+test('confirmed social profiles and parking are centralized; no invented telephone',()=>{
+ assert.equal(site.instagram,'https://www.instagram.com/industrybarevansville');
+ assert.equal(site.tiktok,'https://www.tiktok.com/@industry.bar');
+ assert.equal(site.parking,'Free street parking');
+ assert.equal(site.phone,null);
+ const additional=read('src/components/SocialLink.astro');
+ assert.match(additional,/href:site.instagram/);
+ assert.match(additional,/href:site.tiktok/);
+ for(const page of [header,footer,visit]){
+  assert.match(page,/platform="instagram"/);
+  assert.match(page,/platform="tiktok"/);
+ }
 });

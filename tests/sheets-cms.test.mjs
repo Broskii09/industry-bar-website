@@ -99,3 +99,8 @@ test('cocktail availability validates real dates, supports open bounds and prese
  }
  assert.equal(mapMenu(parseCsv(head+'a,Leap,Classic,TRUE,2028-02-29,2028-02-29','Cocktails'))[0].available_from,'2028-02-29');
 });
+
+test('missing cocktail photo remains null instead of substituting an unrelated image',()=>{
+ const [item]=mapMenu(parseCsv('id,name,category,published,image\na,Test,Classic,TRUE,','Cocktails'));
+ assert.equal(item.image,null);
+});

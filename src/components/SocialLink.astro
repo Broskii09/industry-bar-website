@@ -1,0 +1,13 @@
+---
+import { site } from '../lib/site.js';
+const { platform, className = '' } = Astro.props;
+const links = {
+  instagram: {href:site.instagram,label:'Instagram'},
+  tiktok: {href:site.tiktok,label:'TikTok'},
+};
+const link = links[platform as keyof typeof links];
+---
+{link?.href && <a class={`social-link ${className}`} href={link.href} target="_blank" rel="noopener noreferrer">
+  {platform === 'instagram' ? <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> : <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14 3h3c.2 2.7 1.8 4.4 4 4.7v3.1a8 8 0 0 1-4-1.5v6a5.8 5.8 0 1 1-5.8-5.8l.8.1v3.2a2.8 2.8 0 1 0 2 2.7V3Z"/></svg>}
+  <span>{link.label}</span>
+</a>}

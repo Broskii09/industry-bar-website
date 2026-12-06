@@ -34,3 +34,6 @@ See [BRAND_INTEGRATION.md](BRAND_INTEGRATION.md) and [LAUNCH_READINESS_AUDIT.md]
 
 ## Measured remediation
 Baseline 244bb69 launch audit failed 404 canonical and reported 320px carousel target-size findings and five dependency vulnerability entries. See LAUNCH_READINESS_AUDIT.md. Review branch fixes and isolated Astro 7 security migration candidate; do not promote candidate or deploy until exact-commit QA is reviewed.
+
+## Confirmed business content
+See CONTENT_MANAGEMENT.md for 2026-12-06 confirmed details. Free street parking, all three official social profiles, no official telephone, no additional menu or events supplied; no production domain/host selected. Blank cocktail images now render text-only. Current workbook remains draft. Previous seasonal scheduling QA 47601844052 passed; Astro 7 migration candidate 47601086965 passed but its dependency manifests have not been promoted. Continue on the existing review branch only.

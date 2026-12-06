@@ -41,7 +41,7 @@ test('static CSP hashes inline scripts without allowing arbitrary inline JS',()=
 test('local business schema uses approved hours, permanent business id and canonical content',()=>{
  const layout=read('src/layouts/SiteLayout.astro');
  assert.match(layout,/openingHoursSpecification: site\.hours\.map/);
- assert.match(layout,/sameAs: \[site\.facebook, site\.instagram\]/);
+ assert.match(layout,/sameAs: \[site\.facebook, site\.instagram, site\.tiktok\]/);
  assert.match(layout,/siteHome \+ '#industry-bar'/);
  assert.match(read('src/pages/404.astro'),/noIndexPage=\{true\}/);
  assert.match(read('src/pages/404.astro'),/canonicalPath=\{urlPath\('404\.html'\)\}/);

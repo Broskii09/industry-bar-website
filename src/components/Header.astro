@@ -1,6 +1,7 @@
 ---
 import { urlPath, directionsUrl } from '../lib/site.js';
 import FacebookLink from './FacebookLink.astro';
+import SocialLink from './SocialLink.astro';
 const links = [
   ['/', 'Home'], ['/menu/', 'Menu'], ['/about/', 'Our Story'], ['/gallery/', 'Gallery'], ['/visit/', 'Visit']
 ];
@@ -25,5 +26,7 @@ const current = Astro.url.pathname;
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
     {links.map(([href, label]) => <a href={urlPath(href)} aria-current={current === urlPath(href) ? 'page' : undefined}>{label}<span aria-hidden="true">↗</span></a>)}
     <FacebookLink label="Facebook" className="mobile-facebook" />
+    <SocialLink platform="instagram" className="mobile-social" />
+    <SocialLink platform="tiktok" className="mobile-social" />
   </nav>
 </header>

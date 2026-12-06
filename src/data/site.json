@@ -45,11 +45,12 @@
       "close": "3:00 AM"
     }
   ],
-  "parking": null,
-  "facebook": "https://www.facebook.com/share/1AQEXfMAya/",
-  "instagram": null,
+  "parking": "Free street parking",
+  "facebook": "https://www.facebook.com/IndustryBarEvansville/",
+  "instagram": "https://www.instagram.com/industrybarevansville",
   "description": "Industry Bar is a neighborhood bar on the first floor of the McCurdy building in downtown Evansville, Indiana, with cocktails, beer, pool, darts and sports on TV.",
   "hoursSource": "Owner-directed schedule",
   "hoursChecked": "2026-12-05",
-  "hoursUrl": "https://maps.app.goo.gl/j4dMSNQJsBLusHBMA"
+  "hoursUrl": "https://maps.app.goo.gl/j4dMSNQJsBLusHBMA",
+  "tiktok": "https://www.tiktok.com/@industry.bar"
 }

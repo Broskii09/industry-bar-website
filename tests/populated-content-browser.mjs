@@ -8,7 +8,7 @@ const paths=['menu','food','events'].map(n=>'src/data/'+n+'.generated.json');
 const originals=paths.map(p=>readFileSync(p));
 const future=new Date(Date.now()+86400000).toISOString().replace('.000Z','Z').replace(/\.\d{3}Z$/,'Z'),past=new Date(Date.now()-86400000).toISOString().replace(/\.\d{3}Z$/,'Z');
 const data={
- Cocktails:'id,name,category,ingredients,description,price,image,featured,published,sort_order,available_from,available_until\nqa-2,QA Whiskey,Spirit-forward,whiskey,Synthetic fixture,$10,cocktail-red,FALSE,TRUE,20,,\nqa-1,QA Lime,Refreshing,lime,Synthetic fixture,$10,cocktail-coupe,TRUE,TRUE,10,,\nqa-seasonal,QA Seasonal,Holiday,pear,Synthetic fixture,$11,cocktail-red,TRUE,TRUE,5,2099-12-01,2099-12-31\nqa-draft,QA Hidden,Classic,,,,,FALSE,FALSE,0,,\n',
+ Cocktails:'id,name,category,ingredients,description,price,image,featured,published,sort_order,available_from,available_until\nqa-2,QA Whiskey,Spirit-forward,whiskey,Synthetic fixture,$10,,FALSE,TRUE,20,,\nqa-1,QA Lime,Refreshing,lime,Synthetic fixture,$10,cocktail-coupe,TRUE,TRUE,10,,\nqa-seasonal,QA Seasonal,Holiday,pear,Synthetic fixture,$11,cocktail-red,TRUE,TRUE,5,2099-12-01,2099-12-31\nqa-draft,QA Hidden,Classic,,,,,FALSE,FALSE,0,,\n',
  Food:'id,name,category,description,price,published,sort_order\nqa-food,QA Snack,Snacks,Synthetic fixture,$5,TRUE,10\n',
  Events:'slug,title,description,start_at,end_at,published,image\nqa-future,QA Upcoming Event,Synthetic event </script><script>window.__industryXss=1</script>,'+future+','+future+',TRUE,group-toast\nqa-past,QA Past Event,Synthetic event,'+past+','+past+',TRUE,\n'
 };
@@ -37,6 +37,9 @@ try {
  assert.deepEqual(await page.locator('.menu-item:visible h3').allTextContents(),['QA Lime','QA Whiskey']);
  assert.equal(await page.getByText('QA Hidden',{exact:true}).count(),0);
  assert.equal(await page.locator('.menu-coming-soon').count(),0);
+ const photoLess=page.locator('.menu-item').filter({has:page.getByRole('heading',{name:'QA Whiskey',exact:true})});
+ assert.equal(await photoLess.locator('img').count(),0);
+ assert.equal(await photoLess.evaluate(el=>el.classList.contains('menu-item-text-only')),true);
  await page.locator('#menu-search').fill('lime');
  await page.waitForFunction(()=>document.querySelectorAll('.menu-item:not([hidden])').length===1);
  assert.equal(await page.locator('.menu-item:visible h3').innerText(),'QA Lime');

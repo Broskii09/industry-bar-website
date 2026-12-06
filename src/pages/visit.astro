@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { site, directionsUrl } from '../lib/site.js';
 import Photo from '../components/Photo.astro';
 import FacebookLink from '../components/FacebookLink.astro';
+import SocialLink from '../components/SocialLink.astro';
 const maps = directionsUrl;
 const mapEmbed = 'https://maps.google.com/maps?q=Industry%20Bar%2C%20101%20SE%201st%20St%2C%20Evansville%2C%20IN%2047708&t=&z=16&ie=UTF8&iwloc=&output=embed';
 ---
@@ -22,7 +23,7 @@ const mapEmbed = 'https://maps.google.com/maps?q=Industry%20Bar%2C%20101%20SE%20
         <a class="hours-link" href={site.hoursUrl} target="_blank" rel="noopener noreferrer">Check holiday hours on Google Maps <span aria-hidden="true">↗</span></a>
       </div></div>
       {site.parking && <div class="visit-detail"><span>Parking</span><strong>{site.parking}</strong></div>}
-      <div class="visit-detail"><span>Facebook</span><FacebookLink label="Industry Bar" /></div>
+      <div class="visit-detail"><span>Social media</span><div class="visit-socials"><FacebookLink label="Facebook" /><SocialLink platform="instagram" /><SocialLink platform="tiktok" /></div></div>
     </div>
     <div class="visit-map"><div class="visit-map-intro"><h3>Map</h3><a href={maps} class="map-directions" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a></div><div class="map-frame"><iframe src={mapEmbed} title="Google Map showing Industry Bar at 101 SE 1st Street, Evansville, Indiana" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>
   </div></section>

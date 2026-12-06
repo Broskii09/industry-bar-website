@@ -25,3 +25,16 @@
  .nav-toggle span{background:ButtonText}
  .hero-carousel-card{border-color:ButtonText}
 }
+
+/* Confirmed social channels and honest optional menu photography. */
+.visit-socials{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.visit-socials .social-link{min-height:44px}
+.mobile-nav .mobile-social,.mobile-nav .mobile-facebook{justify-content:flex-start;gap:9px;font-size:1.15rem;min-height:44px;padding:14px 9px}
+.menu-item.menu-item-text-only{grid-template-columns:minmax(0,1fr) auto;min-height:0;gap:12px 20px}
+.menu-item-text-only .menu-item-info{min-width:0}
+.menu-item-text-only .menu-item-price{grid-column:2;grid-row:1;margin:0;padding-top:8px}
+.featured-card-text-only .featured-bottom{min-height:100%;border-top:1px solid var(--border);padding:24px 0}
+@media(max-width:560px){
+ .menu-item.menu-item-text-only{gap:12px}
+ .menu-item-text-only .menu-item-price{padding-top:3px}
+}

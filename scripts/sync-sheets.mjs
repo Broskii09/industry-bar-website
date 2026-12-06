@@ -114,7 +114,7 @@ export function mapMenu(rows){
     if(available_from&&available_until&&available_until<available_from)fail(n,'available_until must not precede available_from');
     return {id,name:text(r.name,'name',n,100,true),category:text(r.category,'category',n,60,true),
       ingredients:text(r.ingredients,'ingredients',n,500),description:text(r.description,'description',n,1000),
-      price:text(r.price,'price',n,40)||null,image:imageKey(r.image,n,'cocktail-coupe'),
+      price:text(r.price,'price',n,40)||null,image:imageKey(r.image,n),
       featured:bool(r.featured,'featured',n),published:true,sort_order:order(r.sort_order,n),available_from,available_until};
   }));
 }

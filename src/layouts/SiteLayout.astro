@@ -36,7 +36,7 @@ const organizationSchema = {
   description: site.description,
   address: { '@type': 'PostalAddress', ...site.address },
   hasMenu: new URL(urlPath('menu/'), siteHome).href,
-  sameAs: [site.facebook, site.instagram].filter(Boolean),
+  sameAs: [site.facebook, site.instagram, site.tiktok].filter(Boolean),
   ...(site.phone ? { telephone: site.phone } : {}),
   openingHoursSpecification: site.hours.map(({day, open, close}) => ({
     '@type': 'OpeningHoursSpecification', dayOfWeek: day, opens: time24(open), closes: time24(close)
