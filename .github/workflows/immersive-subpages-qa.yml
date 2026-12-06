@@ -1,0 +1,47 @@
+name: Immersive subpages QA (no deployment)
+on:
+  push:
+    branches: [review/immersive-subpages-dec2026]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:content
+      - name: Build review site
+        env:
+          SITE_MODE: preview
+          PUBLIC_ALLOW_INDEXING: 'false'
+          BASE_PATH: /industry-bar-website/
+          SITE_URL: http://127.0.0.1:4321
+        run: npm run build
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Start local build preview (never deploy)
+        run: |
+          ln -s . dist/industry-bar-website
+          python3 -m http.server 4321 --bind 127.0.0.1 --directory dist > /tmp/cinema-preview.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl --silent --fail http://127.0.0.1:4321/industry-bar-website/ > /dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/cinema-preview.log
+          exit 1
+      - name: Chromium render and interaction QA
+        run: |
+          node tests/home-cinema-browser.mjs
+          node tests/subpage-cinema-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: immersive-site-screenshots
+          path: |
+            cinema-screenshots/
+            subpage-screenshots/
