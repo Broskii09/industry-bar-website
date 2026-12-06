@@ -56,12 +56,12 @@ const demo = menu.source === 'demo';
     </div>
     <div class="container">
       {demo ? (
-        <div class="menu-preview-feature cinema-drinks-feature" aria-label="Cocktail menu coming soon" data-reveal>
+        <div class="menu-preview-feature cinema-drinks-feature" role="group" aria-label="Cocktail menu coming soon" data-reveal>
           <div class="menu-preview-copy cinema-drinks-copy">
             <h3>The cocktail menu isn’t online yet.</h3>
             <p>Ask us what’s available when you stop in.</p>
           </div>
-          <div class="menu-preview-photos cinema-drinks-photos" aria-label="Cocktail photography">
+          <div class="menu-preview-photos cinema-drinks-photos" role="group" aria-label="Cocktail photography">
             <Photo slug="cocktail-citrus" alt="Cocktail with citrus garnish" sizes="(max-width: 820px) 46vw, 25vw" />
             <Photo slug="cocktail-coupe" alt="Cocktail in a coupe glass" sizes="(max-width: 820px) 46vw, 25vw" />
           </div>
@@ -78,7 +78,7 @@ const demo = menu.source === 'demo';
   </section>
 
   <section class="experience section-dark cinema-experience" aria-labelledby="experience-title">
-    <div class="experience-image cinema-experience-bg"><Photo slug="pool-action" alt="Guest lining up a shot on the pool table" loading="lazy" sizes="100vw" /></div>
+    <div class="experience-image cinema-experience-bg"><Photo slug="pool-action" alt="Guest lining up a shot on the pool table" loading="lazy" sizes="(max-width: 820px) 100vw, 56vw" /></div>
     <div class="cinema-experience-shade" aria-hidden="true"></div>
     <div class="container cinema-experience-inner">
       <div class="experience-copy cinema-experience-copy" data-reveal>

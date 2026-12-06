@@ -1,0 +1,74 @@
+name: Astro 7 security migration candidate (no deployment)
+on:
+  push:
+    branches: [review/comprehensive-refinement-dec2026]
+    paths:
+      - '.github/workflows/astro-security-migration.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_MODE: preview
+      PUBLIC_ALLOW_INDEXING: 'false'
+      BASE_PATH: /industry-bar-website/
+      SITE_URL: http://127.0.0.1:4321
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Resolve pinned candidate in isolated checkout
+        run: |
+          npm pkg set 'dependencies.astro=7.4.14' 'devDependencies.@astrojs/check=0.9.12' 'engines.node=^22.23.4 || >=24.0.0'
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          node --version
+          npm ls astro sharp vite zod --all || true
+          mkdir -p migration-candidate
+          cp package.json package-lock.json migration-candidate/
+          # Manifests contain only public dependency metadata; no secrets are supplied.
+          node --input-type=module -e "import fs from 'node:fs'; for(const file of ['package.json','package-lock.json']){const chunks=fs.readFileSync(file).toString('base64').match(/.{1,4000}/g);chunks.forEach((chunk,i)=>console.log('CANDIDATE_MANIFEST '+file+' '+i+' '+chunks.length+' '+chunk))}"
+      - name: Audit resolved candidate
+        run: |
+          npm audit --json > migration-candidate/npm-audit.json || test -s migration-candidate/npm-audit.json
+          node -e "const a=require('./migration-candidate/npm-audit.json');if(!a.metadata?.vulnerabilities)process.exit(1);console.log('Candidate dependency audit:',JSON.stringify(a.metadata.vulnerabilities));if(a.metadata.vulnerabilities.high||a.metadata.vulnerabilities.critical)process.exit(1)"
+      - run: npm run test:content
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright axe-core@4.11.3
+      - run: npx playwright install --with-deps chromium
+      - name: Start local preview
+        id: preview
+        run: |
+          ln -s . dist/industry-bar-website
+          python3 -m http.server 4321 --bind 127.0.0.1 --directory dist >/tmp/candidate-preview.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl --silent --fail http://127.0.0.1:4321/industry-bar-website/ > /dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/candidate-preview.log
+          exit 1
+      - name: Existing browser and motion regression tests
+        run: |
+          node tests/home-cinema-browser.mjs
+          node tests/subpage-cinema-browser.mjs
+          node tests/motion-browser.mjs
+      - name: Launch-readiness browser audit
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        run: node tests/launch-readiness-browser.mjs
+      - name: Populated CSV fixtures and injection checks
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        run: node tests/populated-content-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro-7-security-candidate
+          path: |
+            migration-candidate/
+            launch-audit/
+            cinema-screenshots/
+            subpage-screenshots/

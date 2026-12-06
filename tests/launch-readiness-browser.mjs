@@ -88,6 +88,8 @@ try{
     assert.deepEqual(result.cspViolations,[],'unexpected CSP violation');
     assert.deepEqual(errors,[],'runtime errors');
     assert.deepEqual(failed,[],'failed local requests');
+    assert.ok(result.cls<=0.1,'lab CLS regression budget');
+    if(mobile)assert.ok(result.lcpMs!==null&&result.lcpMs<=3500,'mobile lab LCP regression budget (not field performance)');
     if(route===''&&mobile){
      await page.evaluate(()=>{const probe=document.createElement('script');probe.textContent='window.__ibCspProbe=true';document.body.append(probe);probe.remove();});
      await page.waitForFunction(()=>window.__ibLab.violations.some(e=>e.directive.startsWith('script-src')));
@@ -116,6 +118,8 @@ try{
      return {violations:compact(a.violations),incomplete:compact(a.incomplete),passes:a.passes.length,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
     });
     report.accessibility.push({page:label,width,...result});
+    if(result.violations.length)recordError('axe '+label+' '+width+': '+result.violations.map(v=>v.id+' ('+v.nodes.length+')').join(', '));
+    if(result.scrollWidth>result.viewport+2)recordError('reflow '+label+' '+width+': '+result.scrollWidth+'px');
    }
    for(const route of paths){
     try{

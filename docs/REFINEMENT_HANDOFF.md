@@ -31,3 +31,6 @@ See [CONTENT_MANAGEMENT.md](CONTENT_MANAGEMENT.md) for the owner workbook, CSV v
 
 ## Launch-readiness continuation
 See [BRAND_INTEGRATION.md](BRAND_INTEGRATION.md) and [LAUNCH_READINESS_AUDIT.md](LAUNCH_READINESS_AUDIT.md). Actual master swatch and fonts identified; final licensed fonts and approved exports remain external dependencies. No deployment.
+
+## Measured remediation
+Baseline 244bb69 launch audit failed 404 canonical and reported 320px carousel target-size findings and five dependency vulnerability entries. See LAUNCH_READINESS_AUDIT.md. Review branch fixes and isolated Astro 7 security migration candidate; do not promote candidate or deploy until exact-commit QA is reviewed.

@@ -44,6 +44,7 @@ test('local business schema uses approved hours, permanent business id and canon
  assert.match(layout,/sameAs: \[site\.facebook, site\.instagram\]/);
  assert.match(layout,/siteHome \+ '#industry-bar'/);
  assert.match(read('src/pages/404.astro'),/noIndexPage=\{true\}/);
+ assert.match(read('src/pages/404.astro'),/canonicalPath=\{urlPath\('404\.html'\)\}/);
  assert.match(read('src/pages/events/[slug].astro'),/schema=\{past \? null : schema\}/);
  assert.match(read('scripts/postbuild.mjs'),/!hasNoIndex\(html\)/);
 });

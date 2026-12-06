@@ -40,6 +40,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Test sheet parser
         run: npm run test:content
+      - name: Release security gate (no high or critical package advisories)
+        run: npm audit --audit-level=high
       - name: Build TEST website
         env:
           SITE_MODE: preview

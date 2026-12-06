@@ -10,6 +10,8 @@
  .header-actions{gap:6px}
  .brand-lockup,.brand-lockup img{width:108px}
  .header-visit{font-size:.62rem;letter-spacing:0}
+ /* Open the left-hand hit area without losing the six-photo stack or its controls. */
+ .hero-carousel-card[data-position="active"]{transform:translateX(var(--hero-drag,0px)) translate3d(2%,-2%,85px) rotate(-3deg) scale(.86)}
  .hero-carousel-status{min-width:0;flex:1}
  .cinema-hero .hero-carousel-hint{max-width:53px;font-size:.54rem}
  .cinema-hero .hero-carousel-controls{gap:6px}

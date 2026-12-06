@@ -56,10 +56,12 @@ try{
  const toggle=page.locator('#nav-toggle');
  const nav=page.locator('#mobile-nav');
  await toggle.click();assert.equal(await nav.isVisible(),true);
+ assert.equal(await page.locator('main').evaluate(el=>el.inert),true,'open mobile menu makes obscured content inert');
  await page.keyboard.press('Tab');
  assert.equal(await nav.locator('a:focus').count(),1);
  await page.keyboard.press('Escape');
  assert.equal(await nav.isVisible(),false);
+ assert.equal(await page.locator('main').evaluate(el=>el.inert),false,'closing menu restores page interactions');
  assert.equal(await toggle.evaluate(el=>el===document.activeElement),true);
  await toggle.click();
  await page.locator('#hero-title').dispatchEvent('pointerdown',{pointerType:'touch',isPrimary:true});

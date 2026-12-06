@@ -3,6 +3,10 @@ const nav = document.querySelector<HTMLElement>('#mobile-nav');
 const header = document.querySelector<HTMLElement>('.site-header');
 const mobile = window.matchMedia('(max-width: 820px)');
 const navIsOpen = () => navButton?.getAttribute('aria-expanded') === 'true';
+const navBackground = [...document.querySelectorAll<HTMLElement>('main, body > footer')];
+function setNavBackgroundInert(inert:boolean) {
+  for(const element of navBackground)element.inert = inert;
+}
 
 function closeNav(restoreFocus = false) {
   if (!navButton || !nav) return;
@@ -10,6 +14,7 @@ function closeNav(restoreFocus = false) {
   navButton.setAttribute('aria-label', 'Open navigation');
   nav.hidden = true;
   document.body.classList.remove('nav-open');
+  setNavBackgroundInert(false);
   if (restoreFocus) navButton.focus({preventScroll:true});
 }
 navButton?.addEventListener('click', () => {
@@ -19,6 +24,7 @@ navButton?.addEventListener('click', () => {
   navButton.setAttribute('aria-label','Close navigation');
   nav.hidden = false;
   document.body.classList.add('nav-open');
+  setNavBackgroundInert(true);
 });
 nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeNav()));
 document.addEventListener('keydown', event => {
@@ -28,7 +34,7 @@ document.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('pointerdown', event => {
-  if (navIsOpen() && event.target instanceof Node && !header?.contains(event.target)) closeNav();
+  if (navIsOpen() && event.target instanceof Node && !header?.contains(event.target)) closeNav(true);
 }, {passive:true});
 document.addEventListener('focusin', event => {
   if (navIsOpen() && event.target instanceof Node && !header?.contains(event.target)) closeNav();

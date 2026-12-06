@@ -13,8 +13,9 @@ const {
   image = urlPath('og.jpg'),
   schema = null,
   noIndexPage = false,
+  canonicalPath = Astro.url.pathname,
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site || Astro.url.origin).href;
+const canonical = new URL(canonicalPath, Astro.site || Astro.url.origin).href;
 const socialImage = new URL(image, Astro.site || Astro.url.origin).href;
 const defaultSocialImage = image === urlPath('og.jpg');
 const preview = isPreview();
