@@ -49,10 +49,24 @@ jobs:
           MENU_CSV_URL: ${{ secrets.MENU_CSV_URL }}
           EVENTS_CSV_URL: ${{ secrets.EVENTS_CSV_URL }}
           FOOD_CSV_URL: ${{ secrets.FOOD_CSV_URL }}
-        run: npm run build
+        run: |
+          if [ -z "$MENU_CSV_URL" ]; then
+            echo "::error::MENU_CSV_URL is not configured for this run. Refusing to publish demo content."
+            exit 1
+          fi
+          npm run build
+      - name: Verify populated menu matches imported data
+        run: python3 scripts/verify-deployed-menu.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+          name: github-pages-${{ github.run_attempt }}
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Verify hosted menu matches the released build
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 scripts/verify-deployed-menu.py --hosted
