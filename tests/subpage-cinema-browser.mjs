@@ -35,10 +35,15 @@ try {
     assert.equal(info.broken.length,0,'broken photos '+JSON.stringify(info.broken));
     assert.equal(info.unrevealed.length,0,'unrevealed '+JSON.stringify(info.unrevealed));
     assert.equal(jsErrors.length,0,jsErrors.join(';'));
-    if(name==='menu'){assert.equal(await page.locator('.menu-coming-soon').count(),1);assert.equal(await page.locator('.menu-item').count(),0);}
+    if(name==='menu'){
+      assert.equal(await page.locator('.menu-coming-soon').count(),1);assert.equal(await page.locator('.menu-item').count(),0);
+      if(width<=820)assert.ok(await page.locator('.menu-coming-soon-copy').evaluate(el=>el.getBoundingClientRect().top<document.querySelector('.menu-coming-soon-photo').getBoundingClientRect().top),'menu status precedes imagery');
+    }
     if(name==='about'){assert.equal(await page.locator('.story-paragraph p').count(),6);assert.equal(await page.locator('.owners-portrait img').count(),1);}
     if(name==='gallery'){
       assert.equal(await page.locator('[data-gallery-src]').count(),14);
+      assert.equal(await page.locator('.gallery-cinema-hero img').count(),0,'no duplicate gallery hero photo');
+      assert.ok(await page.locator('.gallery-cinema-hero').evaluate(el=>el.getBoundingClientRect().height<=220),'gallery header should be compact');
       if(width<=820){const tiles=page.locator('[data-gallery-src]');const last=await tiles.last().boundingBox();const first=await tiles.first().boundingBox();assert.ok(last && first && Math.abs(last.width-first.width)<2,'final mobile tile must fill its row');}
       await page.locator('[data-gallery-src]').first().click();
       assert.equal(await page.locator('#gallery-dialog').evaluate(d=>d.open),true);
@@ -58,7 +63,13 @@ try {
       assert.ok((await page.locator('.map-directions').getAttribute('href')).startsWith('https://www.google.com/maps/'));
       assert.equal(await page.locator('.visit-map-intro').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.map-frame')) & Node.DOCUMENT_POSITION_FOLLOWING)),true);
     }
-    if(width===390||width===1440){await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(200);await page.screenshot({path:'subpage-screenshots/'+name+'-'+width+'.png',fullPage:true,animations:'disabled',timeout:30000});}
+    if(width===390||width===1440){
+      await page.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo({top:0,behavior:'instant'});});
+      await page.waitForFunction(()=>window.scrollY===0);
+      await page.waitForTimeout(280);
+      await page.screenshot({path:'subpage-screenshots/'+name+'-top-'+width+'.png',animations:'disabled',timeout:30000});
+      await page.screenshot({path:'subpage-screenshots/'+name+'-'+width+'.png',fullPage:true,animations:'disabled',timeout:30000});
+    }
     console.log('PASS',width,name,'layout, images, reveals, page-specific checks');
    } catch(e){errors.push(width+' '+name+': '+e.message);console.error('FAIL',errors.at(-1));}
   }

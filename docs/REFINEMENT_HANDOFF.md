@@ -19,3 +19,6 @@ Fresh screenshot approval, hosted Google Maps rendering, actual Sheets integrati
 
 ## Editorial continuation
 See [COPY_AND_LAYOUT_AUDIT.md](COPY_AND_LAYOUT_AUDIT.md) for the subsequent copy and layout changes. The active review branch remains non-deploying. The old standalone preview is not the current Astro site.
+
+## Visual continuation
+See [ART_DIRECTION_AUDIT.md](ART_DIRECTION_AUDIT.md) for the screenshot-based art direction and UX audit following the copy overhaul. Existing revised public copy is preserved. Review branch only; no deployment.

@@ -24,6 +24,14 @@ try {
       assert.equal(await page.locator('.cinema-hero-carousel-wrap [data-hero-card]').count(),6);
       assert.equal(await page.locator('.cinema-gallery-photo').count(),3);
       assert.equal(await page.locator('.menu-preview-feature').count(),1);
+      assert.equal(await page.locator('.home-owners-portrait img').count(),1);
+      const hero=await page.locator('.cinema-hero').boundingBox();
+      assert.ok(hero && hero.height <= (width>820?680:780),'homepage hero must stay compact');
+      if(width<=820) {
+        assert.equal(await page.locator('.header-visit').isVisible(),true);
+        assert.ok(await page.locator('.header-visit').evaluate(el=>el.getBoundingClientRect().height>=44),'directions tap target');
+        assert.ok(await page.locator('.cinema-drinks-copy').evaluate(el=>el.getBoundingClientRect().top < document.querySelector('.cinema-drinks-photos').getBoundingClientRect().top),'menu status comes before photos on mobile');
+      }
       // Trigger all progressive enhancement and lazy images, then capture the fully revealed page.
       await page.evaluate(()=>{ document.documentElement.style.scrollBehavior='auto'; });
       const height=await page.evaluate(()=>document.documentElement.scrollHeight);
@@ -48,8 +56,10 @@ try {
       const second=await page.locator('[data-hero-count]').innerText();
       assert.notEqual(first,second,'original carousel must respond');
       await page.locator('[data-hero-prev]').click();
-      await page.evaluate(()=>{ document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0); });
+      await page.evaluate(()=>{ document.documentElement.style.scrollBehavior='auto'; if(document.activeElement instanceof HTMLElement)document.activeElement.blur(); window.scrollTo({top:0,behavior:'instant'}); });
+      await page.waitForFunction(()=>window.scrollY===0);
       await page.waitForTimeout(280);
+      if(width===390||width===1440)await page.screenshot({path:'cinema-screenshots/home-top-'+width+'.png',animations:'disabled'});
       await page.screenshot({path:'cinema-screenshots/home-'+width+'.png',fullPage:true,animations:'disabled'});
       if(width<=820) {
         await page.locator('#nav-toggle').click();

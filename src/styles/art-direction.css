@@ -1,0 +1,271 @@
+/* Industry Bar: art direction pass, based on actual 53d473c Chromium renders.
+   All overrides are presentation-only. Keep global.css's existing interactive and
+   responsive states; isolate these page-specific composition decisions here. */
+:root {
+  --paper: var(--almond-light);
+  --ink: var(--navy);
+  --rule: rgba(11,23,46,.22);
+}
+html{scroll-padding-top:92px}
+.header-inner{min-height:82px}
+.desktop-nav a,.header-visit{font-size:.76rem;letter-spacing:.09em}
+.header-visit{min-height:44px}
+.button{font-size:.82rem;letter-spacing:.045em}
+.text-link{font-size:.8rem;letter-spacing:.055em;gap:12px}
+.text-link:hover{gap:12px;color:#a34c18}
+.text-link.pale:hover{color:#f6a960}
+.section-heading-row{margin-bottom:30px}
+.section-heading-row h2{margin-top:0}
+.cinema-intro-rule{display:block;width:42px;height:3px;margin:0 0 13px}
+.cinema-hero{min-height:0;background:var(--navy-dark)}
+.cinema-hero-inner{min-height:clamp(520px,67svh,660px);padding:52px 0 80px;gap:clamp(24px,4vw,60px)}
+.cinema-hero-background .photo img{object-position:center 31%;animation:none}
+.cinema-hero-shade{background:linear-gradient(90deg,#06101ff5 0%,#06101fe0 35%,#06101f45 68%,#06101f16 100%),linear-gradient(0deg,#06101fb5 0%,transparent 44%)}
+.cinema-hero .hero-copy #hero-title{font-size:clamp(4rem,6.8vw,7.4rem);line-height:1.02}
+.cinema-hero .hero-description{font-size:clamp(1rem,1.4vw,1.2rem);max-width:32rem}
+.cinema-hero-carousel-wrap{align-self:center;margin:0;backdrop-filter:none;background:#06101fd9;padding:14px;border-color:#f2e5d74d;box-shadow:none}
+.cinema-hero .hero-carousel{height:clamp(270px,26vw,360px)}
+.cinema-hero .hero-carousel-arrow{width:44px;height:44px;flex-basis:44px}
+.cinema-hero .hero-carousel-hint{font-size:.65rem;letter-spacing:.04em}
+.cinema-hero-footer{bottom:22px;padding-top:12px}
+.cinema-intro{background:var(--navy);padding:clamp(34px,5vw,66px) 0;border-top:3px solid var(--ochre)}
+.cinema-intro-inner{grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+.home-owners-portrait{margin:0;aspect-ratio:1.15;overflow:hidden;border:1px solid #f2e5d74d}
+.home-owners-portrait picture,.home-owners-portrait img{display:block;width:100%;height:100%}
+.home-owners-portrait img{object-fit:cover;object-position:center 35%}
+.cinema-intro .intro-message h2{font-size:clamp(2.6rem,4.5vw,5rem);line-height:1.08;margin:0 0 13px}
+.cinema-intro .intro-side{max-width:37rem;padding:0;font-size:1.05rem;line-height:1.65;color:var(--almond)}
+.cinema-intro .intro-side p{margin:0 0 16px}
+.cinema-intro-mark{position:static;width:86px;opacity:1;filter:none;align-self:center}
+.cinema-drinks{padding:clamp(44px,6vw,88px) 0;background:var(--paper)}
+.cinema-drinks-heading{margin-bottom:28px;align-items:center}
+.cinema-drinks-heading .text-link{margin-bottom:0}
+.cinema-drinks-heading h2,.cinema-gallery-heading h2{font-size:clamp(2.8rem,4.9vw,5.3rem)}
+.cinema-drinks-feature{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,68px);padding:0;border-top:1px solid var(--rule);padding-top:24px}
+.cinema-drinks-copy{padding:0}
+.cinema-drinks-copy h3{font-size:clamp(1.85rem,2.8vw,3.2rem);line-height:1.12;max-width:18ch}
+.cinema-drinks-copy>p{margin-bottom:0;font-size:1rem}
+.cinema-drinks-photos{height:clamp(250px,30vw,390px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cinema-drinks-photos .photo:first-child,.cinema-drinks-photos .photo:last-child{position:relative;inset:auto;width:100%;height:100%;transform:none;border:0;box-shadow:none;min-width:0}
+.cinema-drinks-photos .photo img{object-position:center 50%}
+.cinema-experience{min-height:0;background:var(--navy)}
+.cinema-experience-bg{inset:0 44% 0 0;min-height:0}
+.cinema-experience-bg .photo img{object-position:center 45%}
+.cinema-experience-shade{background:none}
+.cinema-experience-inner{min-height:clamp(360px,39vw,510px)}
+.cinema-experience-copy{width:39%;padding:42px 0}
+.cinema-experience-copy h2{font-size:clamp(2.9rem,5vw,5.6rem);margin:0 0 20px}
+.cinema-experience-copy>p{font-size:1.1rem;line-height:1.7;margin:0}
+.cinema-gallery{padding:clamp(44px,6vw,88px) 0;background:var(--almond)}
+.cinema-gallery-heading{flex-direction:row;justify-content:space-between;align-items:end;text-align:left;gap:16px}
+.cinema-gallery-heading .text-link{margin:0}
+.cinema-gallery-collage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:10px;height:clamp(360px,46vw,600px);margin-top:26px}
+.cinema-gallery-photo-main,.cinema-gallery-photo-accent,.cinema-gallery-photo-detail{position:relative;inset:auto;width:100%;height:100%;border:0;box-shadow:none;min-height:0}
+.cinema-gallery-photo-main{grid-row:1/3}
+.cinema-gallery-photo-main img{object-position:center 38%}
+.cinema-gallery-photo-accent img{object-position:center 42%}
+.cinema-gallery-photo-detail img{object-position:center}
+.cinema-visit{background:var(--ochre);color:var(--navy);padding:0}
+.cinema-visit:before{content:none}
+.cinema-visit-photo{inset:0 0 0 auto;width:34%;z-index:0}
+.cinema-visit-photo .photo img{object-position:center 35%}
+.cinema-visit-inner{position:relative;z-index:1;min-height:220px;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding:36px 35% 36px 0}
+.cinema-visit h2{font-size:clamp(2.5rem,4vw,4.5rem);max-width:none;margin:0 0 10px}
+.cinema-visit p:last-child{color:var(--navy);margin:0;font-weight:600}
+.cinema-visit .button{background:var(--navy);color:var(--almond);margin:0}
+.cinema-visit .button:hover{background:#213453}
+.menu-cinema-inner{min-height:clamp(250px,34svh,365px);padding:36px 0}
+.menu-cinema-image{width:55%}
+.menu-cinema-hero:before{background:linear-gradient(90deg,transparent 25%,#06101f40 44%,#06101f 58%)}
+.menu-cinema-title{width:40%}
+.menu-cinema-title h1,.visit-cinema-copy h1,.gallery-cinema-heading h1{font-size:clamp(3.5rem,6vw,6.2rem);line-height:1.03;margin-bottom:18px}
+.sub-cinema-menu{padding:clamp(40px,5vw,76px) 0;background:var(--paper)}
+.sub-cinema-menu-preview{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(24px,5vw,65px);padding:0}
+.sub-cinema-menu-preview .menu-coming-soon-copy{grid-column:1;grid-row:1;align-self:center}
+.sub-cinema-menu-preview .menu-coming-soon-photo{grid-column:2;grid-row:1;height:clamp(230px,28vw,380px);box-shadow:none;border-bottom:5px solid var(--ochre)}
+.sub-cinema-menu-preview h2{font-size:clamp(2.1rem,3.4vw,3.7rem);max-width:21ch}
+.sub-cinema-menu-preview .menu-coming-soon-copy p{margin-bottom:0}
+.sub-cinema-menu-end .menu-end-grid .photo{height:clamp(160px,20vw,260px)}
+.sub-cinema-menu-end .menu-end-grid>div:first-child{padding:clamp(28px,4vw,52px)}
+.sub-cinema-menu-end h2{font-size:clamp(2.25rem,3.5vw,3.8rem)}
+.about-cinema-hero{padding:clamp(30px,4vw,58px) 0 28px;background:var(--paper)}
+.about-cinema-heading{text-align:left;margin-bottom:24px}
+.about-cinema-heading h1{font-size:clamp(3.5rem,6vw,6.2rem);margin:0}
+.about-cinema-photo{height:clamp(290px,35vw,490px)}
+.about-cinema-photo .photo img{object-position:center 30%}
+.sub-cinema-story{padding:clamp(40px,6vw,80px) 0;border-top:3px solid var(--ochre)}
+.sub-cinema-story .story-grid{max-width:1120px;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(26px,5vw,70px);align-items:start}
+.sub-cinema-story h2,.sub-cinema-owners h2,.sub-cinema-about-end h2{font-size:clamp(2.6rem,4.3vw,4.8rem);line-height:1.1;margin:0 0 20px}
+.sub-cinema-story .story-paragraph,.sub-cinema-owners .story-paragraph{max-width:62ch;font-size:clamp(1.03rem,1.25vw,1.2rem);line-height:1.75}
+.sub-cinema-owners{padding:clamp(44px,6vw,88px) 0;background:var(--almond)}
+.sub-cinema-owners .story-grid{max-width:1120px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,76px)}
+.sub-cinema-owners .owners-portrait{max-width:425px;aspect-ratio:4/5;margin:0;box-shadow:7px 7px 0 var(--ochre)}
+.sub-cinema-about-end{padding:clamp(38px,5vw,70px) 0;background:var(--paper)}
+.sub-cinema-about-end .about-photo-pair{grid-template-columns:1.35fr 1fr;gap:12px;height:clamp(250px,32vw,440px)}
+.sub-cinema-about-end .about-photo-pair .photo:first-child,.sub-cinema-about-end .about-photo-pair .photo:last-child{width:100%;height:100%;margin:0;border:0;box-shadow:none}
+.gallery-cinema-hero{background:var(--navy);border-bottom:4px solid var(--ochre)}
+.gallery-cinema-hero:before{content:none}
+.gallery-cinema-heading{min-height:0;padding:clamp(28px,4vw,58px) 0;flex-direction:row;justify-content:space-between;align-items:end;text-align:left}
+.gallery-cinema-heading h1{margin:0}
+.sub-cinema-gallery{padding:28px 0 clamp(38px,5vw,68px);background:var(--paper)}
+.gallery-cinema-index{margin-bottom:16px;padding-bottom:12px}
+.gallery-cinema-mosaic{grid-auto-rows:clamp(65px,7.6vw,105px);gap:10px}
+.gallery-cinema-mosaic [data-photo-slug="team-bar"] img,.gallery-cinema-mosaic [data-photo-slug="bar-social"] img,.gallery-cinema-mosaic [data-photo-slug="group-toast"] img{object-position:center 32%}
+.gallery-expand{right:10px;bottom:10px;width:36px;height:36px;font-size:1.2rem;box-shadow:none}
+.sub-cinema-gallery-end{padding:30px 0;background:var(--ochre);color:var(--navy);border:0}
+.sub-cinema-gallery-end h2{font-size:clamp(2.4rem,4vw,4rem)}
+.sub-cinema-gallery-end .button{background:var(--navy);color:var(--almond);margin:0}
+.visit-cinema-inner{min-height:clamp(250px,33svh,345px);padding:32px 0}
+.visit-cinema-copy{width:55%}
+.visit-cinema-copy p{margin-bottom:18px;font-size:1.05rem}
+.sub-cinema-visit{padding:clamp(36px,5vw,72px) 0;background:var(--paper)}
+.visit-cinema-heading{margin-bottom:24px}
+.visit-cinema-heading h2{font-size:clamp(2.6rem,4.5vw,4.7rem);margin:0}
+.sub-cinema-visit .visit-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sub-cinema-visit .visit-information{background:var(--almond);padding:clamp(18px,2.6vw,32px)}
+.sub-cinema-visit .visit-detail{grid-template-columns:1fr;gap:8px;padding:14px 0}
+.sub-cinema-visit .visit-detail:first-child{padding-top:0}
+.sub-cinema-visit .visit-detail:last-child{padding-bottom:0}
+.sub-cinema-visit .visit-detail>span{font-size:.78rem;letter-spacing:.07em}
+.sub-cinema-visit .hours-list{margin:0 0 12px}
+.sub-cinema-visit .hours-list-row{padding:8px 0}
+.sub-cinema-visit .hours-list-row dt,.sub-cinema-visit .hours-list-row dd{font-size:.95rem}
+.sub-cinema-visit .map-frame{height:clamp(360px,36vw,510px);border:1px solid var(--rule)}
+.visit-map-intro{margin-bottom:8px}
+.site-footer{border-top:3px solid var(--ochre);padding:36px 0 22px}
+.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,72px)}
+.footer-end{justify-self:stretch;text-align:left;align-items:flex-start;display:grid;grid-template-columns:68px minmax(0,1fr);column-gap:18px;row-gap:5px}
+.footer-end .footer-mascot{grid-column:1;grid-row:1/3;width:68px;height:68px;margin:0}
+.footer-end .footer-title{grid-column:2;margin:0}
+.footer-end .footer-address{grid-column:2}
+.footer-end .footer-links{grid-column:1/-1;justify-content:flex-start;margin-top:12px;gap:12px 18px;font-size:.72rem;letter-spacing:.06em}
+.footer-signature .footer-hours-note{margin:10px 0 14px}
+.footnote{margin-top:24px}
+@media(max-width:1100px) and (min-width:821px){
+ .header-inner{grid-template-columns:135px minmax(0,1fr) 150px;gap:12px}
+ .desktop-nav{gap:clamp(12px,1.5vw,22px)}
+ .desktop-nav a,.header-visit{font-size:.69rem;letter-spacing:.055em}
+ .cinema-intro-inner{grid-template-columns:210px minmax(0,1fr) auto}
+ .cinema-intro-mark{width:66px}
+ .visit-cinema-copy{width:60%}
+}
+@media(max-width:820px){
+ .header-inner{min-height:72px}
+ .header-visit{display:inline-flex;gap:5px;letter-spacing:.045em;font-size:.7rem;align-items:center}
+ .header-actions{gap:12px}
+ .cinema-hero-inner{min-height:0;grid-template-columns:1fr;gap:24px;padding:44px 0 66px}
+ .cinema-hero-background{bottom:auto;height:420px}
+ .cinema-hero-shade{background:linear-gradient(180deg,#06101fc9 0%,#06101f9c 27%,#06101f 58%)}
+ .cinema-hero-carousel-wrap{margin:0;width:min(100%,520px)}
+ .cinema-hero .hero-carousel{height:320px}
+ .cinema-intro-inner{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px}
+ .cinema-intro-mark{display:none}
+ .cinema-drinks-heading{grid-template-columns:1fr auto}
+ .cinema-drinks-feature{grid-template-columns:1fr;gap:22px}
+ .cinema-drinks-photos{height:clamp(215px,48vw,340px)}
+ .cinema-experience{display:flex;flex-direction:column}
+ .cinema-experience-bg{position:relative;inset:auto;height:clamp(240px,45vw,355px)}
+ .cinema-experience-inner{min-height:0}
+ .cinema-experience-copy{width:100%;padding:28px 0 36px}
+ .cinema-experience-copy h2{margin-bottom:12px}
+ .cinema-gallery-collage{grid-template-columns:1fr 1fr;grid-template-rows:1.35fr 1fr;height:clamp(335px,77vw,560px)}
+ .cinema-gallery-photo-main{grid-column:1/-1;grid-row:auto}
+ .cinema-visit-inner{padding-right:38%;min-height:200px}
+ .cinema-visit-photo{width:36%}
+ .menu-cinema-inner{min-height:260px}
+ .menu-cinema-title{width:52%}
+ .menu-cinema-image{width:55%}
+ .sub-cinema-menu-preview{grid-template-columns:1fr;gap:22px}
+ .sub-cinema-menu-preview .menu-coming-soon-copy{grid-column:1;grid-row:1}
+ .sub-cinema-menu-preview .menu-coming-soon-photo{grid-column:1;grid-row:2;width:100%;max-width:none;height:clamp(210px,42vw,320px)}
+ .sub-cinema-menu-end .menu-end-grid{grid-template-columns:1fr 1fr}
+ .sub-cinema-menu-end .menu-end-grid .photo{height:220px}
+ .about-cinema-photo{height:clamp(240px,55vw,390px)}
+ .sub-cinema-story .story-grid,.sub-cinema-owners .story-grid{grid-template-columns:1fr;gap:20px}
+ .sub-cinema-owners .owners-portrait{max-width:360px}
+ .sub-cinema-story h2,.sub-cinema-owners h2{margin-bottom:14px}
+ .sub-cinema-about-end .about-photo-pair{height:clamp(170px,40vw,280px)}
+ .sub-cinema-visit .visit-grid{grid-template-columns:1fr}
+ .sub-cinema-visit .map-frame{height:380px}
+ .visit-cinema-copy{width:75%}
+ .visit-cinema-photo{width:60%}
+}
+@media(max-width:560px){
+ html{scroll-padding-top:78px}
+ .header-inner{min-height:68px;gap:8px}
+ .header-actions{gap:9px}
+ .brand-lockup,.brand-lockup img{width:124px}
+ .header-visit{font-size:.67rem}
+ .header-visit span{font-size:.9rem}
+ .nav-toggle{width:44px;height:44px}
+ .button{min-height:48px;padding:13px 16px;font-size:.79rem;gap:14px}
+ .text-link{font-size:.77rem}
+ .cinema-hero-inner{padding-top:30px;padding-bottom:58px;gap:20px}
+ .cinema-hero .hero-copy #hero-title{font-size:clamp(3.1rem,11vw,4.5rem);margin:13px 0 12px}
+ .cinema-hero .hero-description{margin-bottom:17px}
+ .cinema-hero .actions{gap:8px}
+ .cinema-hero-carousel-wrap{padding:9px 10px;margin:0}
+ .cinema-hero .hero-carousel{height:245px}
+ .cinema-hero .hero-carousel-hint{font-size:.59rem;max-width:70px}
+ .cinema-hero .hero-carousel-controls{gap:8px}
+ .cinema-hero-footer{bottom:16px}
+ .cinema-intro{padding:28px 0}
+ .cinema-intro-inner{grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}
+ .home-owners-portrait{aspect-ratio:4/5}
+ .cinema-intro-rule{width:28px;margin-bottom:9px}
+ .cinema-intro .intro-message h2{font-size:clamp(1.8rem,7vw,2.6rem);margin-bottom:9px}
+ .cinema-intro .intro-side{font-size:.9rem;line-height:1.55}
+ .cinema-intro .intro-side p{margin-bottom:10px}
+ .cinema-drinks-heading{grid-template-columns:1fr;gap:10px;margin-bottom:17px}
+ .cinema-drinks-heading h2,.cinema-gallery-heading h2{font-size:clamp(2.45rem,9vw,3.5rem)}
+ .cinema-drinks-feature{padding-top:18px}
+ .cinema-drinks-copy h3{font-size:1.75rem;margin-bottom:10px}
+ .cinema-drinks-photos{height:210px;gap:8px}
+ .cinema-experience-copy h2{font-size:2.75rem}
+ .cinema-experience-copy>p{font-size:1rem}
+ .cinema-gallery-heading{flex-direction:column;align-items:flex-start;gap:10px}
+ .cinema-gallery-collage{margin-top:18px;height:clamp(285px,85vw,380px);gap:8px}
+ .cinema-visit-photo{position:relative;inset:auto;width:100%;height:150px}
+ .cinema-visit-inner{padding:24px 0 28px;min-height:0;gap:16px}
+ .cinema-visit h2{font-size:2.45rem}
+ .menu-cinema-inner{min-height:205px;padding:25px 0;align-items:center;justify-content:flex-start}
+ .menu-cinema-image{width:100%;height:100%}
+ .menu-cinema-hero:before{background:linear-gradient(90deg,#06101fe6 0%,#06101f92 56%,#06101f29 100%)}
+ .menu-cinema-title{width:100%}
+ .menu-cinema-title h1,.visit-cinema-copy h1,.gallery-cinema-heading h1,.about-cinema-heading h1{font-size:clamp(3rem,11vw,4.5rem)}
+ .sub-cinema-menu-preview h2{font-size:2rem;line-height:1.12;margin-bottom:12px}
+ .sub-cinema-menu-end .menu-end-grid{grid-template-columns:1fr}
+ .sub-cinema-menu-end .menu-end-grid>div:first-child{padding:26px 18px}
+ .sub-cinema-menu-end .menu-end-grid .photo{height:160px}
+ .about-cinema-photo{height:clamp(220px,64vw,290px)}
+ .sub-cinema-owners .owners-portrait{max-width:280px}
+ .sub-cinema-about-end .about-photo-pair{grid-template-columns:1.25fr 1fr;gap:8px;height:170px}
+ .sub-cinema-about-end .section-heading-row{gap:8px;margin-bottom:16px}
+ .sub-cinema-about-end .section-heading-row h2{margin:0}
+ .gallery-cinema-heading{gap:14px;align-items:center}
+ .gallery-cinema-heading .text-link{white-space:nowrap}
+ .gallery-cinema-mosaic{grid-auto-rows:clamp(48px,12vw,76px);gap:8px}
+ .gallery-expand{right:7px;bottom:7px;width:30px;height:30px}
+ .sub-cinema-gallery-end{padding:22px 0}
+ .sub-cinema-gallery-end .visit-band-inner{gap:16px}
+ .visit-cinema-inner{min-height:205px;padding:24px 0}
+ .visit-cinema-copy{width:100%}
+ .visit-cinema-copy h1{margin-bottom:10px}
+ .visit-cinema-copy p{margin-bottom:14px}
+ .visit-cinema-copy .text-link{margin-top:13px}
+ .visit-cinema-photo{width:100%}
+ .visit-cinema-hero:before{background:linear-gradient(90deg,#0b172ef2,#0b172ea8 65%,#0b172e66)}
+ .sub-cinema-visit .hours-list-row dt,.sub-cinema-visit .hours-list-row dd{font-size:.93rem}
+ .sub-cinema-visit .map-frame{height:300px}
+ .visit-map-intro .map-directions{font-size:.72rem}
+ .footer-grid{grid-template-columns:1fr;gap:24px}
+ .footer-end{grid-template-columns:56px minmax(0,1fr);gap:5px 14px}
+ .footer-end .footer-mascot{width:56px;height:56px;padding:5px}
+ .footer-end .footer-links{gap:12px 16px}
+ .site-footer{padding:28px 0 18px}
+ .footnote{margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cinema-hero-background .photo img{animation:none}
+ .cinema-gallery-photo img,.gallery-cinema-mosaic .gallery-tile img{transition:none}
+}
