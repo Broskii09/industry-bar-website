@@ -761,8 +761,7 @@ h2{font-size:clamp(3.2rem,5.4vw,6.65rem)}
 .gallery-cinema-index{display:flex;justify-content:space-between;gap:12px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:28px}
 .gallery-cinema-mosaic{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:clamp(78px,9vw,130px);gap:16px}
 .gallery-cinema-mosaic .gallery-tile,.gallery-cinema-mosaic .gallery-tile.gallery-wide{height:auto;grid-column:span 4;grid-row:span 3}
-.gallery-cinema-mosaic .gallery-tile:nth-child(7n+1),.gallery-cinema-mosaic .gallery-tile:nth-child(7n+5){grid-column:span 8;grid-row:span 3}
-.gallery-cinema-mosaic .gallery-tile:nth-child(7n+4),.gallery-cinema-mosaic .gallery-tile:nth-child(7n+7){grid-column:span 4;grid-row:span 3}
+.gallery-cinema-mosaic .gallery-tile:nth-child(7n+1),.gallery-cinema-mosaic .gallery-tile:nth-child(7n+4){grid-column:span 8;grid-row:span 3}
 .gallery-cinema-mosaic .gallery-tile img{transition:transform .7s cubic-bezier(.2,.75,.2,1),filter .5s}
 .gallery-cinema-mosaic .gallery-tile:hover img{transform:scale(1.055);filter:brightness(.91)}
 .gallery-cinema-mosaic .gallery-tile:focus-visible{opacity:1;transform:none}
@@ -823,3 +822,5 @@ h2{font-size:clamp(3.2rem,5.4vw,6.65rem)}
  .sub-cinema-visit .visit-detail{grid-template-columns:1fr;gap:10px}
  .sub-cinema-visit .map-frame{height:350px}
 }
+
+@media(min-width:821px) and (max-width:1100px){.sub-cinema-visit .visit-detail{grid-template-columns:1fr;gap:10px}}
