@@ -10,52 +10,61 @@ const featured = menu.items.filter(item => item.published && item.featured).slic
 const demo = menu.source === 'demo';
 ---
 <SiteLayout title="Industry Bar | Downtown Evansville Bar, Cocktails & Pool" description="Industry Bar is a neighborhood bar in downtown Evansville with cocktails, beer, pool, darts, and TVs for the game. Visit us in the historic McCurdy building.">
-  <section class="hero section-ivory" aria-labelledby="hero-title">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> Downtown Evansville, Indiana</div>
+  <section class="hero section-ivory cinema-hero" aria-labelledby="hero-title">
+    <div class="cinema-hero-background" aria-hidden="true">
+      <Photo slug="team-bar" alt="" loading="eager" fetchpriority="high" sizes="100vw" />
+    </div>
+    <div class="cinema-hero-shade" aria-hidden="true"></div>
+    <div class="container cinema-hero-inner">
+      <div class="hero-copy cinema-hero-copy" data-reveal>
+        <div class="eyebrow light"><span class="eyebrow-line"></span> Downtown Evansville, Indiana</div>
         <p class="hero-meta">Your neighborhood bar in downtown Evansville</p>
         <h1 id="hero-title">Your place<br/><em>downtown.</em></h1>
         <p class="hero-description">Cocktails, beer, pool, darts, and TVs to catch the game. Stop in after work or meet up with friends at Industry Bar in the historic McCurdy building.</p>
         <div class="actions">
-          <a href={urlPath('menu/')} class="button button-navy">Drink menu <span aria-hidden="true">↗</span></a>
-          <a href={urlPath('visit/')} class="button button-line">Get directions <span aria-hidden="true">↗</span></a>
+          <a href={urlPath('menu/')} class="button button-ochre">Drink menu <span aria-hidden="true">↗</span></a>
+          <a href={urlPath('visit/')} class="button cinema-button-outline">Get directions <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-bottom"><span>101 SE 1st St · Evansville</span></div>
       </div>
-      <HeroCarousel />
+      <div class="cinema-hero-carousel-wrap" data-reveal>
+        <span class="cinema-carousel-label">Scenes from Industry <span aria-hidden="true">↘</span></span>
+        <HeroCarousel />
+      </div>
+      <div class="cinema-hero-footer"><span>101 SE 1st St · Evansville</span><a href="#experience" aria-label="Scroll to explore the bar">Scroll to explore <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
 
-  <section class="intro-band section-dark" aria-label="The Industry Bar experience">
-    <div class="container intro-grid">
-      <div class="intro-mark"><img src={urlPath('brand/logo-mascot.svg')} width="145" height="165" alt="" loading="lazy" /></div>
+  <section id="experience" class="intro-band section-dark cinema-intro" aria-label="The Industry Bar experience">
+    <div class="container cinema-intro-inner" data-reveal>
+      <span class="cinema-intro-rule" aria-hidden="true"></span>
       <div class="intro-message"><p class="eyebrow light">A neighborhood bar, downtown</p><h2>Good drinks.<br/><em>No big production.</em></h2></div>
       <p class="intro-side">Meet friends after work, catch up over a drink, or make a night of it downtown.</p>
+      <img class="cinema-intro-mark" src={urlPath('brand/logo-mascot.svg')} width="145" height="165" alt="" loading="lazy" />
     </div>
   </section>
 
-  <section class="section-pad section-ivory home-copy-refresh" aria-labelledby="featured-title">
+  <section class="section-pad section-ivory home-copy-refresh cinema-drinks" aria-labelledby="featured-title">
+    <div class="container cinema-drinks-heading" data-reveal>
+      <div class="eyebrow"><span class="eyebrow-line"></span> Cocktails & drinks</div>
+      <h2 id="featured-title">From <em>behind the bar.</em></h2>
+      <a class="text-link" href={urlPath('menu/')}>Full cocktail menu <span aria-hidden="true">↗</span></a>
+    </div>
     <div class="container">
-      <div class="section-heading-row">
-        <div><div class="eyebrow"><span class="eyebrow-line"></span> Cocktails & drinks</div><h2 id="featured-title">From <em>behind the bar.</em></h2></div>
-        <a class="text-link" href={urlPath('menu/')}>Full cocktail menu <span aria-hidden="true">↗</span></a>
-      </div>
       {demo ? (
-        <div class="menu-preview-feature" aria-label="Cocktail menu coming soon">
-          <div class="menu-preview-copy">
+        <div class="menu-preview-feature cinema-drinks-feature" aria-label="Cocktail menu coming soon" data-reveal>
+          <div class="menu-preview-photos cinema-drinks-photos" aria-label="Cocktail photography">
+            <Photo slug="cocktail-citrus" alt="Cocktail with citrus garnish" sizes="(max-width: 800px) 70vw, 44vw" />
+            <Photo slug="cocktail-coupe" alt="Cocktail in a coupe glass" sizes="(max-width: 800px) 55vw, 24vw" />
+          </div>
+          <div class="menu-preview-copy cinema-drinks-copy">
             <p class="eyebrow">Menu in progress</p>
             <h3>Working on the <em>drink list.</em></h3>
             <p>We're updating the online cocktail menu. Ask your bartender what's available when you visit.</p>
             <a href={urlPath('menu/')} class="text-link">Menu updates <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="menu-preview-photos" aria-label="Cocktail photography">
-            <Photo slug="cocktail-citrus" alt="Cocktail with citrus garnish" sizes="(max-width: 800px) 44vw, 22vw" />
-            <Photo slug="cocktail-coupe" alt="Cocktail in a coupe glass" sizes="(max-width: 800px) 44vw, 22vw" />
-          </div>
         </div>
       ) : (
-        <div class="featured-grid">
+        <div class="featured-grid cinema-featured-grid" data-reveal>
           {featured.map((item, index) => <a href={urlPath('menu/')} class="featured-card">
             <div class="featured-image"><Photo slug={item.image || 'cocktail-coupe'} alt="Cocktail photography from Industry Bar" sizes="(max-width: 800px) 100vw, 31vw" /></div>
             <div class="featured-bottom"><span class="featured-ordinal">0{index+1}</span><div><p>{item.category}</p><h3>{item.name}</h3></div><span class="arrow-circ" aria-hidden="true">↗</span></div>
@@ -65,15 +74,19 @@ const demo = menu.source === 'demo';
     </div>
   </section>
 
-  <section class="experience section-dark" aria-labelledby="experience-title">
-    <div class="experience-image"><Photo slug="pool-friends" alt="Guests sharing a laugh by the pool table" sizes="(max-width: 880px) 100vw, 52vw" /></div>
-    <div class="experience-copy">
-      <div class="eyebrow light">Pool, darts & sports on TV</div>
-      <h2 id="experience-title">More than <em>just drinks.</em></h2>
-      <p>Shoot pool, play darts, or watch the game on one of our TVs. Whether you're stopping in after work or spending the evening downtown, there's something to do.</p>
-      <div class="experience-pills"><span>Pool</span><span>Darts</span><span>Sports on TV</span><span>Board games</span></div>
-      <a class="text-link pale" href={urlPath('about/')}>Our story <span aria-hidden="true">↗</span></a>
+  <section class="experience section-dark cinema-experience" aria-labelledby="experience-title">
+    <div class="experience-image cinema-experience-bg"><Photo slug="pool-action" alt="Guest lining up a shot on the pool table" loading="lazy" sizes="100vw" /></div>
+    <div class="cinema-experience-shade" aria-hidden="true"></div>
+    <div class="container cinema-experience-inner">
+      <div class="experience-copy cinema-experience-copy" data-reveal>
+        <div class="eyebrow light">Pool, darts & sports on TV</div>
+        <h2 id="experience-title">More than <em>just drinks.</em></h2>
+        <p>Shoot pool, play darts, or watch the game on one of our TVs. Whether you're stopping in after work or spending the evening downtown, there's something to do.</p>
+        <div class="experience-pills"><span>Pool</span><span>Darts</span><span>Sports on TV</span><span>Board games</span></div>
+        <a class="text-link pale" href={urlPath('about/')}>Our story <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
+    <div class="cinema-experience-caption" aria-hidden="true">Good company · A little competition</div>
   </section>
 
   {events.length > 0 && <section id="upcoming-events" class="section-pad section-ivory" aria-labelledby="events-title">
@@ -81,11 +94,22 @@ const demo = menu.source === 'demo';
       <div class="event-list">{events.slice(0, 3).map(event => <a href={urlPath(`events/${event.slug}/`)} class="event-list-item" data-event-end={event.end_at || event.start_at}><span>{eventDate(event.start_at, {month:'short',day:'numeric'})}</span><strong>{event.title}</strong><span aria-hidden="true">↗</span></a>)}</div>
     </div></section>}
 
-  <section class="section-pad section-ivory gallery-teaser" aria-labelledby="gallery-title">
-    <div class="container">
-      <div class="section-heading-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> Photos from the bar</div><h2 id="gallery-title">Inside <em>Industry Bar.</em></h2></div><a href={urlPath('gallery/')} class="text-link">See the photos <span aria-hidden="true">↗</span></a></div>
-      <div class="teaser-grid"><Photo slug="group-toast" alt="Friends raising glasses together" sizes="(max-width: 800px) 100vw, 48vw" /><Photo slug="darts-throw" alt="Guest enjoying a game of darts" sizes="(max-width: 800px) 50vw, 25vw" /><Photo slug="cheers-detail" alt="An overhead detail of drinks being raised" sizes="(max-width: 800px) 50vw, 25vw" /></div>
+  <section class="section-pad section-ivory gallery-teaser cinema-gallery" aria-labelledby="gallery-title">
+    <div class="container cinema-gallery-heading" data-reveal>
+      <div class="eyebrow"><span class="eyebrow-line"></span> Photos from the bar</div>
+      <h2 id="gallery-title">Inside <em>Industry Bar.</em></h2>
+      <a href={urlPath('gallery/')} class="text-link">See the photos <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="container cinema-gallery-collage" data-reveal>
+      <div class="cinema-gallery-photo cinema-gallery-photo-main"><Photo slug="group-toast" alt="Friends raising glasses together" sizes="(max-width: 800px) 88vw, 61vw" /></div>
+      <div class="cinema-gallery-photo cinema-gallery-photo-accent"><Photo slug="darts-throw" alt="Guest enjoying a game of darts" sizes="(max-width: 800px) 40vw, 24vw" /></div>
+      <div class="cinema-gallery-photo cinema-gallery-photo-detail"><Photo slug="cheers-detail" alt="An overhead detail of drinks being raised" sizes="(max-width: 800px) 48vw, 29vw" /></div>
+      <span class="cinema-gallery-caption">See you at the bar.</span>
     </div>
   </section>
-  <section class="visit-band section-ochre"><div class="container visit-band-inner"><div><p class="eyebrow">Downtown Evansville</p><h2>Find us <em>at the McCurdy.</em></h2><p>101 SE 1st Street · Evansville, Indiana 47708</p></div><a href={urlPath('visit/')} class="button button-navy">Get directions <span aria-hidden="true">↗</span></a></div></section>
+  <section class="visit-band section-ochre cinema-visit"><div class="cinema-visit-photo" aria-hidden="true"><Photo slug="bar-social" alt="" loading="lazy" sizes="100vw" /></div><div class="container visit-band-inner cinema-visit-inner" data-reveal><div><p class="eyebrow light">Downtown Evansville</p><h2>Find us <em>at the McCurdy.</em></h2><p>101 SE 1st Street · Evansville, Indiana 47708</p></div><a href={urlPath('visit/')} class="button button-ochre">Get directions <span aria-hidden="true">↗</span></a></div></section>
 </SiteLayout>
+
+<script>
+  import '../scripts/home-cinema.ts';
+</script>
