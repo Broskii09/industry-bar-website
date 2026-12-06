@@ -25,3 +25,6 @@ See [ART_DIRECTION_AUDIT.md](ART_DIRECTION_AUDIT.md) for the screenshot-based ar
 
 ## Motion continuation
 See [MOTION_INTERACTION_AUDIT.md](MOTION_INTERACTION_AUDIT.md) for timing tokens, gesture and focus corrections, and the non-deploying interaction QA. Preserve approved copy and resting layouts.
+
+## Content management continuation
+See [CONTENT_MANAGEMENT.md](CONTENT_MANAGEMENT.md) for the owner workbook, CSV validation, manual release workflow and safeguards. No live sheet, token or production changes authorized.

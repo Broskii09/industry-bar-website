@@ -14,6 +14,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build-and-deploy:
+    # Never let a manual dispatch of a review branch deploy to GitHub Pages.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -33,7 +35,7 @@ jobs:
             echo "BASE_PATH=/$REPO_NAME/" >> "$GITHUB_ENV"
           fi
       - name: Install packages
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Test sheet parser
         run: npm run test:content
       - name: Build TEST website

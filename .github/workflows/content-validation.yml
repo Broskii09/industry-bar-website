@@ -1,0 +1,24 @@
+name: Validate connected Industry Bar content (no deployment)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run parser and schema regression tests
+        run: npm run test:content
+      - name: Validate configured public CSV feeds without writing
+        env:
+          SITE_MODE: preview
+          PUBLIC_ALLOW_INDEXING: 'false'
+          MENU_CSV_URL: ${{ secrets.MENU_CSV_URL }}
+          EVENTS_CSV_URL: ${{ secrets.EVENTS_CSV_URL }}
+          FOOD_CSV_URL: ${{ secrets.FOOD_CSV_URL }}
+        run: npm run content:validate

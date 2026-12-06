@@ -3,18 +3,20 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
+import { prepareContent, writePrepared } from '../scripts/sync-sheets.mjs';
 const paths=['menu','food','events'].map(n=>'src/data/'+n+'.generated.json');
 const originals=paths.map(p=>readFileSync(p));
-const item=(id,name,category,ingredients,featured=false)=>({id,name,category,ingredients,description:'Synthetic QA fixture',price:'$10',image:'cocktail-coupe',featured,published:true});
-const future=new Date(Date.now()+86400000).toISOString(),past=new Date(Date.now()-86400000).toISOString();
-const data=[
- [item('qa-1','QA Lime','Refreshing','lime',true),item('qa-2','QA Whiskey','Spirit-forward','whiskey')],
- [{id:'qa-food',name:'QA Snack',category:'Snacks',description:'Synthetic fixture',price:'$5',published:true}],
- [{slug:'qa-future',title:'QA Upcoming Event',description:'Synthetic event',start_at:future,end_at:future,published:true},{slug:'qa-past',title:'QA Past Event',description:'Synthetic event',start_at:past,end_at:past,published:true}]
-];
+const future=new Date(Date.now()+86400000).toISOString().replace('.000Z','Z').replace(/\.\d{3}Z$/,'Z'),past=new Date(Date.now()-86400000).toISOString().replace(/\.\d{3}Z$/,'Z');
+const data={
+ Cocktails:'id,name,category,ingredients,description,price,image,featured,published,sort_order\nqa-2,QA Whiskey,Spirit-forward,whiskey,Synthetic fixture,$10,cocktail-red,FALSE,TRUE,20\nqa-1,QA Lime,Refreshing,lime,Synthetic fixture,$10,cocktail-coupe,TRUE,TRUE,10\nqa-draft,QA Hidden,Classic,,,,,FALSE,FALSE,0\n',
+ Food:'id,name,category,description,price,published,sort_order\nqa-food,QA Snack,Snacks,Synthetic fixture,$5,TRUE,10\n',
+ Events:'slug,title,description,start_at,end_at,published,image\nqa-future,QA Upcoming Event,Synthetic event,'+future+','+future+',TRUE,group-toast\nqa-past,QA Past Event,Synthetic event,'+past+','+past+',TRUE,\n'
+};
+const fixtureUrl='https://docs.google.com/spreadsheets/d/e/synthetic-only/pub?output=csv';
 let server,browser;
 try {
- for(let i=0;i<paths.length;i++)writeFileSync(paths[i],JSON.stringify({source:'google-sheets',items:data[i],generatedAt:new Date().toISOString()}));
+ const prepared=await prepareContent({MENU_CSV_URL:fixtureUrl,FOOD_CSV_URL:fixtureUrl,EVENTS_CSV_URL:fixtureUrl},async(_,kind)=>data[kind]);
+ writePrepared(prepared,'src/data');
  const result=spawnSync('npm',['exec','--','astro','build','--outDir','dist-fixtures'],{stdio:'inherit',env:{...process.env,SITE_MODE:'preview',PUBLIC_ALLOW_INDEXING:'false',SITE_URL:'http://127.0.0.1:4322',BASE_PATH:'/industry-bar-website/'}});
  assert.equal(result.status,0,'fixture Astro build');
  symlinkSync('.','dist-fixtures/industry-bar-website','dir');
@@ -32,6 +34,8 @@ try {
  assert.equal(await page.getByText('QA Past Event',{exact:true}).count(),0);
  await page.goto(origin+'menu/',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('.menu-item:visible').count(),2);
+ assert.deepEqual(await page.locator('.menu-item h3').allTextContents(),['QA Lime','QA Whiskey']);
+ assert.equal(await page.getByText('QA Hidden',{exact:true}).count(),0);
  assert.equal(await page.locator('.menu-coming-soon').count(),0);
  await page.locator('#menu-search').fill('lime');
  await page.waitForFunction(()=>document.querySelectorAll('.menu-item:not([hidden])').length===1);
@@ -45,6 +49,7 @@ try {
  assert.equal(await page.getByText('QA Snack',{exact:true}).count(),1);
  await page.goto(origin+'events/qa-future/',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('h1').innerText(),'QA Upcoming Event');
+ await page.locator('.event-photo img').evaluate(img=>img.decode());
  await page.goto(origin+'events/qa-past/',{waitUntil:'domcontentloaded'});
  assert.equal(await page.getByText('This event has ended.').count(),1);
  console.log('PASS populated menu search, categories, empty state, food, featured cards and event routes');

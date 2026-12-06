@@ -1,2 +1,1 @@
-id,name,category,ingredients,description,price,image,featured,published
-sample-01,Example cocktail,Seasonal,"Example citrus, herbs",Replace this with approved copy,,cocktail-coupe,TRUE,FALSE
+id,name,category,ingredients,description,price,image,featured,published,sort_order

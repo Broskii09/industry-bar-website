@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import Photo from '../../components/Photo.astro';
 import { eventDate, urlPath } from '../../lib/site.js';
 import data from '../../data/events.generated.json';
 export function getStaticPaths() {
@@ -11,10 +12,11 @@ const schema = {
   '@context':'https://schema.org', '@type':'Event', name:event.title,
   startDate:event.start_at, endDate:event.end_at || undefined,
   description:event.description,
+  ...(event.image ? {image:new URL(urlPath('images/'+event.image+'.jpg'),Astro.site||Astro.url.origin).href} : {}),
   eventStatus:'https://schema.org/EventScheduled',
   location:{'@type':'Place', name:'Industry Bar', address:{'@type':'PostalAddress',streetAddress:'101 SE 1st St',addressLocality:'Evansville',addressRegion:'IN',postalCode:'47708',addressCountry:'US'}}
 };
 ---
 <SiteLayout title={`${event.title} | Industry Bar Events`} description={event.description} schema={schema}>
-  <section class="page-intro section-ivory event-detail"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> Event</div><h1>{event.title}</h1><p>{eventDate(event.start_at)}</p>{past && <p class="content-notice">This event has ended.</p>}<p>{event.description}</p><a class="button button-navy" href={urlPath('/visit/')}>Get directions <span aria-hidden="true">↗</span></a></div></section>
+  <section class="page-intro section-ivory event-detail"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> Event</div><h1>{event.title}</h1><p>{eventDate(event.start_at)}</p>{past && <p class="content-notice">This event has ended.</p>}<p>{event.description}</p>{event.image && <div class="event-photo" style="margin:24px 0;max-width:720px"><Photo slug={event.image} alt="" sizes="(max-width: 820px) 92vw, 720px" /></div>}<a class="button button-navy" href={urlPath('/visit/')}>Get directions <span aria-hidden="true">↗</span></a></div></section>
 </SiteLayout>

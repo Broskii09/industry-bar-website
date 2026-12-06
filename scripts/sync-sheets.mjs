@@ -1,107 +1,245 @@
-/** Build-time Google Sheets CSV ingestion. Source is a published, read-only CSV for each tab. */
+/** Build-time import of public CSV exports. No credentials or sheet URLs in diagnostics. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-if (fs.existsSync('.env') && typeof process.loadEnvFile === 'function') process.loadEnvFile('.env');
-const dir = path.resolve('src/data');
-const production = process.env.SITE_MODE === 'production';
-const menuFile = path.join(dir, 'menu.generated.json');
-const eventsFile = path.join(dir, 'events.generated.json');
-const foodFile = path.join(dir, 'food.generated.json');
-const photos = new Set(['cocktail-coupe', 'cocktail-red', 'cocktail-citrus', 'cocktail-copper', 'pool-action', 'pool-friends', 'group-toast', 'team-bar']);
-const required = (value, name, row) => {
-  const v = String(value ?? '').trim();
-  if (!v) throw new Error(`Missing ${name} in row ${row}`);
-  return v;
-};
-const bool = v => ['true','yes','y','1','published'].includes(String(v ?? '').trim().toLowerCase());
+export const IMAGE_SLUGS = Object.freeze(['bar-social','cheers-detail','cocktail-citrus','cocktail-copper','cocktail-coupe','cocktail-red','darts-throw','darts-wide','group-toast','pool-action','pool-detail','pool-friends','pool-together','team-bar']);
+const photos = new Set(IMAGE_SLUGS);
 const normalize = v => String(v ?? '').trim();
+const ROW = Symbol('CSV row');
+const MAX_BYTES=2*1024*1024;
+const MAX_ROWS=5000;
+const schemas = {
+  Cocktails:{required:['id','name','category','published'],allowed:['id','name','category','ingredients','description','price','image','featured','published','sort_order']},
+  Food:{required:['id','name','published'],allowed:['id','name','category','description','price','published','sort_order']},
+  Events:{required:['slug','title','description','published'],allowed:['slug','title','description','start_at','end_at','start_local','end_local','image','published']}
+};
+const fail = (row, message) => {throw new Error('Row '+row+': '+message);};
+const required = (value,name,row) => normalize(value) || fail(row,'Missing '+name);
+const bool = (value,name,row) => {
+  const v=normalize(value).toLowerCase();
+  if(['true','yes','y','1','published'].includes(v))return true;
+  if(['','false','no','n','0','unpublished','draft'].includes(v))return false;
+  fail(row,'Invalid '+name+' flag; use TRUE or FALSE');
+};
+const order = (value,row) => {
+  const v=normalize(value);
+  if(!v)return null;
+  if(!/^\d+$/.test(v)||!Number.isSafeInteger(Number(v))||Number(v)>999999)fail(row,'sort_order must be a whole number from 0 to 999999');
+  return Number(v);
+};
+const sortItems = items => items.sort((a,b)=>(a.sort_order??Infinity)-(b.sort_order??Infinity));
+const imageKey = (value,row,fallback=null) => {
+  const key=normalize(value);
+  if(key&&!photos.has(key))fail(row,'Unknown image slug; choose an approved image key');
+  return key||fallback;
+};
+const unique = (set,id,row,label) => {
+  const key=id.toLowerCase();
+  if(set.has(key))fail(row,'Duplicate '+label+': '+id);
+  set.add(key);
+};
+function text(value,name,row,max,needed=false){
+  const v=needed?required(value,name,row):normalize(value);
+  if(v.length>max)fail(row,name+' exceeds '+max+' characters');
+  return v;
+}
 
-export function parseCsv(csv) {
-  const rows = []; let field = '', row = [], inQuotes = false;
-  csv = csv.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
-  for (let i=0;i<csv.length;i++) {
-    const char=csv[i];
-    if (inQuotes) {
-      if (char === '"' && csv[i+1] === '"') { field += '"'; i++; }
-      else if (char === '"') inQuotes = false;
-      else field += char;
-    } else {
-      if (char === '"') inQuotes=true;
-      else if (char === ',') { row.push(field); field=''; }
-      else if (char === '\n') { row.push(field); rows.push(row); row=[]; field=''; }
-      else field += char;
+// Strict CSV parser: quoted commas/newlines, escaped quotes, physical source rows.
+export function parseCsv(csv,kind) {
+  if(typeof csv!=='string'||Buffer.byteLength(csv)>MAX_BYTES)throw new Error('CSV exceeds 2 MiB or is not text');
+  csv=csv.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  const records=[];let fields=[],field='',state='start',line=1,rowStart=1;
+  const pushField=()=>{fields.push(field);field='';state='start';};
+  const pushRecord=()=>{pushField();records.push({fields,row:rowStart});fields=[];if(records.length>MAX_ROWS+1)throw new Error('CSV exceeds '+MAX_ROWS+' data rows');};
+  for(let i=0;i<csv.length;i++){
+    const ch=csv[i];
+    if(state==='quoted'){
+      if(ch==='"'){
+        if(csv[i+1]==='"'){field+='"';i++;}
+        else state='closed';
+      }else{field+=ch;if(ch==='\n')line++;}
+      continue;
     }
+    if(ch===','){pushField();continue;}
+    if(ch==='\n'){pushRecord();line++;rowStart=line;continue;}
+    if(state==='closed')fail(line,'Unexpected character after closing quote');
+    if(ch==='"'){
+      if(state!=='start')fail(line,'Quote inside unquoted field');
+      state='quoted';
+    }else{field+=ch;state='plain';}
   }
-  if (inQuotes) throw new Error('Unclosed quote in CSV');
-  if (field || row.length) { row.push(field); rows.push(row); }
-  const headers = (rows.shift() || []).map(x => x.trim().toLowerCase());
-  if (!headers.length) throw new Error('CSV missing header row');
-  if (new Set(headers).size !== headers.length) throw new Error('Duplicate CSV headers');
-  return rows.filter(values => values.some(v=>v.trim())).map((values,idx) => {
-    if (values.length !== headers.length) throw new Error(`CSV row ${idx+2} has ${values.length} fields; expected ${headers.length}`);
-    return Object.fromEntries(headers.map((key, i)=>[key,values[i]]));
+  if(state==='quoted')fail(rowStart,'Unclosed quote in CSV');
+  if(field||fields.length||state!=='start')pushRecord();
+  const headers=(records.shift()?.fields||[]).map(v=>v.trim().toLowerCase());
+  if(!headers.length||headers.some(h=>!h))throw new Error('CSV missing or blank header');
+  if(new Set(headers).size!==headers.length)throw new Error('Duplicate CSV headers');
+  if(kind){
+    const schema=schemas[kind];
+    if(!schema)throw new Error('Unknown sheet type');
+    const missing=schema.required.filter(h=>!headers.includes(h));
+    if(kind==='Events'&&!headers.includes('start_at')&&!headers.includes('start_local'))missing.push('start_at or start_local');
+    if(missing.length)throw new Error('Missing CSV column(s): '+missing.join(', '));
+    const unknown=headers.filter(h=>!schema.allowed.includes(h));
+    if(unknown.length)throw new Error('Unrecognized CSV column(s): '+unknown.join(', '));
+  }
+  return records.filter(record=>record.fields.some(v=>v.trim())).map(({fields,row})=>{
+    if(fields.length!==headers.length)fail(row,'CSV has '+fields.length+' fields; expected '+headers.length);
+    const entry=Object.fromEntries(headers.map((key,i)=>[key,fields[i]]));
+    Object.defineProperty(entry,ROW,{value:row});
+    return entry;
   });
 }
-export function mapMenu(rows) {
-  const ids = new Set();
-  return rows.filter(row => bool(row.published)).map((row,i) => {
-    const id = required(row.id, 'id', i+2);
-    if (ids.has(id)) throw new Error(`Duplicate menu id: ${id}`);
-    ids.add(id);
-    const image = normalize(row.image);
-    if (image && !photos.has(image)) throw new Error(`Unknown image slug '${image}' for menu item ${id}`);
-    return {id, name:required(row.name,'name',i+2), category:required(row.category,'category',i+2),
-      ingredients:normalize(row.ingredients),description:normalize(row.description),price:normalize(row.price)||null,
-      image:image || 'cocktail-coupe',featured:bool(row.featured), published:true};
+function publishedRows(rows,mapper){
+  const items=[];
+  rows.forEach((entry,index)=>{
+    const row=entry[ROW]??index+2;
+    if(bool(entry.published,'published',row))items.push(mapper(entry,row));
+  });
+  return items;
+}
+export function mapMenu(rows){
+  const ids=new Set();
+  return sortItems(publishedRows(rows,(r,n)=>{
+    const id=text(r.id,'id',n,100,true);unique(ids,id,n,'menu id');
+    return {id,name:text(r.name,'name',n,100,true),category:text(r.category,'category',n,60,true),
+      ingredients:text(r.ingredients,'ingredients',n,500),description:text(r.description,'description',n,1000),
+      price:text(r.price,'price',n,40)||null,image:imageKey(r.image,n,'cocktail-coupe'),
+      featured:bool(r.featured,'featured',n),published:true,sort_order:order(r.sort_order,n)};
+  }));
+}
+export function mapFood(rows){
+  const ids=new Set();
+  return sortItems(publishedRows(rows,(r,n)=>{
+    const id=text(r.id,'id',n,100,true);unique(ids,id,n,'food id');
+    return {id,name:text(r.name,'name',n,100,true),category:text(r.category,'category',n,60),
+      description:text(r.description,'description',n,1000),price:text(r.price,'price',n,40)||null,
+      published:true,sort_order:order(r.sort_order,n)};
+  }));
+}
+const localFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const wallParts=ms=>{
+  const parts=Object.fromEntries(localFormatter.formatToParts(new Date(ms)).map(p=>[p.type,p.value]));
+  return [parts.year,parts.month,parts.day,parts.hour,parts.minute,parts.second].map(Number);
+};
+const stamp=([y,m,d,h,mi,s])=>Date.UTC(y,m-1,d,h,mi,s);
+function validWall(parts){
+  const [y,m,d,h,mi,s]=parts;
+  if(y<1900||y>9999||m<1||m>12||d<1||d>31||h>23||mi>59||s>59)return false;
+  const date=new Date(stamp(parts));
+  return date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d;
+}
+export function localToIso(value,row=2,field='start_local'){
+  const match=normalize(value).match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if(!match)fail(row,field+' must be YYYY-MM-DD HH:mm in Evansville local time');
+  const parts=match.slice(1).map(v=>Number(v??0));
+  if(!validWall(parts))fail(row,'Invalid calendar date/time in '+field);
+  const wall=stamp(parts);
+  // Sample both sides of a DST boundary; round-trip every possible offset.
+  const offsets=new Set([-86400000,0,86400000].map(delta=>stamp(wallParts(wall+delta))-(wall+delta)));
+  const matches=[...offsets].map(offset=>wall-offset).filter(ms=>wallParts(ms).every((v,i)=>v===parts[i]));
+  if(matches.length!==1)fail(row,field+(matches.length?' is ambiguous at the daylight-saving transition; use explicit timezone-qualified timestamp':' does not exist in Evansville local time (daylight-saving transition)'));
+  return new Date(matches[0]).toISOString();
+}
+function explicitIso(value,row,field){
+  const match=normalize(value).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(Z|[+-]\d{2}:\d{2})$/);
+  if(!match||!validWall(match.slice(1,7).map(v=>Number(v??0)))||!Number.isFinite(Date.parse(value)))fail(row,'Invalid timezone-qualified '+field);
+  const zone=match[7];
+  if(zone!=='Z'&&(Number(zone.slice(1,3))>14||Number(zone.slice(4))>59||(Number(zone.slice(1,3))===14&&Number(zone.slice(4))!==0)))fail(row,'Invalid timezone-qualified '+field);
+  return normalize(value);
+}
+function eventTime(row,kind,n,needed=false){
+  const local=normalize(row[kind+'_local']),iso=normalize(row[kind+'_at']);
+  if(local&&iso)fail(n,'Use either '+kind+'_local or '+kind+'_at, not both');
+  if(local)return localToIso(local,n,kind+'_local');
+  if(iso)return explicitIso(iso,n,kind+'_at');
+  if(needed)fail(n,'Missing '+kind+'_local or '+kind+'_at');
+  return null;
+}
+export function mapEvents(rows){
+  const slugs=new Set();
+  return publishedRows(rows,(r,n)=>{
+    const slug=text(r.slug,'slug',n,100,true);
+    if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))fail(n,'Invalid event slug; use lowercase words separated by hyphens');
+    unique(slugs,slug,n,'event slug');
+    const start_at=eventTime(r,'start',n,true),end_at=eventTime(r,'end',n);
+    if(end_at&&Date.parse(end_at)<Date.parse(start_at))fail(n,'Event ends before start');
+    return {slug,title:text(r.title,'title',n,120,true),description:text(r.description,'description',n,3000,true),
+      start_at,end_at,image:imageKey(r.image,n),published:true};
   });
 }
-export function mapEvents(rows) {
-  const slugs = new Set();
-  return rows.filter(row => bool(row.published)).map((row,i) => {
-    const slug = required(row.slug,'slug',i+2);
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`Invalid event slug '${slug}'`);
-    if (slugs.has(slug)) throw new Error(`Duplicate event slug: ${slug}`);
-    slugs.add(slug);
-    const start_at = required(row.start_at,'start_at',i+2);
-    const end_at = normalize(row.end_at) || null;
-    const iso=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/;
-    if (!iso.test(start_at) || Number.isNaN(Date.parse(start_at))) throw new Error(`Invalid timezone-qualified start_at: ${slug}`);
-    if (end_at && (!iso.test(end_at) || Number.isNaN(Date.parse(end_at)))) throw new Error(`Invalid timezone-qualified end_at: ${slug}`);
-    if (end_at && Date.parse(end_at) < Date.parse(start_at)) throw new Error(`Event ends before start: ${slug}`);
-    return {slug,title:required(row.title,'title',i+2),description:required(row.description,'description',i+2),start_at,end_at,published:true};
-  });
+export function validateCsvUrl(raw,redirect=false){
+  let u;try{u=new URL(raw);}catch{throw new Error('Invalid CSV URL');}
+  const host=u.hostname;
+  const permitted=host==='docs.google.com'||(redirect&&host.endsWith('.googleusercontent.com'));
+  if(u.protocol!=='https:'||!permitted||u.username||u.password||u.port||(!redirect&&!u.pathname.startsWith('/spreadsheets/')))throw new Error('CSV URL must be an HTTPS Google Sheets export');
+  return u;
 }
-async function pull(url,label) {
-  const u = new URL(url);
-  if (u.protocol !== 'https:' || u.hostname !== 'docs.google.com') throw new Error(`${label}: CSV URL must be an https://docs.google.com/... URL`);
-  const response = await fetch(url,{signal:AbortSignal.timeout(20000)});
-  if (!response.ok) throw new Error(`${label}: HTTP ${response.status}`);
-  const text = await response.text();
-  if (text.trim().startsWith('<')) throw new Error(`${label}: URL returned HTML (check sheet publishing/access)`);
-  return parseCsv(text);
+async function pull(raw){
+  let url=validateCsvUrl(raw),response;
+  const signal=AbortSignal.timeout(20000);
+  for(let n=0;n<=4;n++){
+    try{response=await fetch(url,{signal,redirect:'manual'});}catch{throw new Error('CSV fetch failed or timed out');}
+    if(![301,302,303,307,308].includes(response.status))break;
+    const next=response.headers.get('location');
+    await response.body?.cancel();
+    if(!next||n===4)throw new Error('Too many CSV redirects');
+    url=validateCsvUrl(new URL(next,url).href,true);
+  }
+  if(!response?.ok)throw new Error('CSV request failed: HTTP '+response?.status);
+  const type=response.headers.get('content-type')||'';
+  if(/text\/html/i.test(type))throw new Error('CSV URL returned HTML; check published access');
+  if(Number(response.headers.get('content-length'))>MAX_BYTES)throw new Error('CSV exceeds 2 MiB');
+  const reader=response.body?.getReader();if(!reader)throw new Error('Empty CSV response');
+  let bytes=0;const decoder=new TextDecoder();let result='';
+  try{
+    while(true){const {value,done}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>MAX_BYTES)throw new Error('CSV exceeds 2 MiB');result+=decoder.decode(value,{stream:true});}
+    result+=decoder.decode();
+  }finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
+  if(result.trimStart().startsWith('<'))throw new Error('CSV URL returned HTML; check published access');
+  return result;
 }
-async function main() {
-  const menuUrl=process.env.MENU_CSV_URL;
-  const eventUrl=process.env.EVENTS_CSV_URL;
-  const foodUrl=process.env.FOOD_CSV_URL;
-  if (production && !menuUrl) throw new Error('SITE_MODE=production requires MENU_CSV_URL. Refusing to deploy demo menu.');
-  if (!production && process.env.PUBLIC_ALLOW_INDEXING === 'true') throw new Error('Preview mode cannot enable search indexing. Set SITE_MODE=production and connect a real menu.');
-  if (production && process.env.PUBLIC_ALLOW_INDEXING !== 'true') console.warn('Production mode has indexing disabled.');
-  // Fetch and validate EVERYTHING before writing: failure keeps the last successful deployment.
-  const prepared=[];
-  if (menuUrl) {const items=mapMenu(await pull(menuUrl,'MENU_CSV_URL'));prepared.push([menuFile,{source:'google-sheets',generatedAt:new Date().toISOString(),items}]);}
-  if (foodUrl) {
-    const items= (await pull(foodUrl,'FOOD_CSV_URL')).filter(row=>bool(row.published)).map((row,i)=>({
-      id:required(row.id,'id',i+2),name:required(row.name,'name',i+2),description:normalize(row.description),
-      category:normalize(row.category),price:normalize(row.price)||null,published:true
-    }));
-    prepared.push([foodFile,{source:'google-sheets',generatedAt:new Date().toISOString(),items}]);
-  } else prepared.push([foodFile,{source:'none',generatedAt:null,items:[]}]);
-  if (eventUrl) {const items=mapEvents(await pull(eventUrl,'EVENTS_CSV_URL'));prepared.push([eventsFile,{source:'google-sheets',generatedAt:new Date().toISOString(),items}]);}
-  else prepared.push([eventsFile,{source:'none',generatedAt:null,items:[]}]);
-  for (const [file,value] of prepared) fs.writeFileSync(file,JSON.stringify(value,null,2)+'\n');
-  if (!menuUrl) console.log('Using clearly labeled sample cocktail data for prototype only.');
-  console.log('Sheet sync complete:',prepared.map(x=>path.basename(x[0])).join(', ')||'no remote sheets');
+const feeds=[
+  ['Cocktails','MENU_CSV_URL','menu.generated.json',mapMenu],
+  ['Food','FOOD_CSV_URL','food.generated.json',mapFood],
+  ['Events','EVENTS_CSV_URL','events.generated.json',mapEvents]
+];
+export async function prepareContent(env,loadCsv=pull,{requireMenu=false}={}){
+  const production=env.SITE_MODE==='production';
+  if((production||requireMenu)&&!env.MENU_CSV_URL)throw new Error('MENU_CSV_URL is required; refusing to validate or publish demo content');
+  if(!production&&env.PUBLIC_ALLOW_INDEXING==='true')throw new Error('Preview mode cannot enable search indexing');
+  const errors=[],prepared=[],generatedAt=new Date().toISOString();
+  for(const [kind,key,file,map] of feeds){
+    if(!env[key]){
+      const value=kind==='Cocktails'?JSON.parse(fs.readFileSync(new URL('../src/data/menu.demo.json',import.meta.url),'utf8')):{source:'none',generatedAt:null,items:[]};
+      prepared.push([file,value]);continue;
+    }
+    try{
+      validateCsvUrl(env[key]);
+      const items=map(parseCsv(await loadCsv(env[key],kind),kind));
+      prepared.push([file,{source:'google-sheets',generatedAt,items}]);
+    }catch(err){errors.push(kind+': '+err.message);}
+  }
+  if(errors.length)throw new Error(errors.join('\n'));
+  return prepared;
 }
-if (process.argv[1] && path.resolve(process.argv[1])===path.resolve(new URL(import.meta.url).pathname)) main().catch(err=>{ console.error(err.message);process.exitCode=1; });
+export function writePrepared(prepared,dir){
+  const staged=[];
+  try{
+    for(const [file,value] of prepared){
+      const target=path.join(dir,file),temp=target+'.tmp-'+process.pid;
+      staged.push([temp,target]);
+      fs.writeFileSync(temp,JSON.stringify(value,null,2)+'\n');
+    }
+    for(const [temp,target] of staged)fs.renameSync(temp,target);
+  }finally{for(const [temp] of staged)fs.rmSync(temp,{force:true});}
+}
+async function main(){
+  if(fs.existsSync('.env')&&typeof process.loadEnvFile==='function')process.loadEnvFile('.env');
+  const check=process.argv.includes('--check');
+  const prepared=await prepareContent(process.env,pull,{requireMenu:check});
+  if(!check)writePrepared(prepared,path.resolve('src/data'));
+  for(const [file,value] of prepared)console.log(file+': '+value.items.length+' row(s), source='+value.source);
+  console.log(check?'Validation passed; no files written.':'Sheet sync complete.');
+}
+if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url)main().catch(err=>{console.error(err.message);process.exitCode=1;});
