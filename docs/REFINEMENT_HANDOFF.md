@@ -22,3 +22,6 @@ See [COPY_AND_LAYOUT_AUDIT.md](COPY_AND_LAYOUT_AUDIT.md) for the subsequent copy
 
 ## Visual continuation
 See [ART_DIRECTION_AUDIT.md](ART_DIRECTION_AUDIT.md) for the screenshot-based art direction and UX audit following the copy overhaul. Existing revised public copy is preserved. Review branch only; no deployment.
+
+## Motion continuation
+See [MOTION_INTERACTION_AUDIT.md](MOTION_INTERACTION_AUDIT.md) for timing tokens, gesture and focus corrections, and the non-deploying interaction QA. Preserve approved copy and resting layouts.

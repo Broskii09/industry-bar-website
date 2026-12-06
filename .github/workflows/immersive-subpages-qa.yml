@@ -38,6 +38,7 @@ jobs:
         run: |
           node tests/home-cinema-browser.mjs
           node tests/subpage-cinema-browser.mjs
+          node tests/motion-browser.mjs
       - name: Exercise populated content with isolated synthetic fixtures
         run: node tests/populated-content-browser.mjs
       - uses: actions/upload-artifact@v4

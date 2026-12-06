@@ -1,28 +1,57 @@
 const navButton = document.querySelector<HTMLButtonElement>('#nav-toggle');
 const nav = document.querySelector<HTMLElement>('#mobile-nav');
-function closeNav() {
+const header = document.querySelector<HTMLElement>('.site-header');
+const mobile = window.matchMedia('(max-width: 820px)');
+const navIsOpen = () => navButton?.getAttribute('aria-expanded') === 'true';
+
+function closeNav(restoreFocus = false) {
   if (!navButton || !nav) return;
   navButton.setAttribute('aria-expanded', 'false');
   navButton.setAttribute('aria-label', 'Open navigation');
   nav.hidden = true;
   document.body.classList.remove('nav-open');
+  if (restoreFocus) navButton.focus({preventScroll:true});
 }
 navButton?.addEventListener('click', () => {
   if (!nav) return;
-  const open = navButton.getAttribute('aria-expanded') !== 'true';
-  navButton.setAttribute('aria-expanded', String(open));
-  navButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  nav.hidden = !open;
-  document.body.classList.toggle('nav-open', open);
+  if (navIsOpen()) { closeNav(true); return; }
+  navButton.setAttribute('aria-expanded','true');
+  navButton.setAttribute('aria-label','Close navigation');
+  nav.hidden = false;
+  document.body.classList.add('nav-open');
 });
-nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
+nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeNav()));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && navButton?.getAttribute('aria-expanded') === 'true') {
-    closeNav();
-    navButton.focus();
+  if (event.key === 'Escape' && navIsOpen()) {
+    event.preventDefault();
+    closeNav(true);
   }
 });
-window.addEventListener('resize', () => { if (window.innerWidth > 820) closeNav(); });
+document.addEventListener('pointerdown', event => {
+  if (navIsOpen() && event.target instanceof Node && !header?.contains(event.target)) closeNav();
+}, {passive:true});
+document.addEventListener('focusin', event => {
+  if (navIsOpen() && event.target instanceof Node && !header?.contains(event.target)) closeNav();
+});
+function syncNavBreakpoint() {
+  if (mobile.matches || !navIsOpen()) return;
+  const focusedInNav = nav?.contains(document.activeElement) || document.activeElement === navButton;
+  closeNav();
+  if (focusedInNav) {
+    const desktopLink = header?.querySelector<HTMLElement>('.desktop-nav [aria-current="page"]') || header?.querySelector<HTMLElement>('.desktop-nav a');
+    desktopLink?.focus({preventScroll:true});
+  }
+}
+mobile.addEventListener?.('change',syncNavBreakpoint);
+window.addEventListener('resize',syncNavBreakpoint);
+window.addEventListener('pageshow',event=>{ if(event.persisted)closeNav(); });
+
+function syncHeaderHeight() {
+  if(header)document.documentElement.style.setProperty('--sticky-header-height', Math.ceil(header.getBoundingClientRect().height)+'px');
+}
+syncHeaderHeight();
+if(header && 'ResizeObserver' in window)new ResizeObserver(syncHeaderHeight).observe(header);
+else window.addEventListener('resize',syncHeaderHeight,{passive:true});
 
 const search = document.querySelector<HTMLInputElement>('#menu-search');
 const categories = document.querySelector<HTMLElement>('#menu-filters');
@@ -57,22 +86,60 @@ refreshMenu();
 const modal = document.querySelector<HTMLDialogElement>('#gallery-dialog');
 const modalImage = modal?.querySelector<HTMLImageElement>('img');
 const modalCaption = modal?.querySelector<HTMLElement>('[data-dialog-caption]');
+const modalCount = modal?.querySelector<HTMLElement>('[data-dialog-count]');
+const tiles = [...document.querySelectorAll<HTMLButtonElement>('[data-gallery-src]')];
 let galleryTrigger: HTMLButtonElement | null = null;
-modal?.addEventListener('close', () => { galleryTrigger?.focus(); galleryTrigger = null; });
-document.querySelectorAll<HTMLButtonElement>('[data-gallery-src]').forEach(button => {
+let galleryIndex = 0;
+let backdropDown = false;
+function showGalleryPhoto(index:number) {
+  if (!modalImage || !modalCaption || !tiles.length) return;
+  galleryIndex = ((index%tiles.length)+tiles.length)%tiles.length;
+  const tile = tiles[galleryIndex];
+  const src = tile.dataset.gallerySrc;
+  if (!src) return;
+  modalImage.alt = tile.dataset.galleryAlt || '';
+  modalImage.src = src;
+  modalCaption.textContent = tile.dataset.galleryAlt || '';
+  if(modalCount)modalCount.textContent = 'Photo '+(galleryIndex+1)+' of '+tiles.length;
+}
+modal?.addEventListener('close', () => {
+  // A queued close event must not unlock a dialog that has already reopened.
+  if(modal.open)return;
+  document.body.classList.remove('gallery-open');
+  galleryTrigger?.focus({preventScroll:true});
+  galleryTrigger = null;
+  backdropDown = false;
+});
+tiles.forEach((button,index) => {
   button.addEventListener('click', () => {
-    if (!modal || !modalImage || !modalCaption) return;
-    const src = button.dataset.gallerySrc;
-    if (!src) return;
-    modalImage.src = src;
-    modalImage.alt = button.dataset.galleryAlt || '';
-    modalCaption.textContent = button.dataset.galleryAlt || '';
+    if (!modal || !modalImage || !modalCaption || !button.dataset.gallerySrc) return;
     galleryTrigger = button;
-    modal.showModal();
+    showGalleryPhoto(index);
+    if (!modal.open) modal.showModal();
+    document.body.classList.add('gallery-open');
+    modal.querySelector<HTMLButtonElement>('[data-dialog-close]')?.focus({preventScroll:true});
   });
 });
 modal?.querySelector<HTMLButtonElement>('[data-dialog-close]')?.addEventListener('click', () => modal.close());
-modal?.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+modal?.querySelector<HTMLButtonElement>('[data-dialog-prev]')?.addEventListener('click',()=>showGalleryPhoto(galleryIndex-1));
+modal?.querySelector<HTMLButtonElement>('[data-dialog-next]')?.addEventListener('click',()=>showGalleryPhoto(galleryIndex+1));
+modal?.addEventListener('keydown',event=>{
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    showGalleryPhoto(galleryIndex+(event.key==='ArrowLeft'?-1:1));
+  }
+});
+function outsideDialog(event:MouseEvent|PointerEvent) {
+  if (!modal || event.target!==modal) return false;
+  const r=modal.getBoundingClientRect();
+  return event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom;
+}
+modal?.addEventListener('pointerdown',event=>{backdropDown=outsideDialog(event);});
+modal?.addEventListener('pointercancel',()=>{backdropDown=false;});
+modal?.addEventListener('click',event=>{
+  if(backdropDown&&outsideDialog(event))modal.close();
+  backdropDown=false;
+});
 
 // Prevent a just-expired event from lingering between successful static rebuilds.
 const eventSection = document.querySelector<HTMLElement>('#upcoming-events');

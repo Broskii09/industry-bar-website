@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import { site, urlPath, isPreview } from '../lib/site.js';
 import '../styles/global.css';
 import '../styles/art-direction.css';
+import '../styles/motion.css';
 
 const {
   title = 'Industry Bar | Cocktails, Pool & Darts in Evansville, IN',
@@ -51,7 +52,7 @@ const jsonLd = [organizationSchema, ...(schema ? (Array.isArray(schema) ? schema
     <a class="skip-link" href="#main">Skip to content</a>
     {noIndex && <div class="preview-strip"><span aria-hidden="true">◉</span> TEST site</div>}
     <Header />
-    <main id="main"><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <Footer />
     <script>import '../scripts/site.ts';</script>
   </body>

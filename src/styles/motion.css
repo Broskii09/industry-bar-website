@@ -1,0 +1,82 @@
+/* Interaction system — preserves the resting art direction, no animation dependency. */
+:root {
+  --motion-feedback: 140ms;
+  --motion-navigation: 200ms;
+  --motion-reveal: 380ms;
+  --motion-photo: 420ms;
+  --motion-stack: 460ms;
+  --motion-ease-out: cubic-bezier(.2,.75,.25,1);
+  --motion-ease-standard: cubic-bezier(.4,0,.2,1);
+  --sticky-header-height: 82px;
+}
+/* Preserve native anchors, scroll restoration and keyboard focus. */
+html{scroll-padding-top:calc(var(--sticky-header-height) + 10px)}
+.skip-link{position:fixed}
+main:focus:not(:focus-visible){outline:none}
+.button,.desktop-nav a,.header-visit,.filter-row button,.hero-carousel-arrow,.dialog-photo-controls button,.dialog-close{
+  transition:color var(--motion-feedback) var(--motion-ease-standard),
+    background-color var(--motion-feedback) var(--motion-ease-standard),
+    border-color var(--motion-feedback) var(--motion-ease-standard);
+}
+.text-link{transition:color var(--motion-feedback) var(--motion-ease-standard)}
+.button:hover{transform:none}
+.hero-carousel-card{
+  transition:transform var(--motion-stack) var(--motion-ease-out),opacity 240ms var(--motion-ease-out);
+}
+.hero-carousel-stage.is-dragging .hero-carousel-card{transition:none}
+.gallery-cinema-mosaic .gallery-tile img,.gallery-tile .photo img,.featured-image .photo img,
+.cinema-gallery-photo img,.cinema-drinks-photos .photo img,.teaser-grid .photo img{
+  transition:transform var(--motion-photo) var(--motion-ease-out);
+}
+/* Noninteractive photos should not behave like buttons. */
+.cinema-gallery-photo:hover img,.cinema-drinks-photos .photo:hover img,.teaser-grid .photo:hover img{transform:none}
+.gallery-cinema-mosaic .gallery-tile:hover img{filter:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .button{transition:transform var(--motion-feedback) var(--motion-ease-out),color var(--motion-feedback),background-color var(--motion-feedback),border-color var(--motion-feedback)}
+  .button:hover{transform:translateY(-1px)}
+  .button:active{transform:translateY(0)}
+  .gallery-cinema-mosaic .gallery-tile:hover img,.gallery-tile:hover .photo img,.featured-card:hover .photo img{transform:scale(1.025)}
+}
+@media(hover:none),(pointer:coarse){
+  .gallery-cinema-mosaic .gallery-tile:hover img,.gallery-tile:hover .photo img,.featured-card:hover .photo img{transform:none;filter:none}
+}
+.section-dark :focus-visible,.cinema-hero :focus-visible,.gallery-dialog :focus-visible{
+  outline:3px solid var(--flax);outline-offset:4px;
+}
+.gallery-tile:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+@media(max-width:820px){
+  .mobile-nav:not([hidden]){
+    max-height:calc(100vh - var(--sticky-header-height) - 8px);
+    max-height:calc(100dvh - var(--sticky-header-height) - 8px);
+    overflow-y:auto;overscroll-behavior:contain;
+  }
+  .mobile-nav a{min-height:44px}
+  .mobile-nav a[aria-current=page]{color:#a34c18;border-bottom-color:var(--ochre)}
+  .nav-toggle span{transition:transform var(--motion-navigation) var(--motion-ease-out)}
+}
+body.gallery-open{overflow:hidden}
+.gallery-dialog{max-height:92vh;max-height:92dvh;overflow:auto}
+.gallery-dialog img{max-width:100%;max-height:calc(92vh - 110px);max-height:calc(92dvh - 110px)}
+.dialog-close{width:44px;height:44px}
+.dialog-photo-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin-top:12px}
+.dialog-photo-controls button{width:44px;height:44px;background:transparent;border:1px solid #f2e5d780;color:var(--almond);font-size:1.3rem}
+.dialog-photo-controls button:hover,.dialog-photo-controls button:focus-visible{background:var(--almond);color:var(--navy)}
+.dialog-photo-controls p{margin:0;line-height:1.4;overflow-wrap:anywhere}
+@keyframes nav-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dialog-enter{from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes backdrop-enter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .cinema-reveal [data-reveal]{transition:opacity var(--motion-reveal) var(--motion-ease-out),transform var(--motion-reveal) var(--motion-ease-out)}
+  .cinema-reveal [data-reveal]:not(.is-visible){opacity:0;transform:translateY(12px)}
+  .cinema-reveal [data-reveal]:focus-within{opacity:1;transform:none;transition:none}
+  .mobile-nav:not([hidden]){animation:nav-enter var(--motion-navigation) var(--motion-ease-out) both}
+  .gallery-dialog[open]{animation:dialog-enter var(--motion-navigation) var(--motion-ease-out) both}
+  .gallery-dialog[open]::backdrop{animation:backdrop-enter var(--motion-navigation) var(--motion-ease-out) both}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cinema-reveal [data-reveal]{opacity:1;transform:none;transition:none!important}
+  .hero-carousel-card,.nav-toggle span,.button,.text-link,.dialog-photo-controls button,.dialog-close{transition:none!important}
+  .gallery-dialog[open],.gallery-dialog[open]::backdrop,.mobile-nav:not([hidden]){animation:none!important}
+  .button:hover,.gallery-cinema-mosaic .gallery-tile:hover img,.gallery-tile:hover .photo img,.featured-card:hover .photo img{transform:none;filter:none}
+}

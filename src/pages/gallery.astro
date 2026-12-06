@@ -24,7 +24,15 @@ const photos = [
     <div class="container gallery-cinema-heading" data-reveal><h1 id="gallery-page-title">Gallery</h1><a class="text-link pale" href="#photo-collection">View photos <span aria-hidden="true">↓</span></a></div>
   </section>
   <section id="photo-collection" class="section-pad section-ivory gallery-section sub-cinema-gallery"><div class="container gallery-cinema-index"><span>{photos.length} photos</span></div><div class="container gallery-mosaic gallery-cinema-mosaic">{photos.map(([slug, alt, shape], index) => <button type="button" class={`gallery-tile ${shape==='wide'?'gallery-wide':''}`} data-reveal data-photo-slug={slug} data-gallery-src={urlPath(`images/${slug}.jpg`)} data-gallery-alt={alt} aria-label={`View photo ${index + 1}: ${alt}`}><Photo slug={slug} alt={alt} sizes={`(max-width: 820px) ${index % 3 === 0 || index === photos.length - 1 ? '92vw' : '46vw'}, ${index % 7 === 0 || index % 7 === 3 ? '63vw' : '31vw'}`} loading={index < 2 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} /><span class="gallery-expand" aria-hidden="true">↗</span></button>)}</div></section>
-  <dialog id="gallery-dialog" class="gallery-dialog" aria-label="Gallery photo"><button type="button" data-dialog-close aria-label="Close photo" class="dialog-close">✕</button><img alt="" width="1200" height="800"/><p data-dialog-caption></p></dialog>
+  <dialog id="gallery-dialog" class="gallery-dialog" aria-label="Gallery photo">
+    <button type="button" data-dialog-close aria-label="Close photo" class="dialog-close" autofocus>✕</button>
+    <img alt="" width="1200" height="800"/>
+    <div class="dialog-photo-controls">
+      <button type="button" data-dialog-prev aria-label="Previous photo">←</button>
+      <div role="status" aria-live="polite" aria-atomic="true"><p data-dialog-caption></p><span class="sr-only" data-dialog-count></span></div>
+      <button type="button" data-dialog-next aria-label="Next photo">→</button>
+    </div>
+  </dialog>
   <section class="visit-band section-ochre gallery-visit-band sub-cinema-gallery-end"><div class="container visit-band-inner"><h2>Visit</h2><a href={urlPath('visit/')} class="button button-navy">Hours &amp; directions <span aria-hidden="true">↗</span></a></div></section>
 </SiteLayout>
 
