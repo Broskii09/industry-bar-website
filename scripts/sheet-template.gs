@@ -1,7 +1,7 @@
 /** Owner workbook setup. Bound to a NEW blank workbook only. No network, token, publishing or triggers. */
 const IB_PHOTOS=['bar-social','cheers-detail','cocktail-citrus','cocktail-copper','cocktail-coupe','cocktail-red','darts-throw','darts-wide','group-toast','pool-action','pool-detail','pool-friends','pool-together','team-bar'];
 const IB_TABS={
- Cocktails:['id','name','category','ingredients','description','price','image','featured','published','sort_order'],
+ Cocktails:['id','name','category','ingredients','description','price','image','featured','published','sort_order','available_from','available_until'],
  Food:['id','name','category','description','price','published','sort_order'],
  Events:['slug','title','description','start_at','end_at','published','start_local','end_local','image']
 };
@@ -11,6 +11,8 @@ const IB_NOTES={
  image:'Optional approved photo key; no external URL.',featured:'Check to feature on homepage (first three published featured items in display order).',
  published:'Check only when ready for website release. Unchecked rows are still visible in a published CSV.',
  sort_order:'Optional whole number 0–999999; smaller values first. Blank uses sheet order after numbered rows.',
+ available_from:'Optional first available date (YYYY-MM-DD) in Evansville Central time. Blank = no start restriction.',
+ available_until:'Optional last available date (YYYY-MM-DD), inclusive through local midnight. Blank = no expiration. Published must also be checked.',
  slug:'Stable lowercase URL key, words separated by hyphens.',title:'Actual event title.',
  start_at:'Optional explicit ISO timestamp with UTC offset, e.g. 2027-01-15T19:00:00-06:00. Use this OR start_local.',
  end_at:'Optional explicit end timestamp. Use this OR end_local.',
@@ -69,6 +71,8 @@ function initializeIndustryBarWorkbook(){
     }else if(field==='category'){
      const suggestions=name==='Food'?['Snacks','Food']:['Refreshing','Spirit-forward','Seasonal','Classic','Other'];
      range.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(suggestions,true).setAllowInvalid(true).setHelpText('Suggestions only; use approved, consistent category names.').build());
+    }else if(field==='available_from'||field==='available_until'){
+     range.setNumberFormat('yyyy-mm-dd').setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).setHelpText('Optional valid date; leave blank for no restriction.').build());
     }else if(field==='sort_order'){
      range.setNumberFormat('0').setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(0,999999).setAllowInvalid(false).setHelpText('Use whole numbers; smaller values appear first.').build());
     }
@@ -101,6 +105,10 @@ function checkIndustryBarRows(){
    if(id&&seen.has(id.toLowerCase()))issue('Duplicate identifier.');seen.add(id.toLowerCase());
    if(v.image&&!IB_PHOTOS.includes(v.image))issue('Unknown image key.');
    if(v.sort_order&&!/^\d+$/.test(v.sort_order))issue('sort_order must be a whole number.');
+   if(name==='Cocktails'){
+    for(const field of ['available_from','available_until'])if(v[field]&&!/^\d{4}-\d{2}-\d{2}$/.test(v[field]))issue(field+' must use YYYY-MM-DD.');
+    if(v.available_from&&v.available_until&&v.available_until<v.available_from)issue('available_until precedes available_from.');
+   }
    if(name==='Events'){
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v.slug))issue('Use a lowercase hyphenated slug.');
     if(!v.start_local&&!v.start_at)issue('Missing start time.');

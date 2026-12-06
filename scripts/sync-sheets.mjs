@@ -10,7 +10,7 @@ const ROW = Symbol('CSV row');
 const MAX_BYTES=2*1024*1024;
 const MAX_ROWS=5000;
 const schemas = {
-  Cocktails:{required:['id','name','category','published'],allowed:['id','name','category','ingredients','description','price','image','featured','published','sort_order']},
+  Cocktails:{required:['id','name','category','published'],allowed:['id','name','category','ingredients','description','price','image','featured','published','sort_order','available_from','available_until']},
   Food:{required:['id','name','published'],allowed:['id','name','category','description','price','published','sort_order']},
   Events:{required:['slug','title','description','published'],allowed:['slug','title','description','start_at','end_at','start_local','end_local','image','published']}
 };
@@ -98,14 +98,24 @@ function publishedRows(rows,mapper){
   });
   return items;
 }
+function availabilityDate(value,field,row){
+  const v=normalize(value);
+  if(!v)return null;
+  const match=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!match||!validWall([...match.slice(1).map(Number),0,0,0]))fail(row,field+' must be a valid YYYY-MM-DD calendar date');
+  return v;
+}
 export function mapMenu(rows){
   const ids=new Set();
   return sortItems(publishedRows(rows,(r,n)=>{
     const id=text(r.id,'id',n,100,true);unique(ids,id,n,'menu id');
+    const available_from=availabilityDate(r.available_from,'available_from',n);
+    const available_until=availabilityDate(r.available_until,'available_until',n);
+    if(available_from&&available_until&&available_until<available_from)fail(n,'available_until must not precede available_from');
     return {id,name:text(r.name,'name',n,100,true),category:text(r.category,'category',n,60,true),
       ingredients:text(r.ingredients,'ingredients',n,500),description:text(r.description,'description',n,1000),
       price:text(r.price,'price',n,40)||null,image:imageKey(r.image,n,'cocktail-coupe'),
-      featured:bool(r.featured,'featured',n),published:true,sort_order:order(r.sort_order,n)};
+      featured:bool(r.featured,'featured',n),published:true,sort_order:order(r.sort_order,n),available_from,available_until};
   }));
 }
 export function mapFood(rows){

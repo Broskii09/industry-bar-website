@@ -7,8 +7,11 @@ import HeroCarousel from '../components/HeroCarousel.astro';
 import menu from '../data/menu.generated.json';
 import eventsData from '../data/events.generated.json';
 import { urlPath, upcomingEvents, eventDate } from '../lib/site.js';
+import { centralDate, isAvailable, availabilityAttributes } from '../lib/cocktail-availability.js';
 const events = upcomingEvents(eventsData.items);
-const featured = menu.items.filter(item => item.published && item.featured).slice(0, 3);
+const featured = menu.items.filter(item => item.published && item.featured);
+const today = centralDate();
+const featuredNow = featured.filter(item => isAvailable(item,today)).slice(0,3);
 const demo = menu.source === 'demo';
 ---
 <SiteLayout title="Industry Bar | Downtown Evansville, Indiana" description="Cocktails, beer, pool and darts at Industry Bar in the McCurdy building. Find our menu, hours and location in downtown Evansville.">
@@ -67,10 +70,10 @@ const demo = menu.source === 'demo';
           </div>
         </div>
       ) : (
-        <div class="featured-grid cinema-featured-grid" data-reveal>
-          {featured.map((item, index) => <a href={urlPath('menu/')} class="featured-card">
+        <div class="featured-grid cinema-featured-grid" data-reveal data-featured-grid hidden={featuredNow.length===0}>
+          {featured.map((item) => <a href={urlPath('menu/')} class="featured-card" {...availabilityAttributes(item)} hidden={!featuredNow.includes(item)}>
             <div class="featured-image"><Photo slug={item.image || 'cocktail-coupe'} alt="" sizes="(max-width: 800px) 100vw, 31vw" /></div>
-            <div class="featured-bottom"><span class="featured-ordinal">0{index+1}</span><div><p>{item.category}</p><h3>{item.name}</h3></div><span class="arrow-circ" aria-hidden="true">↗</span></div>
+            <div class="featured-bottom"><span class="featured-ordinal" aria-hidden="true">{String(featuredNow.indexOf(item)+1).padStart(2,'0')}</span><div><p>{item.category}</p><h3>{item.name}</h3></div><span class="arrow-circ" aria-hidden="true">↗</span></div>
           </a>)}
         </div>
       )}

@@ -1,1 +1,1 @@
-id,name,category,ingredients,description,price,image,featured,published,sort_order
+id,name,category,ingredients,description,price,image,featured,published,sort_order,available_from,available_until

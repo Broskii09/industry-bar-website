@@ -8,7 +8,7 @@ const paths=['menu','food','events'].map(n=>'src/data/'+n+'.generated.json');
 const originals=paths.map(p=>readFileSync(p));
 const future=new Date(Date.now()+86400000).toISOString().replace('.000Z','Z').replace(/\.\d{3}Z$/,'Z'),past=new Date(Date.now()-86400000).toISOString().replace(/\.\d{3}Z$/,'Z');
 const data={
- Cocktails:'id,name,category,ingredients,description,price,image,featured,published,sort_order\nqa-2,QA Whiskey,Spirit-forward,whiskey,Synthetic fixture,$10,cocktail-red,FALSE,TRUE,20\nqa-1,QA Lime,Refreshing,lime,Synthetic fixture,$10,cocktail-coupe,TRUE,TRUE,10\nqa-draft,QA Hidden,Classic,,,,,FALSE,FALSE,0\n',
+ Cocktails:'id,name,category,ingredients,description,price,image,featured,published,sort_order,available_from,available_until\nqa-2,QA Whiskey,Spirit-forward,whiskey,Synthetic fixture,$10,cocktail-red,FALSE,TRUE,20,,\nqa-1,QA Lime,Refreshing,lime,Synthetic fixture,$10,cocktail-coupe,TRUE,TRUE,10,,\nqa-seasonal,QA Seasonal,Holiday,pear,Synthetic fixture,$11,cocktail-red,TRUE,TRUE,5,2099-12-01,2099-12-31\nqa-draft,QA Hidden,Classic,,,,,FALSE,FALSE,0,,\n',
  Food:'id,name,category,description,price,published,sort_order\nqa-food,QA Snack,Snacks,Synthetic fixture,$5,TRUE,10\n',
  Events:'slug,title,description,start_at,end_at,published,image\nqa-future,QA Upcoming Event,Synthetic event </script><script>window.__industryXss=1</script>,'+future+','+future+',TRUE,group-toast\nqa-past,QA Past Event,Synthetic event,'+past+','+past+',TRUE,\n'
 };
@@ -28,13 +28,13 @@ try {
  browser=await chromium.launch({headless:true});
  const page=await browser.newPage({viewport:{width:390,height:900},reducedMotion:'reduce'});
  await page.goto(origin,{waitUntil:'domcontentloaded'});
- assert.equal(await page.locator('.featured-card').count(),1);
+ assert.equal(await page.locator('.featured-card:visible').count(),1);
  assert.equal(await page.getByText('QA Lime',{exact:true}).count(),1);
  assert.equal(await page.getByText('QA Upcoming Event',{exact:true}).count(),1);
  assert.equal(await page.getByText('QA Past Event',{exact:true}).count(),0);
  await page.goto(origin+'menu/',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('.menu-item:visible').count(),2);
- assert.deepEqual(await page.locator('.menu-item h3').allTextContents(),['QA Lime','QA Whiskey']);
+ assert.deepEqual(await page.locator('.menu-item:visible h3').allTextContents(),['QA Lime','QA Whiskey']);
  assert.equal(await page.getByText('QA Hidden',{exact:true}).count(),0);
  assert.equal(await page.locator('.menu-coming-soon').count(),0);
  await page.locator('#menu-search').fill('lime');
@@ -56,7 +56,26 @@ try {
  assert.ok(JSON.parse(jsonLd).some(x=>x['@type']==='Event'&&x.description.includes('<script>window.__industryXss=1</script>')));
  await page.goto(origin+'events/qa-past/',{waitUntil:'domcontentloaded'});
  assert.equal(await page.getByText('This event has ended.').count(),1);
- console.log('PASS populated menu search, categories, empty state, food, featured cards and event routes');
+ const scheduled=await browser.newPage({viewport:{width:390,height:900},reducedMotion:'reduce',timezoneId:'Asia/Tokyo'});
+ await scheduled.clock.setFixedTime(new Date('2099-12-01T05:59:59Z'));
+ await scheduled.goto(origin+'menu/',{waitUntil:'domcontentloaded'});
+ assert.equal(await scheduled.getByRole('button',{name:'Holiday',exact:true}).isVisible(),false);
+ assert.equal(await scheduled.getByText('QA Seasonal',{exact:true}).isVisible(),false);
+ await scheduled.clock.setFixedTime(new Date('2099-12-01T06:00:00Z'));
+ await scheduled.reload({waitUntil:'domcontentloaded'});
+ assert.equal(await scheduled.getByText('QA Seasonal',{exact:true}).isVisible(),true);
+ await scheduled.getByRole('button',{name:'Holiday',exact:true}).click();
+ assert.equal(await scheduled.locator('.menu-item:visible h3').innerText(),'QA Seasonal');
+ await scheduled.goto(origin,{waitUntil:'domcontentloaded'});
+ assert.deepEqual(await scheduled.locator('.featured-card:visible h3').allTextContents(),['QA Seasonal','QA Lime']);
+ await scheduled.clock.setFixedTime(new Date('2100-01-01T06:00:00Z'));
+ await scheduled.reload({waitUntil:'domcontentloaded'});
+ assert.deepEqual(await scheduled.locator('.featured-card:visible h3').allTextContents(),['QA Lime']);
+ await scheduled.goto(origin+'menu/',{waitUntil:'domcontentloaded'});
+ assert.equal(await scheduled.locator('.menu-item:visible').count(),2);
+ assert.equal(await scheduled.getByRole('button',{name:'Holiday',exact:true}).isVisible(),false);
+ await scheduled.close();
+ console.log('PASS populated menu, date availability, search, categories, empty state, food, featured cards and event routes');
 } finally {
  if(browser)await browser.close();
  if(server)server.kill();

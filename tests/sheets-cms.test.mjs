@@ -85,3 +85,17 @@ test('CSV templates, Apps Script and importer schemas stay aligned',()=>{
  assert.match(read('.github/workflows/pages.yml'),/if: github\.ref == 'refs\/heads\/main'/);
  assert.doesNotMatch(read('.github/workflows/content-validation.yml'),/deploy-pages|upload-pages-artifact/);
 });
+
+test('cocktail availability validates real dates, supports open bounds and preserves old schema',()=>{
+ const head='id,name,category,published,available_from,available_until\n';
+ const items=mapMenu(parseCsv(head+'a,Seasonal,Holiday,TRUE,2028-12-01,2028-12-31\nb,Always,Classic,TRUE,,\nc,Draft,Holiday,FALSE,invalid,invalid\n','Cocktails'));
+ assert.equal(items.length,2);
+ assert.equal(items[0].available_from,'2028-12-01');
+ assert.equal(items[0].available_until,'2028-12-31');
+ assert.equal(items[1].available_from,null);
+ assert.equal(mapMenu(parseCsv('id,name,category,published\na,Old,Classic,TRUE','Cocktails'))[0].available_until,null);
+ for(const dates of ['2028-02-30,','2027-02-29,','12/01/2028,','2028-12-31,2028-12-01']){
+  assert.throws(()=>mapMenu(parseCsv(head+'a,Seasonal,Holiday,TRUE,'+dates,'Cocktails')),/available_from|available_until/);
+ }
+ assert.equal(mapMenu(parseCsv(head+'a,Leap,Classic,TRUE,2028-02-29,2028-02-29','Cocktails'))[0].available_from,'2028-02-29');
+});

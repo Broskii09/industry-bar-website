@@ -1,3 +1,5 @@
+import { centralDate, isAvailable } from '../lib/cocktail-availability.js';
+
 const navButton = document.querySelector<HTMLButtonElement>('#nav-toggle');
 const nav = document.querySelector<HTMLElement>('#mobile-nav');
 const header = document.querySelector<HTMLElement>('.site-header');
@@ -64,19 +66,42 @@ const categories = document.querySelector<HTMLElement>('#menu-filters');
 const cards = [...document.querySelectorAll<HTMLElement>('.menu-item')];
 const resultCount = document.querySelector<HTMLElement>('#menu-results-count');
 const emptyState = document.querySelector<HTMLElement>('#menu-empty');
+const unavailableState = document.querySelector<HTMLElement>('#menu-unavailable');
+const menuToolbar = document.querySelector<HTMLElement>('[data-menu-toolbar]');
+const categoryButtons = [...(categories?.querySelectorAll<HTMLButtonElement>('button[data-filter]') || [])];
+const featuredGrid = document.querySelector<HTMLElement>('[data-featured-grid]');
+const featuredCards = [...(featuredGrid?.querySelectorAll<HTMLElement>('.featured-card') || [])];
+function availableCard(card:HTMLElement,day:string){
+  return isAvailable({available_from:card.dataset.availableFrom,available_until:card.dataset.availableUntil},day);
+}
 let filter = 'all';
 function refreshMenu() {
+  if(!cards.length)return;
+  const day=centralDate();
+  const available=cards.filter(card=>availableCard(card,day));
+  const liveCategories=new Set(available.map(card=>card.dataset.category));
+  if(filter!=='all'&&!liveCategories.has(filter))filter='all';
+  for(const button of categoryButtons){
+    button.hidden=button.dataset.filter!=='all'&&!liveCategories.has(button.dataset.filter);
+    button.setAttribute('aria-pressed',String(button.dataset.filter===filter));
+  }
   const q = (search?.value || '').toLocaleLowerCase().trim();
   let shown = 0;
   for (const card of cards) {
     const matchCategory = filter === 'all' || card.dataset.category === filter;
     const matchText = (card.dataset.search || '').toLocaleLowerCase().includes(q);
-    const visible = matchCategory && matchText;
+    const visible = availableCard(card,day) && matchCategory && matchText;
     card.hidden = !visible;
     if (visible) shown++;
   }
-  if (resultCount) resultCount.textContent = `${shown} ${shown === 1 ? 'cocktail' : 'cocktails'}`;
-  if (emptyState) emptyState.hidden = shown > 0 || cards.length === 0;
+  if (resultCount) {
+    const next=`${shown} ${shown === 1 ? 'cocktail' : 'cocktails'}`;
+    if(resultCount.textContent!==next)resultCount.textContent=next;
+    resultCount.hidden=available.length===0;
+  }
+  if(menuToolbar)menuToolbar.hidden=available.length===0;
+  if(unavailableState)unavailableState.hidden=available.length>0;
+  if (emptyState) emptyState.hidden = shown > 0 || available.length === 0;
 }
 search?.addEventListener('input', refreshMenu);
 categories?.addEventListener('click', event => {
@@ -87,7 +112,29 @@ categories?.addEventListener('click', event => {
   categories.querySelectorAll<HTMLButtonElement>('button[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   refreshMenu();
 });
-refreshMenu();
+function refreshFeatured(){
+  if(!featuredGrid)return;
+  const day=centralDate();
+  let shown=0;
+  for(const card of featuredCards){
+    const visible=availableCard(card,day)&&shown<3;
+    card.hidden=!visible;
+    if(visible){
+      shown++;
+      const ordinal=card.querySelector('.featured-ordinal');
+      if(ordinal)ordinal.textContent=String(shown).padStart(2,'0');
+    }
+  }
+  featuredGrid.hidden=shown===0;
+}
+function refreshAvailability(){refreshMenu();refreshFeatured();}
+refreshAvailability();
+// Only pages with scheduled entries need a date check while left open.
+if([...cards,...featuredCards].some(card=>card.dataset.availableFrom||card.dataset.availableUntil)){
+  window.setInterval(refreshAvailability,60000);
+  window.addEventListener('pageshow',refreshAvailability);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAvailability();});
+}
 
 const modal = document.querySelector<HTMLDialogElement>('#gallery-dialog');
 const modalImage = modal?.querySelector<HTMLImageElement>('img');
