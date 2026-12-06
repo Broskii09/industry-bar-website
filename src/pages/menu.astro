@@ -10,11 +10,17 @@ const demo = data.source === 'demo';
 const food = foodData.items.filter(item=>item.published);
 ---
 <SiteLayout title="Cocktail Menu & Drinks | Industry Bar Evansville" description="Browse cocktails and drinks at Industry Bar in downtown Evansville. Explore our drink menu and find out what's on the list.">
-  <section class="page-intro section-ivory"><div class="container page-intro-grid"><div><div class="eyebrow"><span class="eyebrow-line"></span> The cocktail menu</div><h1>What'll <em>it be?</em></h1><p>Browse cocktails and rotating selections. Looking for something specific? Search by drink name or ingredient.</p></div><Photo slug="cocktail-red" alt="A cocktail on the bar" loading="eager" sizes="(max-width: 800px) 100vw, 42vw" /></div></section>
-  <section class="section-pad section-ivory menu-section">
+  <section class="sub-cinema menu-cinema-hero" aria-labelledby="menu-title">
+    <div class="menu-cinema-image"><Photo slug="cocktail-red" alt="A cocktail on the bar" loading="eager" fetchpriority="high" sizes="(max-width: 820px) 100vw, 65vw" /></div>
+    <div class="container menu-cinema-inner">
+      <div class="menu-cinema-title" data-reveal><div class="eyebrow light"><span class="eyebrow-line"></span> The cocktail menu</div><h1 id="menu-title">What'll <em>it be?</em></h1><p>{demo ? "Good drinks, good company. Ask your bartender about our rotating selections." : "Browse cocktails and rotating selections. Looking for something specific? Search by drink name or ingredient."}</p><a href="#drink-list" class="text-link pale">Explore the menu <span aria-hidden="true">↓</span></a></div>
+      <span class="menu-cinema-index" aria-hidden="true">01 / Behind the bar</span>
+    </div>
+  </section>
+  <section id="drink-list" class="section-pad section-ivory menu-section sub-cinema-menu">
     <div class="container">
       {demo && (
-        <div class="menu-coming-soon" role="status">
+        <div class="menu-coming-soon sub-cinema-menu-preview" role="status" data-reveal>
           <div class="menu-coming-soon-copy">
             <p class="eyebrow">Drink menu update</p>
             <h2>We're updating <em>our cocktail menu.</em></h2>
@@ -42,5 +48,7 @@ const food = foodData.items.filter(item=>item.published);
     </div>
   </section>
   {food.length > 0 && <section class="section-pad section-ivory" aria-labelledby="food-title"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> Something to eat</div><h2 id="food-title">Food & <em>snacks.</em></h2><div class="food-grid">{food.map(item=><article class="food-item"><div><p>{item.category}</p><h3>{item.name}</h3><span>{item.description}</span></div>{item.price && <strong>{item.price}</strong>}</article>)}</div></div></section>}
-  <section class="section-dark menu-end"><div class="container menu-end-grid"><div><div class="eyebrow light">Games & good company</div><h2>A little competition<br/><em>with your cocktails.</em></h2></div><Photo slug="cheers-detail" alt="Friends toasting with drinks" sizes="(max-width: 800px) 100vw, 46vw" /></div></section>
+  <section class="section-dark menu-end sub-cinema-menu-end"><div class="container menu-end-grid" data-reveal><div><div class="eyebrow light">Games & good company</div><h2>A little competition<br/><em>with your cocktails.</em></h2></div><Photo slug="cheers-detail" alt="Friends toasting with drinks" sizes="(max-width: 800px) 100vw, 46vw" /></div></section>
 </SiteLayout>
+
+<script>import '../scripts/home-cinema.ts';</script>
