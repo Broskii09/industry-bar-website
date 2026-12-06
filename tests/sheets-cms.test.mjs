@@ -104,3 +104,11 @@ test('missing cocktail photo remains null instead of substituting an unrelated i
  const [item]=mapMenu(parseCsv('id,name,category,published,image\na,Test,Classic,TRUE,','Cocktails'));
  assert.equal(item.image,null);
 });
+
+test('GitHub workflows use the configured Industry Bar cocktail secret',()=>{
+ for(const workflow of ['.github/workflows/pages.yml','.github/workflows/content-validation.yml']){
+  const content=read(workflow);
+  assert.ok(content.includes('MENU_CSV_URL: ${{ secrets.INDUSTRYBAR_COCKTAIL_MENU }}'));
+  assert.ok(!content.includes('secrets.MENU_CSV_URL'));
+ }
+});

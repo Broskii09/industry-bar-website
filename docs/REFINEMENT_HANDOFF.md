@@ -43,3 +43,6 @@ See CONTENT_MANAGEMENT.md for 2026-12-06 confirmed details. Free street parking,
 
 ## Populated menu design
 Astro 7 promotion bc44cda passed full workflow 47700797479. Refined menu category collections and prices; retained scheduling and image selection, search now handles diacritics. Home shows general photography if no currently available featured item. Synthetic 9-item browser fixture checks category visibility, price separation, responsive layout and axe at 320/390/768/1440. Actual private workbook content is not committed or published. No deployment.
+
+## Cocktail feed connection
+The configured GitHub repository secret is INDUSTRYBAR_COCKTAIL_MENU. Both Pages deployment and read-only content validation map it to internal MENU_CSV_URL. Local .env and importer schema unchanged. Missing-secret safeguards and unique Pages artifact names retained. TEST-only publication authorized; verify actual feed, built HTML and hosted menu through the deployment workflow. No workbook changes or production launch.

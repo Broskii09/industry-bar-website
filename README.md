@@ -5,7 +5,7 @@ Astro 7 static website. Use Node.js 24 (see .node-version). The live TEST deploy
 - Local development: npm ci, npm run dev.
 - Build: npm run build (preview/noindex by default).
 - Content check: npm run test:content.
-- Validate connected public CSV feeds without writing or deploying: npm run content:validate (requires MENU_CSV_URL).
+- Validate connected public CSV feeds without writing or deploying: npm run content:validate (requires local MENU_CSV_URL; GitHub Actions uses repository secret INDUSTRYBAR_COCKTAIL_MENU).
 - Owner workbook setup and publishing workflow: [docs/CONTENT_MANAGEMENT.md](docs/CONTENT_MANAGEMENT.md).
 - Development history: [docs/REFINEMENT_HANDOFF.md](docs/REFINEMENT_HANDOFF.md).
 

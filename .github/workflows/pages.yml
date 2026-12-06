@@ -46,12 +46,12 @@ jobs:
         env:
           SITE_MODE: preview
           PUBLIC_ALLOW_INDEXING: 'false'
-          MENU_CSV_URL: ${{ secrets.MENU_CSV_URL }}
+          MENU_CSV_URL: ${{ secrets.INDUSTRYBAR_COCKTAIL_MENU }}
           EVENTS_CSV_URL: ${{ secrets.EVENTS_CSV_URL }}
           FOOD_CSV_URL: ${{ secrets.FOOD_CSV_URL }}
         run: |
           if [ -z "$MENU_CSV_URL" ]; then
-            echo "::error::MENU_CSV_URL is not configured for this run. Refusing to publish demo content."
+            echo "::error::Repository secret INDUSTRYBAR_COCKTAIL_MENU is not available for this run. Refusing to publish demo content."
             exit 1
           fi
           npm run build
