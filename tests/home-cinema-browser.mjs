@@ -21,6 +21,7 @@ try {
       assert.equal(await page.locator('#home-owners-title').innerText(),'Ally & Zane');
       assert.doesNotMatch(await page.locator('main').innerText(),/Your place downtown|No big production|More than just drinks|See you at the bar/i);
       assert.equal(await page.locator('.cinema-hero-background img').count(),1);
+      assert.equal(await page.locator('.cinema-hero-background img').evaluate(img=>getComputedStyle(img).objectPosition),'50% 0%','group photo framed from top');
       assert.equal(await page.locator('.cinema-hero-carousel-wrap [data-hero-card]').count(),6);
       assert.equal(await page.locator('.cinema-gallery-photo').count(),3);
       assert.equal(await page.locator('.menu-preview-feature').count(),1);
@@ -51,6 +52,14 @@ try {
       assert.equal(info.images.length,0,'broken photos: '+JSON.stringify(info.images));
       assert.equal(info.hiddenReveals.length,0,'hidden reveal elements: '+JSON.stringify(info.hiddenReveals));
       assert.equal(issues.length,0,'JS page errors: '+issues.join('; '));
+      if(width<=560){
+        const locationPhoto=await page.locator('.cinema-visit-photo img').evaluate(async img=>{
+          await img.decode();
+          const rect=img.getBoundingClientRect();
+          return {natural:img.naturalWidth/img.naturalHeight,rendered:rect.width/rect.height};
+        });
+        assert.ok(Math.abs(locationPhoto.natural-locationPhoto.rendered)<.025,'mobile location photo must preserve full frame');
+      }
       const first=await page.locator('[data-hero-count]').innerText();
       await page.locator('[data-hero-next]').click();
       const second=await page.locator('[data-hero-count]').innerText();

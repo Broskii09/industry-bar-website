@@ -19,7 +19,7 @@ html{scroll-padding-top:92px}
 .cinema-intro-rule{display:block;width:42px;height:3px;margin:0 0 13px}
 .cinema-hero{min-height:0;background:var(--navy-dark)}
 .cinema-hero-inner{min-height:clamp(520px,67svh,660px);padding:52px 0 80px;gap:clamp(24px,4vw,60px)}
-.cinema-hero-background .photo img{object-position:center 31%;animation:none}
+.cinema-hero-background .photo img{object-position:center top;animation:none}
 .cinema-hero-shade{background:linear-gradient(90deg,#06101ff5 0%,#06101fe0 35%,#06101f45 68%,#06101f16 100%),linear-gradient(0deg,#06101fb5 0%,transparent 44%)}
 .cinema-hero .hero-copy #hero-title{font-size:clamp(4rem,6.8vw,7.4rem);line-height:1.02}
 .cinema-hero .hero-description{font-size:clamp(1rem,1.4vw,1.2rem);max-width:32rem}
@@ -68,7 +68,7 @@ html{scroll-padding-top:92px}
 .cinema-visit{background:var(--ochre);color:var(--navy);padding:0}
 .cinema-visit:before{content:none}
 .cinema-visit-photo{inset:0 0 0 auto;width:34%;z-index:0}
-.cinema-visit-photo .photo img{object-position:center 35%}
+.cinema-visit-photo .photo img{object-position:center top}
 .cinema-visit-inner{position:relative;z-index:1;min-height:220px;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding:36px 35% 36px 0}
 .cinema-visit h2{font-size:clamp(2.5rem,4vw,4.5rem);max-width:none;margin:0 0 10px}
 .cinema-visit p:last-child{color:var(--navy);margin:0;font-weight:600}
@@ -89,10 +89,13 @@ html{scroll-padding-top:92px}
 .sub-cinema-menu-end .menu-end-grid>div:first-child{padding:clamp(28px,4vw,52px)}
 .sub-cinema-menu-end h2{font-size:clamp(2.25rem,3.5vw,3.8rem)}
 .about-cinema-hero{padding:clamp(30px,4vw,58px) 0 28px;background:var(--paper)}
-.about-cinema-heading{text-align:left;margin-bottom:24px}
+/* The group portrait is documentary photography: show the complete frame, not a shallow crop. */
+.about-cinema-layout{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.55fr);gap:clamp(24px,4vw,60px);align-items:center}
+.about-cinema-heading{text-align:left;margin:0;width:100%;min-width:0}
 .about-cinema-heading h1{font-size:clamp(3.5rem,6vw,6.2rem);margin:0}
-.about-cinema-photo{height:clamp(290px,35vw,490px)}
-.about-cinema-photo .photo img{object-position:center 30%}
+.about-cinema-photo{width:100%;height:auto;margin:0}
+.about-cinema-photo .photo,.about-cinema-photo .photo img{width:100%;height:auto}
+.about-cinema-photo .photo img{object-fit:contain;object-position:center}
 .sub-cinema-story{padding:clamp(40px,6vw,80px) 0;border-top:3px solid var(--ochre)}
 .sub-cinema-story .story-grid{max-width:1120px;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(26px,5vw,70px);align-items:start}
 .sub-cinema-story h2,.sub-cinema-owners h2,.sub-cinema-about-end h2{font-size:clamp(2.6rem,4.3vw,4.8rem);line-height:1.1;margin:0 0 20px}
@@ -110,7 +113,8 @@ html{scroll-padding-top:92px}
 .sub-cinema-gallery{padding:28px 0 clamp(38px,5vw,68px);background:var(--paper)}
 .gallery-cinema-index{margin-bottom:16px;padding-bottom:12px}
 .gallery-cinema-mosaic{grid-auto-rows:clamp(65px,7.6vw,105px);gap:10px}
-.gallery-cinema-mosaic [data-photo-slug="team-bar"] img,.gallery-cinema-mosaic [data-photo-slug="bar-social"] img,.gallery-cinema-mosaic [data-photo-slug="group-toast"] img{object-position:center 32%}
+.gallery-cinema-mosaic [data-photo-slug="team-bar"] img,.gallery-cinema-mosaic [data-photo-slug="bar-social"] img{object-position:center top}
+.gallery-cinema-mosaic [data-photo-slug="group-toast"] img{object-position:center 32%}
 .gallery-expand{right:10px;bottom:10px;width:36px;height:36px;font-size:1.2rem;box-shadow:none}
 .sub-cinema-gallery-end{padding:30px 0;background:var(--ochre);color:var(--navy);border:0}
 .sub-cinema-gallery-end h2{font-size:clamp(2.4rem,4vw,4rem)}
@@ -180,7 +184,7 @@ html{scroll-padding-top:92px}
  .sub-cinema-menu-preview .menu-coming-soon-photo{grid-column:1;grid-row:2;width:100%;max-width:none;height:clamp(210px,42vw,320px)}
  .sub-cinema-menu-end .menu-end-grid{grid-template-columns:1fr 1fr}
  .sub-cinema-menu-end .menu-end-grid .photo{height:220px}
- .about-cinema-photo{height:clamp(240px,55vw,390px)}
+ .about-cinema-layout{grid-template-columns:1fr;gap:20px}
  .sub-cinema-story .story-grid,.sub-cinema-owners .story-grid{grid-template-columns:1fr;gap:20px}
  .sub-cinema-owners .owners-portrait{max-width:360px}
  .sub-cinema-story h2,.sub-cinema-owners h2{margin-bottom:14px}
@@ -225,7 +229,8 @@ html{scroll-padding-top:92px}
  .cinema-experience-copy>p{font-size:1rem}
  .cinema-gallery-heading{flex-direction:column;align-items:flex-start;gap:10px}
  .cinema-gallery-collage{margin-top:18px;height:clamp(285px,85vw,380px);gap:8px}
- .cinema-visit-photo{position:relative;inset:auto;width:100%;height:150px}
+ .cinema-visit-photo{position:relative;inset:auto;width:100%;height:auto}
+ .cinema-visit-photo .photo,.cinema-visit-photo .photo img{height:auto;width:100%}
  .cinema-visit-inner{padding:24px 0 28px;min-height:0;gap:16px}
  .cinema-visit h2{font-size:2.45rem}
  .menu-cinema-inner{min-height:205px;padding:25px 0;align-items:center;justify-content:flex-start}
@@ -237,7 +242,7 @@ html{scroll-padding-top:92px}
  .sub-cinema-menu-end .menu-end-grid{grid-template-columns:1fr}
  .sub-cinema-menu-end .menu-end-grid>div:first-child{padding:26px 18px}
  .sub-cinema-menu-end .menu-end-grid .photo{height:160px}
- .about-cinema-photo{height:clamp(220px,64vw,290px)}
+ .about-cinema-layout{gap:16px}
  .sub-cinema-owners .owners-portrait{max-width:280px}
  .sub-cinema-about-end .about-photo-pair{grid-template-columns:1.25fr 1fr;gap:8px;height:170px}
  .sub-cinema-about-end .section-heading-row{gap:8px;margin-bottom:16px}

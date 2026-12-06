@@ -39,7 +39,17 @@ try {
       assert.equal(await page.locator('.menu-coming-soon').count(),1);assert.equal(await page.locator('.menu-item').count(),0);
       if(width<=820)assert.ok(await page.locator('.menu-coming-soon-copy').evaluate(el=>el.getBoundingClientRect().top<document.querySelector('.menu-coming-soon-photo').getBoundingClientRect().top),'menu status precedes imagery');
     }
-    if(name==='about'){assert.equal(await page.locator('.story-paragraph p').count(),6);assert.equal(await page.locator('.owners-portrait img').count(),1);}
+    if(name==='about'){
+      assert.equal(await page.locator('.story-paragraph p').count(),6);
+      assert.equal(await page.locator('.owners-portrait img').count(),1);
+      const groupPhoto=await page.locator('.about-cinema-photo img').evaluate(async img=>{
+        await img.decode();
+        const rect=img.getBoundingClientRect();
+        return {natural:img.naturalWidth/img.naturalHeight,rendered:rect.width/rect.height,fit:getComputedStyle(img).objectFit};
+      });
+      assert.equal(groupPhoto.fit,'contain','group photo must never crop faces');
+      assert.ok(Math.abs(groupPhoto.natural-groupPhoto.rendered)<.025,'group photo must preserve natural aspect ratio');
+    }
     if(name==='gallery'){
       assert.equal(await page.locator('[data-gallery-src]').count(),14);
       assert.equal(await page.locator('.gallery-cinema-hero img').count(),0,'no duplicate gallery hero photo');
