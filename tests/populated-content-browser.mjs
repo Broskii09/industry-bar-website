@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
+import axe from 'axe-core';
 import { prepareContent, writePrepared } from '../scripts/sync-sheets.mjs';
 const paths=['menu','food','events'].map(n=>'src/data/'+n+'.generated.json');
 const originals=paths.map(p=>readFileSync(p));
 const future=new Date(Date.now()+86400000).toISOString().replace('.000Z','Z').replace(/\.\d{3}Z$/,'Z'),past=new Date(Date.now()-86400000).toISOString().replace(/\.\d{3}Z$/,'Z');
 const data={
- Cocktails:'id,name,category,ingredients,description,price,image,featured,published,sort_order,available_from,available_until\nqa-2,QA Whiskey,Spirit-forward,whiskey,Synthetic fixture,$10,,FALSE,TRUE,20,,\nqa-1,QA Lime,Refreshing,lime,Synthetic fixture,$10,cocktail-coupe,TRUE,TRUE,10,,\nqa-seasonal,QA Seasonal,Holiday,pear,Synthetic fixture,$11,cocktail-red,TRUE,TRUE,5,2099-12-01,2099-12-31\nqa-draft,QA Hidden,Classic,,,,,FALSE,FALSE,0,,\n',
+ Cocktails:'id,name,category,ingredients,description,price,image,featured,published,sort_order,available_from,available_until\nqa-2,QA Whiskey,Spirit-forward,whiskey,Synthetic fixture,$10,,FALSE,TRUE,20,,\nqa-1,QA Lime,Refreshing,lime,Synthetic fixture,$10,cocktail-coupe,TRUE,TRUE,10,,\nqa-seasonal,QA Seasonal,Holiday,pear,Synthetic fixture,$11,cocktail-red,TRUE,TRUE,5,2099-12-01,2099-12-31\nqa-text-1,QA Rosé,Classic,"Synthetic long ingredient list, citrus, syrup, and another ingredient",,$10,,FALSE,TRUE,30,,\nqa-text-2,QA Text 2,Classic,"Synthetic long ingredient list, citrus, syrup, and another ingredient",Synthetic garnish,$11,,FALSE,TRUE,31,,\nqa-text-3,QA Text 3,Classic,"Synthetic long ingredient list, citrus, syrup, and another ingredient",,$12,,FALSE,TRUE,32,,\nqa-text-4,QA Text 4,Classic,"Synthetic long ingredient list, citrus, syrup, and another ingredient",Synthetic garnish,$10,,FALSE,TRUE,33,,\nqa-text-5,QA Text 5,Classic,"Synthetic long ingredient list, citrus, syrup, and another ingredient",,$11,,FALSE,TRUE,34,,\nqa-text-6,QA Text 6,Classic,"Synthetic long ingredient list, citrus, syrup, and another ingredient",Synthetic garnish,$12,,FALSE,TRUE,35,,\nqa-text-7,QA Text 7,Classic,"Synthetic long ingredient list, citrus, syrup, and another ingredient",,$10,,FALSE,TRUE,36,,\nqa-draft,QA Hidden,Classic,,,,,FALSE,FALSE,0,,\n',
  Food:'id,name,category,description,price,published,sort_order\nqa-food,QA Snack,Snacks,Synthetic fixture,$5,TRUE,10\n',
  Events:'slug,title,description,start_at,end_at,published,image\nqa-future,QA Upcoming Event,Synthetic event </script><script>window.__industryXss=1</script>,'+future+','+future+',TRUE,group-toast\nqa-past,QA Past Event,Synthetic event,'+past+','+past+',TRUE,\n'
 };
@@ -33,8 +34,14 @@ try {
  assert.equal(await page.getByText('QA Upcoming Event',{exact:true}).count(),1);
  assert.equal(await page.getByText('QA Past Event',{exact:true}).count(),0);
  await page.goto(origin+'menu/',{waitUntil:'domcontentloaded'});
- assert.equal(await page.locator('.menu-item:visible').count(),2);
- assert.deepEqual(await page.locator('.menu-item:visible h3').allTextContents(),['QA Lime','QA Whiskey']);
+ assert.equal(await page.locator('.menu-item:visible').count(),9);
+ assert.deepEqual((await page.locator('.menu-item:visible h4').allTextContents()).slice(0,2),['QA Lime','QA Whiskey']);
+ assert.equal(await page.locator('[data-menu-collection]:visible').count(),3);
+ assert.equal(await page.locator('.menu-item-category').count(),0);
+ await page.locator('#menu-search').fill('rose');
+ assert.equal(await page.locator('.menu-item:visible h4').innerText(),'QA Rosé');
+ assert.equal(await page.locator('[data-menu-collection]:visible').count(),1);
+ await page.locator('#menu-search').fill('');
  assert.equal(await page.getByText('QA Hidden',{exact:true}).count(),0);
  assert.equal(await page.locator('.menu-coming-soon').count(),0);
  const photoLess=page.locator('.menu-item').filter({has:page.getByRole('heading',{name:'QA Whiskey',exact:true})});
@@ -42,13 +49,14 @@ try {
  assert.equal(await photoLess.evaluate(el=>el.classList.contains('menu-item-text-only')),true);
  await page.locator('#menu-search').fill('lime');
  await page.waitForFunction(()=>document.querySelectorAll('.menu-item:not([hidden])').length===1);
- assert.equal(await page.locator('.menu-item:visible h3').innerText(),'QA Lime');
+ assert.equal(await page.locator('.menu-item:visible h4').innerText(),'QA Lime');
  await page.locator('#menu-search').fill('');
  await page.locator('[data-filter="Spirit-forward"]').click();
- assert.equal(await page.locator('.menu-item:visible h3').innerText(),'QA Whiskey');
+ assert.equal(await page.locator('.menu-item:visible h4').innerText(),'QA Whiskey');
  await page.locator('#menu-search').fill('no such drink');
  await page.locator('#menu-empty').waitFor({state:'visible'});
  assert.equal(await page.locator('.menu-item:visible').count(),0);
+ assert.equal(await page.locator('[data-menu-collection]:visible').count(),0);
  assert.equal(await page.getByText('QA Snack',{exact:true}).count(),1);
  await page.goto(origin+'events/qa-future/',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('h1').innerText(),'QA Upcoming Event');
@@ -68,16 +76,35 @@ try {
  await scheduled.reload({waitUntil:'domcontentloaded'});
  assert.equal(await scheduled.getByText('QA Seasonal',{exact:true}).isVisible(),true);
  await scheduled.getByRole('button',{name:'Holiday',exact:true}).click();
- assert.equal(await scheduled.locator('.menu-item:visible h3').innerText(),'QA Seasonal');
+ assert.equal(await scheduled.locator('.menu-item:visible h4').innerText(),'QA Seasonal');
  await scheduled.goto(origin,{waitUntil:'domcontentloaded'});
  assert.deepEqual(await scheduled.locator('.featured-card:visible h3').allTextContents(),['QA Seasonal','QA Lime']);
  await scheduled.clock.setFixedTime(new Date('2100-01-01T06:00:00Z'));
  await scheduled.reload({waitUntil:'domcontentloaded'});
  assert.deepEqual(await scheduled.locator('.featured-card:visible h3').allTextContents(),['QA Lime']);
  await scheduled.goto(origin+'menu/',{waitUntil:'domcontentloaded'});
- assert.equal(await scheduled.locator('.menu-item:visible').count(),2);
+ assert.equal(await scheduled.locator('.menu-item:visible').count(),9);
+ assert.equal(await scheduled.locator('[data-menu-collection]:visible').count(),3);
  assert.equal(await scheduled.getByRole('button',{name:'Holiday',exact:true}).isVisible(),false);
  await scheduled.close();
+ // Exercise populated collection reflow and accessibility, not only the demo page.
+ for(const width of [320,390,768,1440]){
+  const layoutPage=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',bypassCSP:true});
+  await layoutPage.goto(origin+'menu/',{waitUntil:'domcontentloaded'});
+  assert.equal(await layoutPage.locator('.menu-item:visible').count(),9);
+  assert.equal(await layoutPage.locator('.menu-item-text-only:visible').count(),8);
+  assert.ok(await layoutPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'populated menu must reflow at '+width);
+  const bounds=await layoutPage.locator('.menu-item-text-only:visible').evaluateAll(rows=>rows.map(row=>{
+   const item=row.getBoundingClientRect(),price=row.querySelector('.menu-item-price').getBoundingClientRect(),info=row.querySelector('.menu-item-info').getBoundingClientRect();
+   return {overlap:info.right>price.left+1,overflow:price.right>item.right+1};
+  }));
+  assert.ok(bounds.every(x=>!x.overlap&&!x.overflow),'price and ingredient columns must not collide at '+width);
+  await layoutPage.evaluate(axe.source);
+  const violations=await layoutPage.evaluate(async()=>{const r=await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},iframes:false});return r.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}));});
+  assert.deepEqual(violations,[],'populated menu accessibility '+width);
+  if(width===390||width===1440)await layoutPage.screenshot({path:'subpage-screenshots/menu-populated-synthetic-'+width+'.png',fullPage:true,animations:'disabled'});
+  await layoutPage.close();
+ }
  console.log('PASS populated menu, date availability, search, categories, empty state, food, featured cards and event routes');
 } finally {
  if(browser)await browser.close();

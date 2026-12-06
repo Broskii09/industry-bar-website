@@ -69,6 +69,8 @@ const emptyState = document.querySelector<HTMLElement>('#menu-empty');
 const unavailableState = document.querySelector<HTMLElement>('#menu-unavailable');
 const menuToolbar = document.querySelector<HTMLElement>('[data-menu-toolbar]');
 const categoryButtons = [...(categories?.querySelectorAll<HTMLButtonElement>('button[data-filter]') || [])];
+const menuCollections = [...document.querySelectorAll<HTMLElement>('[data-menu-collection]')];
+const featuredFallback = document.querySelector<HTMLElement>('[data-featured-fallback]');
 const featuredGrid = document.querySelector<HTMLElement>('[data-featured-grid]');
 const featuredCards = [...(featuredGrid?.querySelectorAll<HTMLElement>('.featured-card') || [])];
 function availableCard(card:HTMLElement,day:string){
@@ -85,15 +87,16 @@ function refreshMenu() {
     button.hidden=button.dataset.filter!=='all'&&!liveCategories.has(button.dataset.filter);
     button.setAttribute('aria-pressed',String(button.dataset.filter===filter));
   }
-  const q = (search?.value || '').toLocaleLowerCase().trim();
+  const q = (search?.value || '').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase().trim();
   let shown = 0;
   for (const card of cards) {
     const matchCategory = filter === 'all' || card.dataset.category === filter;
-    const matchText = (card.dataset.search || '').toLocaleLowerCase().includes(q);
+    const matchText = (card.dataset.search || '').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase().includes(q);
     const visible = availableCard(card,day) && matchCategory && matchText;
     card.hidden = !visible;
     if (visible) shown++;
   }
+  for(const collection of menuCollections) collection.hidden = !collection.querySelector('.menu-item:not([hidden])');
   if (resultCount) {
     const next=`${shown} ${shown === 1 ? 'cocktail' : 'cocktails'}`;
     if(resultCount.textContent!==next)resultCount.textContent=next;
@@ -126,6 +129,7 @@ function refreshFeatured(){
     }
   }
   featuredGrid.hidden=shown===0;
+  if(featuredFallback)featuredFallback.hidden=shown>0;
 }
 function refreshAvailability(){refreshMenu();refreshFeatured();}
 refreshAvailability();

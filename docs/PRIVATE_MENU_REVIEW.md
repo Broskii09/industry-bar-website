@@ -11,3 +11,6 @@ On Windows use quotes around paths with spaces. The explicit --include-drafts fl
 
 ## Scope and limitations
 The local review path is implemented for the actual Astro build. Its preparer is covered by synthetic unit tests; until run with the private CSV on an environment with installed dependencies, no claim of a rendered private review. Existing CI continues using synthetic test rows only. Date and featured flags in the workbook are unchanged. Production and existing hosted TEST untouched.
+
+## Menu presentation
+The review now groups drinks by category in first-appearance order, retains item order within each category, and hides empty collections after filters or availability changes. Price columns remain distinct from ingredients. Accent-insensitive search supports names such as Rosé. When no featured cocktails are selected or available, the homepage retains general bar photography without implying a pictured drink corresponds to a named item. Synthetic CI captures contain invented QA labels only. Actual data stays local.

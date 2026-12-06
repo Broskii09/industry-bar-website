@@ -40,3 +40,6 @@ See CONTENT_MANAGEMENT.md for 2026-12-06 confirmed details. Free street parking,
 
 ## Security promotion and private review
 94c52a1 business-content QA 47700031321 completed successfully. Promoted exact tested Astro 7 manifests from candidate 47601086965 and aligned CI to Node 24. See LAUNCH_READINESS_AUDIT.md. Private local menu review helper and docs added; actual draft CSV remains outside public repo. Do not deploy or publish the sheet. Latest integrated QA must pass before release. Local runner execution with real rows requires installed dependencies; container registry DNS unavailable.
+
+## Populated menu design
+Astro 7 promotion bc44cda passed full workflow 47700797479. Refined menu category collections and prices; retained scheduling and image selection, search now handles diacritics. Home shows general photography if no currently available featured item. Synthetic 9-item browser fixture checks category visibility, price separation, responsive layout and axe at 320/390/768/1440. Actual private workbook content is not committed or published. No deployment.

@@ -69,14 +69,18 @@ const demo = menu.source === 'demo';
             <Photo slug="cocktail-coupe" alt="Cocktail in a coupe glass" sizes="(max-width: 820px) 46vw, 25vw" />
           </div>
         </div>
-      ) : (
+      ) : (<>
         <div class="featured-grid cinema-featured-grid" data-reveal data-featured-grid hidden={featuredNow.length===0}>
           {featured.map((item) => <a href={urlPath('menu/')} class:list={['featured-card',{'featured-card-text-only':!item.image}]} {...availabilityAttributes(item)} hidden={!featuredNow.includes(item)}>
             {item.image && <div class="featured-image"><Photo slug={item.image} alt="" sizes="(max-width: 800px) 100vw, 31vw" /></div>}
             <div class="featured-bottom"><span class="featured-ordinal" aria-hidden="true">{String(featuredNow.indexOf(item)+1).padStart(2,'0')}</span><div><p>{item.category}</p><h3>{item.name}</h3></div><span class="arrow-circ" aria-hidden="true">↗</span></div>
           </a>)}
         </div>
-      )}
+        <div class="menu-collection-fallback" data-featured-fallback hidden={featuredNow.length>0} role="group" aria-label="Cocktail photography at Industry Bar">
+          <Photo slug="cocktail-citrus" alt="Cocktail with citrus garnish" sizes="(max-width: 820px) 46vw, 45vw" />
+          <Photo slug="cocktail-coupe" alt="Cocktail in a coupe glass" sizes="(max-width: 820px) 46vw, 45vw" />
+        </div>
+      </>)}
     </div>
   </section>
 

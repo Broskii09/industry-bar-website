@@ -24,7 +24,8 @@ test('real menu and existing search/filter code remain available for future Shee
   for (const phrase of ['featured.map', 'featured-grid', 'menu.items']) {
     assert.ok(home.includes(phrase) || phrase === 'menu.items', phrase);
   }
-  assert.match(menu, /drinks\.map\(/);
+  assert.match(menu, /menuGroups\.map\(/);
+  assert.match(menu, /items\.map\(/);
   assert.match(menu, /menu-search/);
   assert.match(menu, /menu-filters/);
   assert.match(menu, /menu-results-count/);
