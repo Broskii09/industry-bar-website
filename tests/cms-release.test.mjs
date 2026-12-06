@@ -63,3 +63,23 @@ test('worker correlates exact request, persists state before dispatch, and never
  assert.equal(calls.filter(x=>x.method==='post').length,1);
  assert.ok(state.has('IB_ACTIVE_REQUEST_V1'));
 });
+
+test('private worker tracks exact workflow identity, completion and duplicate snapshot; validation stays non-deploying',()=>{
+ const source=read('scripts/cms-private-worker.gs'),calls=[],state=new Map(),status=[];
+ const props={getProperty:k=>state.get(k)||null,setProperty:(k,v)=>state.set(k,v),deleteProperty:k=>state.delete(k)};
+ const id='12345678-1234-1234-1234-123456789abc',second='12345678-1234-1234-1234-123456789abd',third='12345678-1234-1234-1234-123456789abe';
+ let row=[id,'publish',new Date().toISOString(),JSON.stringify(snapshot),'QUEUED'],runStatus='in_progress',currentId=id,runTitleOverride=null;
+ const ctx=vm.createContext({Date,JSON,Number,Error,LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>{}})},SpreadsheetApp:{openById:()=>({})},ibControl:()=>({}),ibReadRequest:()=>row,ibStatus:(_,i,s,m,u)=>{if(row[0]!==i)return false;status.push({s,m,u});row[4]=s;return true;},ibWorkbookManifest:()=>snapshot,ibCheckManifest,ibSameManifest,PropertiesService:{getScriptProperties:()=>props},UrlFetchApp:{fetch:(url,options)=>{
+ calls.push({url,method:options.method});
+ if(options.method==='post')return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({workflow_run_id:42})};
+ return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({id:42,display_title:runTitleOverride||'Industry Bar CMS '+currentId,head_branch:'main',event:'workflow_dispatch',status:runStatus,conclusion:runStatus==='completed'?'success':null})};
+ }}});
+ state.set('WORKBOOK_ID','test');state.set('GITHUB_TOKEN','fake');state.set('ENABLE_TEST_RELEASES','true');
+ vm.runInContext(source,ctx);const process=()=>vm.runInContext('ibProcessRequest()',ctx);
+ process();assert.equal(row[4],'RUNNING');
+ runTitleOverride='Wrong workflow';process();assert.equal(row[4],'UNKNOWN');assert.ok(state.has('IB_ACTIVE_REQUEST_V1'));
+ runTitleOverride=null;runStatus='completed';process();assert.equal(row[4],'SUCCESS');assert.ok(!state.has('IB_ACTIVE_REQUEST_V1'));assert.ok(state.has('IB_LAST_SUCCESSFUL_PUBLISH_V1'));assert.match(status.at(-1).u,/actions\/runs\/42$/);
+ row=[second,'publish',new Date().toISOString(),JSON.stringify(snapshot),'QUEUED'];process();assert.equal(row[4],'UNCHANGED');assert.equal(calls.filter(x=>x.method==='post').length,1);
+ state.delete('ENABLE_TEST_RELEASES');row=[third,'publish',new Date().toISOString(),JSON.stringify(snapshot),'QUEUED'];process();assert.equal(row[4],'FAILED');assert.equal(calls.filter(x=>x.method==='post').length,1);
+ row=[third,'validate',new Date().toISOString(),JSON.stringify(snapshot),'QUEUED'];currentId=third;process();assert.equal(row[4],'RUNNING');assert.match(calls.at(-1).url,/content-validation\.yml\/dispatches$/);process();assert.equal(row[4],'SUCCESS');assert.match(status.at(-1).m,/no deployment/);
+});

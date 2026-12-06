@@ -77,7 +77,7 @@ function ibProcessRequest(){
    if(!ibSameManifest(expected,ibWorkbookManifest(ss)))throw Error('Content changed after approval. Submit again.');
   }catch(e){ibStatus(s,id,'FAILED','Snapshot invalid or content changed after approval. Submit again.');return;}
   const last=c.props.getProperty(IB_LAST);
-  if(mode==='publish'&&last&&ibSameManifest(expected,JSON.parse(last))){ibFinish(c,s,{id,mode,snapshot:expected},'SUCCESS','Identical snapshot previously verified by this worker; no new deployment requested.');return;}
+  if(mode==='publish'&&last&&ibSameManifest(expected,JSON.parse(last))){ibFinish(c,s,{id,mode,snapshot:expected},'UNCHANGED','Identical snapshot previously verified by this worker; no new deployment or hosted check performed.');return;}
   // Persist before dispatch. A timeout/ambiguous response is never automatically retried.
   const a={id,mode,snapshot:expected,started:Date.now()};
   c.props.setProperty(IB_ACTIVE,JSON.stringify(a));
