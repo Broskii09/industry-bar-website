@@ -22,6 +22,7 @@ try {
       assert.equal(await page.locator('.cinema-gallery-photo').count(),3);
       assert.equal(await page.locator('.menu-preview-feature').count(),1);
       // Trigger all progressive enhancement and lazy images, then capture the fully revealed page.
+      await page.evaluate(()=>{ document.documentElement.style.scrollBehavior='auto'; });
       const height=await page.evaluate(()=>document.documentElement.scrollHeight);
       for(let y=0;y<=height+900;y+=600) {
         await page.evaluate(y=>window.scrollTo(0,y),y);
@@ -44,6 +45,8 @@ try {
       const second=await page.locator('[data-hero-count]').innerText();
       assert.notEqual(first,second,'original carousel must respond');
       await page.locator('[data-hero-prev]').click();
+      await page.evaluate(()=>{ document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0); });
+      await page.waitForTimeout(280);
       await page.screenshot({path:'cinema-screenshots/home-'+width+'.png',fullPage:true,animations:'disabled'});
       if(width<=820) {
         await page.locator('#nav-toggle').click();
