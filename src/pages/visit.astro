@@ -7,9 +7,12 @@ const maps = 'https://www.google.com/maps/search/?api=1&query=Industry%20Bar%2C%
 const mapEmbed = 'https://maps.google.com/maps?q=Industry%20Bar%2C%20101%20SE%201st%20St%2C%20Evansville%2C%20IN%2047708&t=&z=16&ie=UTF8&iwloc=&output=embed';
 ---
 <SiteLayout title="Industry Bar Evansville | Location, Map & Directions" description="Find Industry Bar at 101 SE 1st Street in downtown Evansville, Indiana. Get directions to our location in the historic McCurdy building.">
-  <section class="page-intro section-ivory visit-page-intro"><div class="container page-intro-grid"><div><div class="eyebrow"><span class="eyebrow-line"></span> Where to find us</div><h1>Find us in<br/><em>downtown Evansville.</em></h1><p>We're on the first floor of the historic McCurdy building at 101 SE 1st Street.</p><a class="button button-navy" href={maps} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a></div><Photo slug="pool-friends" alt="Guests enjoying their evening at Industry Bar" loading="eager" sizes="(max-width: 800px) 100vw, 42vw" /></div></section>
-  <section class="section-pad section-ivory visit-section"><div class="container visit-grid">
-    <div class="visit-information"><div class="eyebrow"><span class="eyebrow-line"></span> Before you head over</div><h2>Plan <em>your visit.</em></h2>
+  <section class="sub-cinema visit-cinema-hero" aria-labelledby="visit-title">
+    <div class="visit-cinema-photo"><Photo slug="pool-friends" alt="Guests enjoying their evening at Industry Bar" loading="eager" fetchpriority="high" sizes="(max-width: 820px) 100vw, 50vw" /></div>
+    <div class="container visit-cinema-inner"><div class="visit-cinema-copy" data-reveal><div class="eyebrow light"><span class="eyebrow-line"></span> Where to find us</div><h1 id="visit-title">Find us in<br/><em>downtown Evansville.</em></h1><p>We're on the first floor of the historic McCurdy building at 101 SE 1st Street.</p><a class="button button-ochre" href={maps} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a><a class="text-link pale" href="#plan-visit">Hours & location <span aria-hidden="true">↓</span></a></div></div>
+  </section>
+  <section id="plan-visit" class="section-pad section-ivory visit-section sub-cinema-visit"><div class="container visit-cinema-heading" data-reveal><div class="eyebrow"><span class="eyebrow-line"></span> Before you head over</div><h2>Plan <em>your visit.</em></h2></div><div class="container visit-grid">
+    <div class="visit-information" data-reveal>
       <div class="visit-detail"><span>Address</span><strong>{site.address.streetAddress}<br />{site.address.addressLocality}, {site.address.addressRegion} {site.address.postalCode}</strong></div>
       <div class="visit-detail"><span>Hours</span><div class="visit-hours">
         <strong>Weekly hours</strong>
@@ -25,3 +28,5 @@ const mapEmbed = 'https://maps.google.com/maps?q=Industry%20Bar%2C%20101%20SE%20
     <div class="visit-map"><div class="map-frame"><iframe src={mapEmbed} title="Google Map showing Industry Bar at 101 SE 1st Street, Evansville, Indiana" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p class="map-footnote"><a href={maps} class="map-directions" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a></p></div>
   </div></section>
 </SiteLayout>
+
+<script>import '../scripts/home-cinema.ts';</script>
