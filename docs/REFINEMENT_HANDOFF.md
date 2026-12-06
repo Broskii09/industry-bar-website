@@ -46,3 +46,6 @@ Astro 7 promotion bc44cda passed full workflow 47700797479. Refined menu categor
 
 ## Cocktail feed connection
 The configured GitHub repository secret is INDUSTRYBAR_COCKTAIL_MENU. Both Pages deployment and read-only content validation map it to internal MENU_CSV_URL. Local .env and importer schema unchanged. Missing-secret safeguards and unique Pages artifact names retained. TEST-only publication authorized; verify actual feed, built HTML and hosted menu through the deployment workflow. No workbook changes or production launch.
+
+## Controlled content release candidate
+Baseline e9c0741 deployed; hosted verification 47710749093 and review QA 47710744423 successful. Added explicit request, private worker, snapshot checks and status feedback. Review branch only; see CMS_RELEASE_AUTOMATION.md. Do not activate or promote until tested and separately authorized.

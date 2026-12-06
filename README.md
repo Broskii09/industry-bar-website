@@ -12,3 +12,5 @@ Astro 7 static website. Use Node.js 24 (see .node-version). The live TEST deploy
 Do not commit private content, real exports, credentials or generated live data. Keep demo rows hidden on the site. Never deploy a review branch.
 
 - Private local review: after npm ci, run `node scripts/private-menu-review.mjs <local-cocktails.csv> --include-drafts`. See [docs/PRIVATE_MENU_REVIEW.md](docs/PRIVATE_MENU_REVIEW.md). Never commit review CSV or upload .private-review output.
+
+- Controlled CMS release review: [docs/CMS_RELEASE_AUTOMATION.md](docs/CMS_RELEASE_AUTOMATION.md) (not activated).

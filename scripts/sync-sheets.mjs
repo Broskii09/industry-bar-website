@@ -2,6 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import {createHash} from 'node:crypto';
+import {ibManifest,ibCheckManifest,ibSameManifest} from './cms-release-contract.mjs';
 
 export const IMAGE_SLUGS = Object.freeze(['bar-social','cheers-detail','cocktail-citrus','cocktail-copper','cocktail-coupe','cocktail-red','darts-throw','darts-wide','group-toast','pool-action','pool-detail','pool-friends','pool-together','team-bar']);
 const photos = new Set(IMAGE_SLUGS);
@@ -218,7 +220,9 @@ export async function prepareContent(env,loadCsv=pull,{requireMenu=false}={}){
   const production=env.SITE_MODE==='production';
   if((production||requireMenu)&&!env.MENU_CSV_URL)throw new Error('MENU_CSV_URL is required; refusing to validate or publish demo content');
   if(!production&&env.PUBLIC_ALLOW_INDEXING==='true')throw new Error('Preview mode cannot enable search indexing');
-  const errors=[],prepared=[],generatedAt=new Date().toISOString();
+  const errors=[],prepared=[],snapshotRows={},generatedAt=new Date().toISOString();
+  const expected=env.CMS_RELEASE_SNAPSHOT?ibCheckManifest(JSON.parse(env.CMS_RELEASE_SNAPSHOT)):null;
+  if(expected&&!env.MENU_CSV_URL)throw Error('Approved release requires a connected cocktail feed');
   for(const [kind,key,file,map] of feeds){
     if(!env[key]){
       const value=kind==='Cocktails'?JSON.parse(fs.readFileSync(new URL('../src/data/menu.demo.json',import.meta.url),'utf8')):{source:'none',generatedAt:null,items:[]};
@@ -226,11 +230,18 @@ export async function prepareContent(env,loadCsv=pull,{requireMenu=false}={}){
     }
     try{
       validateCsvUrl(env[key]);
-      const items=map(parseCsv(await loadCsv(env[key],kind),kind));
+      const rows=parseCsv(await loadCsv(env[key],kind),kind);
+      const items=map(rows);
+      snapshotRows[kind]=rows;
       prepared.push([file,{source:'google-sheets',generatedAt,items}]);
     }catch(err){errors.push(kind+': '+err.message);}
   }
   if(errors.length)throw new Error(errors.join('\n'));
+  if(expected){
+    const actual=ibManifest(snapshotRows,text=>createHash('sha256').update(text,'utf8').digest('hex'));
+    if(!ibSameManifest(expected,actual))throw Error('Approved snapshot does not match published CSV. Check Google publishing delay or changed content; submit a fresh request.');
+    console.log('Approved release snapshot matched all configured CSV feeds.');
+  }
   return prepared;
 }
 export function writePrepared(prepared,dir){

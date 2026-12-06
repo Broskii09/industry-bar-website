@@ -1,8 +1,18 @@
 name: Build and deploy Industry Bar TEST
+run-name: ${{ inputs.request_id != '' && format('Industry Bar CMS {0}', inputs.request_id) || github.workflow }}
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      request_id:
+        description: 'CMS request identifier (leave blank for manual run)'
+        required: false
+        type: string
+      snapshot:
+        description: 'Approved content fingerprint (CMS requests only)'
+        required: false
+        type: string
   repository_dispatch:
     types: [industry-bar-sheet-updated]
 permissions:
@@ -46,10 +56,18 @@ jobs:
         env:
           SITE_MODE: preview
           PUBLIC_ALLOW_INDEXING: 'false'
+          CMS_RELEASE_SNAPSHOT: ${{ inputs.snapshot }}
+          CMS_REQUEST_ID: ${{ inputs.request_id }}
           MENU_CSV_URL: ${{ secrets.INDUSTRYBAR_COCKTAIL_MENU }}
           EVENTS_CSV_URL: ${{ secrets.EVENTS_CSV_URL }}
           FOOD_CSV_URL: ${{ secrets.FOOD_CSV_URL }}
         run: |
+          if [ -n "$CMS_REQUEST_ID" ] || [ -n "$CMS_RELEASE_SNAPSHOT" ]; then
+            if ! [[ "$CMS_REQUEST_ID" =~ ^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$ ]] || [ -z "$CMS_RELEASE_SNAPSHOT" ]; then
+              echo "::error::CMS release request requires a valid request ID and snapshot."
+              exit 1
+            fi
+          fi
           if [ -z "$MENU_CSV_URL" ]; then
             echo "::error::Repository secret INDUSTRYBAR_COCKTAIL_MENU is not available for this run. Refusing to publish demo content."
             exit 1
