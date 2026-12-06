@@ -12,10 +12,11 @@ const footer = read('src/components/Footer.astro');
 const site = JSON.parse(read('src/data/site.json'));
 
 test('home shows neighborhood bar positioning and sports on existing games section', () => {
-  assert.match(home, /Your place<br\/><em>downtown\.<\/em>/);
-  assert.match(home, /TVs to catch the game/);
-  assert.match(home, /watch the game on one of our TVs/i);
-  assert.match(home, /Pool<\/span><span>Darts<\/span><span>Sports on TV/);
+  assert.match(home, /<h1 id="hero-title">Industry Bar<\/h1>/);
+  assert.match(home, /neighborhood bar/);
+  assert.match(home, /TVs for sports/i);
+  assert.match(home, /Pool &amp; darts/);
+  assert.match(home, /board games/);
 });
 
 test('Facebook URL stays centralized for header, mobile, footer, and Visit page', () => {

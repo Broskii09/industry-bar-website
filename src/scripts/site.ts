@@ -3,7 +3,7 @@ const nav = document.querySelector<HTMLElement>('#mobile-nav');
 function closeNav() {
   if (!navButton || !nav) return;
   navButton.setAttribute('aria-expanded', 'false');
-  navButton.setAttribute('aria-label', 'Open menu');
+  navButton.setAttribute('aria-label', 'Open navigation');
   nav.hidden = true;
   document.body.classList.remove('nav-open');
 }
@@ -11,7 +11,7 @@ navButton?.addEventListener('click', () => {
   if (!nav) return;
   const open = navButton.getAttribute('aria-expanded') !== 'true';
   navButton.setAttribute('aria-expanded', String(open));
-  navButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  navButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   nav.hidden = !open;
   document.body.classList.toggle('nav-open', open);
 });
@@ -40,7 +40,7 @@ function refreshMenu() {
     card.hidden = !visible;
     if (visible) shown++;
   }
-  if (resultCount) resultCount.textContent = `Showing ${shown} ${shown === 1 ? 'cocktail' : 'cocktails'}`;
+  if (resultCount) resultCount.textContent = `${shown} ${shown === 1 ? 'cocktail' : 'cocktails'}`;
   if (emptyState) emptyState.hidden = shown > 0 || cards.length === 0;
 }
 search?.addEventListener('input', refreshMenu);

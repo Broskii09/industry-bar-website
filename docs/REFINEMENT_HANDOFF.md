@@ -16,3 +16,6 @@ Review workflow: content tests, Astro build, Chromium and synthetic fixtures. No
 
 ## Remaining
 Fresh screenshot approval, hosted Google Maps rendering, actual Sheets integration, finalized master artwork and typography, production hosting and authorization. Do not restore older branches over the current code.
+
+## Editorial continuation
+See [COPY_AND_LAYOUT_AUDIT.md](COPY_AND_LAYOUT_AUDIT.md) for the subsequent copy and layout changes. The active review branch remains non-deploying. The old standalone preview is not the current Astro site.

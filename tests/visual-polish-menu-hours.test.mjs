@@ -15,7 +15,8 @@ test('demo menu is presented as an honest photography-led preview', () => {
   assert.match(home, /menu-preview-feature/);
   assert.match(menu, /menu-coming-soon/);
   assert.match(menu, /\{!demo && <>/);
-  assert.match(menu, /no[t]? showing sample drinks or prices/i);
+  assert.match(menu, /The cocktail menu isn’t online yet/);
+  assert.doesNotMatch(menu, /Example: Citrus & Soda/);
   assert.match(data, /"source": "demo"/);
 });
 
@@ -42,7 +43,7 @@ test('Google Business Profile is the hours destination and embedded map remains'
   assert.deepEqual(site.hours.map((row) => row.open), ['4:00 PM','4:00 PM','4:00 PM','4:00 PM','2:00 PM','2:00 PM','2:00 PM']);
   assert.match(visit, /site\.hours\.map/);
   assert.match(visit, /Weekly hours/);
-  assert.match(visit, /Check special hours on Google Maps/);
+  assert.match(visit, /Check holiday hours on Google Maps/);
   assert.doesNotMatch(visit, /Hours coming soon/);
   assert.match(visit, /loading="lazy"/);
   assert.match(visit, /map-directions/);

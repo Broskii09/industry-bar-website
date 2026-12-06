@@ -8,7 +8,7 @@ const styles = read('src/styles/global.css');
 const motion = read('src/scripts/home-cinema.ts');
 
 test('immersive prototype keeps the carousel and all existing homepage destinations', () => {
-  for (const text of ['<HeroCarousel />', 'Your place<br/><em>downtown.</em>', 'TVs to catch the game', 'watch the game on one of our TVs', 'Pool</span><span>Darts</span><span>Sports on TV', "urlPath('menu/')", "urlPath('visit/')", "urlPath('gallery/')", "urlPath('about/')", 'events.length > 0', 'featured.map']) {
+  for (const text of ['<HeroCarousel />', 'Industry Bar</h1>', 'neighborhood bar', 'TVs for sports', 'Pool &amp; darts', 'board games', "urlPath('menu/')", "urlPath('visit/')", "urlPath('gallery/')", "urlPath('about/')", 'events.length > 0', 'featured.map']) {
     assert.ok(home.includes(text), 'Homepage must keep: ' + text);
   }
 });
@@ -24,7 +24,7 @@ test('menu preview stays honest and live-menu behavior is preserved', () => {
   assert.match(home, /\{demo \? \(/);
   assert.match(home, /menu-preview-feature/);
   assert.match(home, /featured\.map/);
-  assert.match(home, /Menu in progress/);
+  assert.match(home, /The cocktail menu isn’t online yet/);
   assert.doesNotMatch(home, /Example: Citrus & Soda/);
 });
 

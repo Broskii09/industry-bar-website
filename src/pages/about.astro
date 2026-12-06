@@ -5,30 +5,27 @@ import ownersPortrait from '../assets/owners-ally-zane.jpg';
 import Photo from '../components/Photo.astro';
 import { urlPath } from '../lib/site.js';
 ---
-<SiteLayout title="About Industry Bar | Our Story & Owners" description="Discover the story of Industry Bar, opened in October 2024 in Evansville’s historic McCurdy building, and meet its owners, Ally and Zane.">
+<SiteLayout title="Our Story | Industry Bar, Evansville" description="How Ally and Zane opened Industry Bar in October 2024 in the McCurdy building, the former home of Myriad Brewing.">
   <section class="sub-cinema about-cinema-hero" aria-labelledby="about-title">
-    <div class="container about-cinema-heading" data-reveal><div class="eyebrow"><span class="eyebrow-line"></span> How it started</div><h1 id="about-title">A bar built by people<br/><em>who know the business.</em></h1><p>Ally and Zane brought years of hospitality experience to their own downtown Evansville bar in October 2024.</p></div>
+    <div class="container about-cinema-heading" data-reveal><h1 id="about-title">Our story</h1></div>
     <div class="about-cinema-photo"><Photo slug="team-bar" alt="People gathered together at the Industry Bar counter" loading="eager" fetchpriority="high" sizes="100vw" /></div>
-    <div class="container about-cinema-caption"><span>Industry Bar · Evansville, Indiana</span><span>Est. October 2024</span></div>
   </section>
   <section class="section-pad section-dark story-section sub-cinema-story" aria-labelledby="industry-story-heading">
     <div class="container story-grid" data-reveal>
       <div>
-        <p class="eyebrow light">About Industry Bar</p>
-        <h2 id="industry-story-heading">From the industry.<br/><em>For the community.</em></h2>
+        <h2 id="industry-story-heading">How it started</h2>
       </div>
       <div class="story-paragraph">
-        <p>Industry Bar opened in October 2024 on the first floor of the historic McCurdy building in downtown Evansville. Before Industry Bar, the space was home to Myriad Brewing, which is now located in Newburgh, Indiana.</p>
-        <p>Owners Ally and Zane wanted to create a downtown gathering place with after-work vibes that could carry on until 3:00 a.m. Their vision was a place to unwind late into the night without the atmosphere of a nightclub.</p>
-        <p>In May 2024, Myriad owners Jamie and Jason Elliot told Ally, who worked for them at the time, about their plans to focus on the Newburgh location. Ally and her partner, Zane, recognized the opportunity to bring their dream business to life.</p>
+        <p>Industry Bar opened in October 2024 on the first floor of the McCurdy building. The space was previously home to Myriad Brewing, which is now in Newburgh, Indiana.</p>
+        <p>In May 2024, Myriad owners Jamie and Jason Elliot told Ally, who worked for them at the time, that they planned to focus on their Newburgh location. She and Zane saw a chance to open their own bar.</p>
+        <p>They wanted a place where people could stop in after work and stay until 3:00 a.m. without feeling like they were in a nightclub.</p>
       </div>
     </div>
   </section>
   <section class="section-pad section-ivory owners-section sub-cinema-owners" aria-labelledby="owners-heading">
     <div class="container story-grid" data-reveal>
       <div>
-        <p class="eyebrow"><span class="eyebrow-line"></span> About the owners</p>
-        <h2 id="owners-heading">Meet Ally<br/><em>&amp; Zane.</em></h2>
+        <h2 id="owners-heading">Ally &amp; Zane</h2>
         <figure class="owners-portrait">
           <Picture
             src={ownersPortrait}
@@ -42,13 +39,13 @@ import { urlPath } from '../lib/site.js';
         </figure>
       </div>
       <div class="story-paragraph">
-        <p>Ally and Zane met in 2020 and began working toward their dream bar in 2024. Both started in the food service industry at just sixteen years old, and between them they've done nearly every job: bussing tables, working in kitchens, making deliveries, serving guests, and bartending.</p>
-        <p>Their passion for creating fun, welcoming experiences inspired them to build a place that reflected their own vision of a great night out in Evansville.</p>
-        <p>When the opportunity to open Industry Bar arose, they worked alongside Ally's former bosses at Myriad, Jason and Jamie Elliot, and many others to make that vision a reality. Today, you'll find Ally and Zane working at Industry Bar or supporting other local downtown businesses.</p>
+        <p>Ally and Zane met in 2020. Both started working in food service at sixteen. Between them, they’ve bussed tables, worked in kitchens, made deliveries, served guests and tended bar.</p>
+        <p>They worked with Ally’s former bosses at Myriad and many others to get Industry Bar open.</p>
+        <p>Today, you’ll find Ally and Zane working at the bar or supporting other downtown businesses.</p>
       </div>
     </div>
   </section>
-  <section class="section-pad section-ivory sub-cinema-about-end"><div class="container" data-reveal><div class="section-heading-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> Take a look inside</div><h2>Pull up <em>a chair.</em></h2></div><a class="text-link" href={urlPath('gallery/')}>View the gallery <span aria-hidden="true">↗</span></a></div><div class="about-photo-pair"><Photo slug="pool-together" alt="Friends enjoying a game of pool" sizes="(max-width: 800px) 100vw, 55vw" /><Photo slug="darts-wide" alt="Dart machines and people playing" sizes="(max-width: 800px) 100vw, 38vw" /></div></div></section>
+  <section class="section-pad section-ivory sub-cinema-about-end"><div class="container" data-reveal><div class="section-heading-row"><h2>A few photos</h2><a class="text-link" href={urlPath('gallery/')}>View gallery <span aria-hidden="true">↗</span></a></div><div class="about-photo-pair"><Photo slug="pool-together" alt="Friends enjoying a game of pool" sizes="(max-width: 800px) 100vw, 55vw" /><Photo slug="darts-wide" alt="Dart machines and people playing" sizes="(max-width: 800px) 100vw, 38vw" /></div></div></section>
 </SiteLayout>
 
 <script>import '../scripts/home-cinema.ts';</script>

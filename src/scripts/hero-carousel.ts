@@ -24,8 +24,8 @@ if (carousel) {
       card.setAttribute(
         'aria-label',
         position === 'active'
-          ? 'Shuffle to the next photo (currently ' + (card.dataset.photoLabel || 'Industry Bar') + ')'
-          : 'Show ' + (card.dataset.photoLabel || 'Industry Bar') + ' photo'
+          ? 'Next photo (current: ' + (card.dataset.photoLabel || 'Industry Bar') + ')'
+          : 'Show photo: ' + (card.dataset.photoLabel || 'Industry Bar')
       );
     });
     if (count) count.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');

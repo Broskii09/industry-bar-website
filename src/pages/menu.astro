@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Photo from '../components/Photo.astro';
+import { urlPath } from '../lib/site.js';
 import data from '../data/menu.generated.json';
 import foodData from '../data/food.generated.json';
 const drinks = data.items.filter(item=>item.published);
@@ -9,12 +10,11 @@ const categories = [...new Set(drinks.map(item=>item.category).filter(Boolean))]
 const demo = data.source === 'demo';
 const food = foodData.items.filter(item=>item.published);
 ---
-<SiteLayout title="Cocktail Menu & Drinks | Industry Bar Evansville" description="Browse cocktails and drinks at Industry Bar in downtown Evansville. Explore our drink menu and find out what's on the list.">
+<SiteLayout title="Menu | Industry Bar, Evansville" description="Cocktail menu and available food at Industry Bar in downtown Evansville.">
   <section class="sub-cinema menu-cinema-hero" aria-labelledby="menu-title">
     <div class="menu-cinema-image"><Photo slug="cocktail-red" alt="A cocktail on the bar" loading="eager" fetchpriority="high" sizes="(max-width: 820px) 100vw, 65vw" /></div>
     <div class="container menu-cinema-inner">
-      <div class="menu-cinema-title" data-reveal><div class="eyebrow light"><span class="eyebrow-line"></span> The cocktail menu</div><h1 id="menu-title">What'll <em>it be?</em></h1><p>{demo ? "Good drinks, good company. Ask your bartender about our rotating selections." : "Browse cocktails and rotating selections. Looking for something specific? Search by drink name or ingredient."}</p><a href="#drink-list" class="text-link pale">Explore the menu <span aria-hidden="true">↓</span></a></div>
-      <span class="menu-cinema-index" aria-hidden="true">01 / Behind the bar</span>
+      <div class="menu-cinema-title" data-reveal><h1 id="menu-title">Menu</h1><a href="#drink-list" class="text-link pale">{demo ? "Menu information" : "Browse cocktails"} <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
   <section id="drink-list" class="section-pad section-ivory menu-section sub-cinema-menu">
@@ -22,19 +22,18 @@ const food = foodData.items.filter(item=>item.published);
       {demo && (
         <div class="menu-coming-soon sub-cinema-menu-preview" role="status" data-reveal>
           <div class="menu-coming-soon-copy">
-            <p class="eyebrow">Drink menu update</p>
-            <h2>We're updating <em>our cocktail menu.</em></h2>
-            <p>Our online list isn't ready yet, so we're not showing sample drinks or prices. Ask your bartender what we're pouring when you stop in.</p>
+            <h2>The cocktail menu isn’t online yet.</h2>
+            <p>Ask us what’s available when you stop in.</p>
           </div>
           <div class="menu-coming-soon-photo">
             <Photo slug="cocktail-coupe" alt="Cocktail served in a coupe glass" sizes="(max-width: 800px) 100vw, 40vw" />
           </div>
         </div>
       )}
-      {!demo && <><div class="section-heading-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> Browse the menu</div><h2>Cocktails <em>& drinks.</em></h2></div><span class="menu-subtext">Selections change. Ask your bartender what's available tonight.</span></div>
+      {!demo && <><div class="section-heading-row"><h2>Cocktails</h2></div>
       {drinks.length > 0 ? <>
-        <div class="menu-toolbar"><label class="search-wrap"><span class="sr-only">Search cocktails by name or ingredient</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8"/></svg><input type="search" id="menu-search" placeholder="Search cocktails or ingredients" autocomplete="off" /></label><div class="filter-row" id="menu-filters" aria-label="Filter cocktails by category"><button type="button" data-filter="all" aria-pressed="true">All cocktails</button>{categories.map(category => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}</div></div>
-        <p class="result-line" id="menu-results-count" role="status" aria-live="polite">Showing {drinks.length} cocktails</p>
+        <div class="menu-toolbar"><label class="search-wrap"><span class="sr-only">Search cocktails by name or ingredient</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8"/></svg><input type="search" id="menu-search" placeholder="Search by name or ingredient" autocomplete="off" /></label><div class="filter-row" id="menu-filters" aria-label="Filter cocktails by category"><button type="button" data-filter="all" aria-pressed="true">All cocktails</button>{categories.map(category => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}</div></div>
+        <p class="result-line" id="menu-results-count" role="status" aria-live="polite">{drinks.length} {drinks.length === 1 ? 'cocktail' : 'cocktails'}</p>
         <div class="menu-grid" id="menu-grid">
           {drinks.map(item => <article class="menu-item" data-category={item.category} data-search={`${item.name} ${item.ingredients} ${item.description} ${item.category}`}>
             <div class="menu-item-photo"><Photo slug={item.image || 'cocktail-coupe'} alt="Cocktail photograph" sizes="(max-width: 800px) 40vw, 18vw" /></div>
@@ -42,13 +41,13 @@ const food = foodData.items.filter(item=>item.published);
             {item.price && <strong class="menu-item-price">{item.price}</strong>}
           </article>)}
         </div>
-        <div id="menu-empty" class="empty-menu" hidden><strong>Nothing by that name.</strong><p>Try a different ingredient or clear your filters.</p></div>
-      </> : <div class="empty-menu"><strong>We're updating the cocktail list.</strong><p>Ask your bartender what's available tonight.</p></div>}
+        <div id="menu-empty" class="empty-menu" hidden><strong>No matching cocktails</strong><p>Try another search or select All cocktails.</p></div>
+      </> : <div class="empty-menu"><strong>No cocktails listed right now</strong><p>Ask us what’s available when you stop in.</p></div>}
       </>}
     </div>
   </section>
-  {food.length > 0 && <section class="section-pad section-ivory" aria-labelledby="food-title"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> Something to eat</div><h2 id="food-title">Food & <em>snacks.</em></h2><div class="food-grid">{food.map(item=><article class="food-item"><div><p>{item.category}</p><h3>{item.name}</h3><span>{item.description}</span></div>{item.price && <strong>{item.price}</strong>}</article>)}</div></div></section>}
-  <section class="section-dark menu-end sub-cinema-menu-end"><div class="container menu-end-grid" data-reveal><div><div class="eyebrow light">Games & good company</div><h2>A little competition<br/><em>with your cocktails.</em></h2></div><Photo slug="cheers-detail" alt="Friends toasting with drinks" sizes="(max-width: 800px) 100vw, 46vw" /></div></section>
+  {food.length > 0 && <section class="section-pad section-ivory" aria-labelledby="food-title"><div class="container"><h2 id="food-title">Food &amp; snacks</h2><div class="food-grid">{food.map(item=><article class="food-item"><div><p>{item.category}</p><h3>{item.name}</h3><span>{item.description}</span></div>{item.price && <strong>{item.price}</strong>}</article>)}</div></div></section>}
+  <section class="section-dark menu-end sub-cinema-menu-end"><div class="container menu-end-grid" data-reveal><div><h2>Visit the bar</h2><a class="text-link pale" href={urlPath('visit/')}>Hours &amp; directions <span aria-hidden="true">↗</span></a></div><Photo slug="cheers-detail" alt="Friends toasting with drinks" sizes="(max-width: 800px) 100vw, 46vw" /></div></section>
 </SiteLayout>
 
 <script>import '../scripts/home-cinema.ts';</script>

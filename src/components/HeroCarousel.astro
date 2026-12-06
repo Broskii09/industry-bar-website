@@ -3,12 +3,12 @@ import Photo from './Photo.astro';
 import { stackPosition } from '../lib/hero-carousel.js';
 
 const photos = [
-  { slug: 'cocktail-coupe', title: 'At the bar', alt: 'A creamy cocktail served in a coupe glass on the bar' },
-  { slug: 'pool-action', title: 'Take your shot', alt: 'A guest lining up a shot over the blue pool table' },
-  { slug: 'group-toast', title: 'At the table', alt: 'Friends raising glasses together at Industry Bar' },
-  { slug: 'cocktail-red', title: 'From the bar', alt: 'A deep red cocktail garnished with citrus peel and a cherry' },
-  { slug: 'darts-throw', title: 'Game on', alt: 'A guest aiming at the dartboard at Industry Bar' },
-  { slug: 'pool-friends', title: 'One more game', alt: 'Friends laughing together around the pool table' },
+  { slug: 'cocktail-coupe', title: 'Coupe cocktail', alt: 'A creamy cocktail served in a coupe glass on the bar' },
+  { slug: 'pool-action', title: 'Pool', alt: 'A guest lining up a shot over the blue pool table' },
+  { slug: 'group-toast', title: 'A toast', alt: 'Friends raising glasses together at Industry Bar' },
+  { slug: 'cocktail-red', title: 'Red cocktail', alt: 'A deep red cocktail garnished with citrus peel and a cherry' },
+  { slug: 'darts-throw', title: 'Darts', alt: 'A guest aiming at the dartboard at Industry Bar' },
+  { slug: 'pool-friends', title: 'Friends at the pool table', alt: 'Friends laughing together around the pool table' },
 ];
 ---
 <div
@@ -16,7 +16,7 @@ const photos = [
   data-hero-carousel
   role="region"
   aria-roledescription="carousel"
-  aria-label="Industry Bar photos. Swipe left or right to shuffle."
+  aria-label="Photos of Industry Bar. Use arrows or swipe to change photos."
   tabindex="0"
 >
   <div class="hero-carousel-stage" data-hero-stage>
@@ -29,7 +29,7 @@ const photos = [
         data-photo-label={photo.title}
         data-photo-slug={photo.slug}
         data-position={stackPosition(index, 0, photos.length)}
-        aria-label={'Show ' + photo.title + ' photo'}
+        aria-label={'Show photo: ' + photo.title}
         aria-pressed={index === 0 ? 'true' : 'false'}
         aria-hidden={stackPosition(index, 0, photos.length) === 'far' ? 'true' : 'false'}
         tabindex={index === 0 || index === 1 || index === photos.length - 1 ? 0 : -1}
@@ -43,13 +43,12 @@ const photos = [
         />
       </button>
     ))}
-    <div class="hero-carousel-stamp" aria-hidden="true"><span>INDUSTRY<br />BAR</span><b>↗</b></div>
   </div>
   <div class="hero-carousel-controls">
     <button class="hero-carousel-arrow" type="button" data-hero-prev aria-label="Previous photo"><span aria-hidden="true">←</span></button>
     <div class="hero-carousel-status">
       <span class="hero-carousel-count" data-hero-count aria-live="polite" aria-atomic="true">01 / 06</span>
-      <span class="hero-carousel-caption" data-hero-caption>At the bar</span>
+      <span class="hero-carousel-caption" data-hero-caption>Coupe cocktail</span>
     </div>
     <button class="hero-carousel-arrow" type="button" data-hero-next aria-label="Next photo"><span aria-hidden="true">→</span></button>
     <span class="hero-carousel-hint" aria-hidden="true">Swipe photos</span>

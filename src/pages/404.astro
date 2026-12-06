@@ -2,4 +2,4 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { urlPath } from '../lib/site.js';
 ---
-<SiteLayout title="Page Not Found | Industry Bar"><section class="section-ivory missing-page"><div class="container"><p class="eyebrow">404 — Page not found</p><h1>Looks like a<br/><em>wrong turn.</em></h1><p>That page doesn't exist, or it's moved. Head back to Industry Bar.</p><a class="button button-navy" href={urlPath('/')}>Back to home ↗</a></div></section></SiteLayout>
+<SiteLayout title="Page Not Found | Industry Bar"><section class="section-ivory missing-page"><div class="container"><h1>Page not found</h1><p>That page may have moved or been deleted.</p><a class="button button-navy" href={urlPath('/')}>Back to home <span aria-hidden="true">↗</span></a></div></section></SiteLayout>

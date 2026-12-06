@@ -16,5 +16,5 @@ const schema = {
 };
 ---
 <SiteLayout title={`${event.title} | Industry Bar Events`} description={event.description} schema={schema}>
-  <section class="page-intro section-ivory event-detail"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> {past?'Past event':'Upcoming event'}</div><h1>{event.title}</h1><p>{eventDate(event.start_at)}</p>{past && <p class="content-notice">This event has ended.</p>}<p>{event.description}</p><a class="button button-navy" href={urlPath('/visit/')}>Get directions <span aria-hidden="true">↗</span></a></div></section>
+  <section class="page-intro section-ivory event-detail"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> Event</div><h1>{event.title}</h1><p>{eventDate(event.start_at)}</p>{past && <p class="content-notice">This event has ended.</p>}<p>{event.description}</p><a class="button button-navy" href={urlPath('/visit/')}>Get directions <span aria-hidden="true">↗</span></a></div></section>
 </SiteLayout>

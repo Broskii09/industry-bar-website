@@ -1,5 +1,5 @@
 ---
-import { urlPath } from '../lib/site.js';
+import { urlPath, directionsUrl } from '../lib/site.js';
 import FacebookLink from './FacebookLink.astro';
 const links = [
   ['/', 'Home'], ['/menu/', 'Menu'], ['/about/', 'Our Story'], ['/gallery/', 'Gallery'], ['/visit/', 'Visit']
@@ -16,8 +16,8 @@ const current = Astro.url.pathname;
     </nav>
     <div class="header-actions">
       <FacebookLink iconOnly={true} className="header-social" />
-      <a class="header-visit" href={urlPath('/visit/')}>Directions <span aria-hidden="true">↗</span></a>
-      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <a class="header-visit" href={directionsUrl} target="_blank" rel="noopener noreferrer">Directions <span aria-hidden="true">↗</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">
         <span></span><span></span>
       </button>
     </div>

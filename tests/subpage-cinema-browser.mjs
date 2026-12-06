@@ -19,6 +19,12 @@ try {
     const response=await page.goto(origin+name+'/',{waitUntil:'domcontentloaded',timeout:30000});
     assert.equal(response?.status(),200);
     assert.equal(await page.locator('h1').count(),1);
+    const headings={menu:'Menu',about:'Our story',gallery:'Gallery',visit:'Visit'};
+    assert.equal(await page.locator('h1').innerText(),headings[name]);
+    assert.equal(await page.locator('.footer-hours>div').count(),2);
+    assert.match(await page.locator('.footer-hours').innerText(),/Mon–Thu/);
+    assert.match(await page.locator('.footer-hours').innerText(),/Fri–Sun/);
+    assert.doesNotMatch(await page.locator('main').innerText(),/Good drinks, good company|Come see us|A little competition|Pull up a chair|What'll it be|Plan your visit/i);
     assert.equal(await page.locator('.sub-cinema').count(),1);
     await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';});
     const height=await page.evaluate(()=>document.documentElement.scrollHeight);

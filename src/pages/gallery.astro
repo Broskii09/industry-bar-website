@@ -8,7 +8,7 @@ const photos = [
   ['pool-friends','Friends smiling at the pool table',''],
   ['darts-throw','A guest playing darts',''],
   ['cocktail-red','A red cocktail on the bar',''],
-  ['pool-action','Lining up a shot at the pool table','wide'],
+  ['pool-action','A guest lining up a shot at the pool table','wide'],
   ['team-bar','People gathered at the bar',''],
   ['cocktail-citrus','A citrus cocktail',''],
   ['pool-detail','Billiard balls on blue pool-table felt',''],
@@ -16,17 +16,17 @@ const photos = [
   ['cocktail-copper','A drink in a copper mug',''],
   ['darts-wide','Guests playing darts',''],
   ['cheers-detail','Drinks raised together',''],
-  ['pool-together','A shared pool-table moment',''],
+  ['pool-together','Guests playing pool',''],
 ];
 ---
-<SiteLayout title="Photos | Industry Bar in Downtown Evansville" description="See photos from Industry Bar in Evansville, including cocktails, pool, darts, and the people who spend their nights here.">
+<SiteLayout title="Gallery | Industry Bar, Evansville" description="Photos of Industry Bar in the McCurdy building: drinks, pool, darts and people at the bar.">
   <section class="gallery-title-block sub-cinema gallery-cinema-hero" aria-labelledby="gallery-page-title">
     <div class="gallery-cinema-image" aria-hidden="true"><Photo slug="group-toast" alt="" loading="eager" fetchpriority="high" sizes="100vw" /></div>
-    <div class="container gallery-cinema-heading" data-reveal><div class="eyebrow light"><span class="eyebrow-line"></span> Inside Industry</div><h1 id="gallery-page-title">Take a <em>look around.</em></h1><p>Get a feel for the place, from drinks at the bar to games around the pool table.</p><a class="text-link pale" href="#photo-collection">See the photos <span aria-hidden="true">↓</span></a></div>
+    <div class="container gallery-cinema-heading" data-reveal><h1 id="gallery-page-title">Gallery</h1><a class="text-link pale" href="#photo-collection">View photos <span aria-hidden="true">↓</span></a></div>
   </section>
-  <section id="photo-collection" class="section-pad section-ivory gallery-section sub-cinema-gallery"><div class="container gallery-cinema-index"><span>Scenes from Industry</span><span>{String(photos.length).padStart(2,'0')} photographs</span></div><div class="container gallery-mosaic gallery-cinema-mosaic">{photos.map(([slug, alt, shape], index) => <button type="button" class={`gallery-tile ${shape==='wide'?'gallery-wide':''}`} data-reveal data-gallery-src={urlPath(`images/${slug}.jpg`)} data-gallery-alt={alt} aria-label={`View photo ${index + 1}: ${alt}`}><Photo slug={slug} alt={alt} sizes="(max-width: 800px) 90vw, 35vw" /><span class="gallery-expand" aria-hidden="true">↗</span></button>)}</div></section>
-  <dialog id="gallery-dialog" class="gallery-dialog" aria-label="Enlarged gallery photograph"><button type="button" data-dialog-close aria-label="Close photograph" class="dialog-close">✕</button><img alt="" width="1200" height="800"/><p data-dialog-caption></p></dialog>
-  <section class="visit-band section-ochre gallery-visit-band sub-cinema-gallery-end"><div class="container visit-band-inner"><div><p class="eyebrow">Visit Industry Bar</p><h2>Come <em>see us.</em></h2></div><a href={urlPath('visit/')} class="button button-navy">Find us <span aria-hidden="true">↗</span></a></div></section>
+  <section id="photo-collection" class="section-pad section-ivory gallery-section sub-cinema-gallery"><div class="container gallery-cinema-index"><span>{photos.length} photos</span></div><div class="container gallery-mosaic gallery-cinema-mosaic">{photos.map(([slug, alt, shape], index) => <button type="button" class={`gallery-tile ${shape==='wide'?'gallery-wide':''}`} data-reveal data-gallery-src={urlPath(`images/${slug}.jpg`)} data-gallery-alt={alt} aria-label={`View photo ${index + 1}: ${alt}`}><Photo slug={slug} alt={alt} sizes="(max-width: 800px) 90vw, 35vw" /><span class="gallery-expand" aria-hidden="true">↗</span></button>)}</div></section>
+  <dialog id="gallery-dialog" class="gallery-dialog" aria-label="Gallery photo"><button type="button" data-dialog-close aria-label="Close photo" class="dialog-close">✕</button><img alt="" width="1200" height="800"/><p data-dialog-caption></p></dialog>
+  <section class="visit-band section-ochre gallery-visit-band sub-cinema-gallery-end"><div class="container visit-band-inner"><h2>Visit</h2><a href={urlPath('visit/')} class="button button-navy">Hours &amp; directions <span aria-hidden="true">↗</span></a></div></section>
 </SiteLayout>
 
 <script>import '../scripts/home-cinema.ts';</script>

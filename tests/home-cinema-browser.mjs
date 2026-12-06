@@ -17,6 +17,9 @@ try {
       const response=await page.goto(origin,{waitUntil:'domcontentloaded',timeout:30000});
       assert.equal(response?.status(),200,'homepage response');
       await page.locator('#hero-title').waitFor();
+      assert.equal(await page.locator('#hero-title').innerText(),'Industry Bar');
+      assert.equal(await page.locator('#home-owners-title').innerText(),'Ally & Zane');
+      assert.doesNotMatch(await page.locator('main').innerText(),/Your place downtown|No big production|More than just drinks|See you at the bar/i);
       assert.equal(await page.locator('.cinema-hero-background img').count(),1);
       assert.equal(await page.locator('.cinema-hero-carousel-wrap [data-hero-card]').count(),6);
       assert.equal(await page.locator('.cinema-gallery-photo').count(),3);

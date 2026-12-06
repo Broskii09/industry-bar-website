@@ -1,6 +1,7 @@
 import site from '../data/site.json';
 
 export { site };
+export const directionsUrl = 'https://www.google.com/maps/search/?api=1&query=Industry%20Bar%2C%20101%20SE%201st%20St%2C%20Evansville%2C%20IN%2047708';
 export function urlPath(path = '/') {
   const base = import.meta.env.BASE_URL || '/';
   return `${base.endsWith('/') ? base : base + '/'}${path.replace(/^\/+/, '')}`;
