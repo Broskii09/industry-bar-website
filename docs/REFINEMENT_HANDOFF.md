@@ -37,3 +37,6 @@ Baseline 244bb69 launch audit failed 404 canonical and reported 320px carousel t
 
 ## Confirmed business content
 See CONTENT_MANAGEMENT.md for 2026-12-06 confirmed details. Free street parking, all three official social profiles, no official telephone, no additional menu or events supplied; no production domain/host selected. Blank cocktail images now render text-only. Current workbook remains draft. Previous seasonal scheduling QA 47601844052 passed; Astro 7 migration candidate 47601086965 passed but its dependency manifests have not been promoted. Continue on the existing review branch only.
+
+## Security promotion and private review
+94c52a1 business-content QA 47700031321 completed successfully. Promoted exact tested Astro 7 manifests from candidate 47601086965 and aligned CI to Node 24. See LAUNCH_READINESS_AUDIT.md. Private local menu review helper and docs added; actual draft CSV remains outside public repo. Do not deploy or publish the sheet. Latest integrated QA must pass before release. Local runner execution with real rows requires installed dependencies; container registry DNS unavailable.

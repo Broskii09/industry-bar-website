@@ -8,3 +8,6 @@ dist/
 *.log
 
 IndustryBar_Astro_GitHub_Ready.zip
+
+# Private local content review inputs and builds (never publish)
+.private-review/

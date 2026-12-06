@@ -50,3 +50,5 @@ After the date-aware website and approved CSV snapshot are released, build HTML 
 
 ## Confirmed content update (2026-12-06)
 Phillip confirmed Desnuda Reposado Tequila, free street parking, no official phone, official Facebook/Instagram/TikTok links, no current individual cocktail photographs, no additional menus supplied and no upcoming events scheduled. Domain/hosting undecided. The draft workbook's ingredient cell and instructions were updated; published/featured flags, dates and blank images remain unchanged. The website preserves general photography in page compositions but renders individual cocktails without a photograph unless an approved asset is selected. Do not invent events, additional menus, contact data or serving dates. No deployment, workbook publishing or connection performed.
+
+Private populated design review: see [PRIVATE_MENU_REVIEW.md](PRIVATE_MENU_REVIEW.md). This is not a publishing approval and does not change draft flags.
