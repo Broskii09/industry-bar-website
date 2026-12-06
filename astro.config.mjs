@@ -1,8 +1,11 @@
 import { defineConfig } from 'astro/config';
-
+import fs from 'node:fs';
+import { buildSettings } from './src/lib/build-settings.js';
+if(fs.existsSync('.env')&&typeof process.loadEnvFile==='function')process.loadEnvFile('.env');
+const {site,base}=buildSettings();
 export default defineConfig({
-  site: process.env.SITE_URL || 'http://localhost:4321',
-  base: process.env.BASE_PATH || '/',
+  site,
+  base,
   trailingSlash: 'always',
   output: 'static',
   build: { format: 'directory' },

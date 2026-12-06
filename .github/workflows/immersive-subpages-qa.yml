@@ -22,7 +22,12 @@ jobs:
           BASE_PATH: /industry-bar-website/
           SITE_URL: http://127.0.0.1:4321
         run: npm run build
-      - run: npm install --no-save playwright
+      - name: Record dependency security audit (report, no force-upgrade)
+        run: |
+          mkdir -p launch-audit
+          npm audit --json > launch-audit/npm-audit.json || test -s launch-audit/npm-audit.json
+          node -e "const a=require('./launch-audit/npm-audit.json'); if(!a.metadata||!a.metadata.vulnerabilities)process.exit(1); console.log('Dependency audit:',JSON.stringify(a.metadata.vulnerabilities))"
+      - run: npm install --no-save --package-lock=false playwright axe-core@4.11.3
       - run: npx playwright install --with-deps chromium
       - name: Start local build preview (never deploy)
         run: |
@@ -39,6 +44,8 @@ jobs:
           node tests/home-cinema-browser.mjs
           node tests/subpage-cinema-browser.mjs
           node tests/motion-browser.mjs
+      - name: Launch readiness browser audit (no external services)
+        run: node tests/launch-readiness-browser.mjs
       - name: Exercise populated content with isolated synthetic fixtures
         run: node tests/populated-content-browser.mjs
       - uses: actions/upload-artifact@v4
@@ -48,3 +55,4 @@ jobs:
           path: |
             cinema-screenshots/
             subpage-screenshots/
+            launch-audit/

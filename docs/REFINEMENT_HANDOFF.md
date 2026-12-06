@@ -28,3 +28,6 @@ See [MOTION_INTERACTION_AUDIT.md](MOTION_INTERACTION_AUDIT.md) for timing tokens
 
 ## Content management continuation
 See [CONTENT_MANAGEMENT.md](CONTENT_MANAGEMENT.md) for the owner workbook, CSV validation, manual release workflow and safeguards. No live sheet, token or production changes authorized.
+
+## Launch-readiness continuation
+See [BRAND_INTEGRATION.md](BRAND_INTEGRATION.md) and [LAUNCH_READINESS_AUDIT.md](LAUNCH_READINESS_AUDIT.md). Actual master swatch and fonts identified; final licensed fonts and approved exports remain external dependencies. No deployment.

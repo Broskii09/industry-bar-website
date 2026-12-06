@@ -38,7 +38,7 @@ const photos = [
           slug={photo.slug}
           alt={photo.alt}
           loading={index < 2 ? 'eager' : 'lazy'}
-          fetchpriority={index === 0 ? 'high' : 'auto'}
+          fetchpriority="auto"
           sizes="(max-width: 820px) 80vw, 38vw"
         />
       </button>

@@ -1,0 +1,25 @@
+/* Narrow reflow and contrast corrections; palette and resting composition preserved. */
+.section-ochre .text-link:hover,.section-ochre .text-link:focus-visible{color:var(--navy)}
+.section-ochre :focus-visible{outline-color:var(--navy)}
+.cinema-visit :focus-visible,.sub-cinema-gallery-end :focus-visible{outline-color:var(--navy)}
+.footer-links a,.footnote a{min-height:24px;display:inline-flex;align-items:center}
+.hours-link,.map-directions,.text-link{min-height:24px}
+.hero-carousel-card:focus-visible{z-index:9}
+@media(max-width:360px){
+ .header-inner{gap:6px}
+ .header-actions{gap:6px}
+ .brand-lockup,.brand-lockup img{width:108px}
+ .header-visit{font-size:.62rem;letter-spacing:0}
+ .hero-carousel-status{min-width:0;flex:1}
+ .cinema-hero .hero-carousel-hint{max-width:53px;font-size:.54rem}
+ .cinema-hero .hero-carousel-controls{gap:6px}
+ .cinema-intro-inner{grid-template-columns:94px minmax(0,1fr)}
+ .home-owners-copy,.intro-side{min-width:0}
+ .visit-map-intro{flex-wrap:wrap;gap:8px}
+ .hours-list-row dt,.hours-list-row dd{font-size:.85rem}
+}
+@media(forced-colors:active){
+ :focus-visible,.section-dark :focus-visible,.cinema-hero :focus-visible,.gallery-dialog :focus-visible,.section-ochre :focus-visible,.gallery-tile:focus-visible{outline:3px solid Highlight}
+ .nav-toggle span{background:ButtonText}
+ .hero-carousel-card{border-color:ButtonText}
+}

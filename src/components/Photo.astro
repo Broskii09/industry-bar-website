@@ -1,5 +1,6 @@
 ---
 import { urlPath } from '../lib/site.js';
+import { photoInfo } from '../lib/photo-info.js';
 const {
   slug,
   alt,
@@ -7,11 +8,11 @@ const {
   sizes = '(max-width: 800px) 100vw, 50vw',
   loading = 'lazy',
   fetchpriority = 'auto',
-  width = 1200,
-  height = 800
+  width,
+  height
 } = Astro.props;
-const largePhotos = new Set(['cocktail-coupe','group-toast','pool-action','pool-friends','team-bar']);
-const srcset = `${urlPath(`images/${slug}-640.webp`)} 640w, ${urlPath(`images/${slug}-1280.webp`)} 1280w${largePhotos.has(slug) ? `, ${urlPath(`images/${slug}-1920.webp`)} 1920w` : ''}`;
+const info = photoInfo(slug);
+const srcset = info.variants.map(variant => urlPath('images/'+variant.file)+' '+variant.width+'w').join(', ');
 ---
 <picture class={`photo ${className}`}>
   <source
@@ -22,8 +23,8 @@ const srcset = `${urlPath(`images/${slug}-640.webp`)} 640w, ${urlPath(`images/${
   <img
     src={urlPath(`images/${slug}.jpg`)}
     alt={alt}
-    width={width}
-    height={height}
+    width={width ?? info.width}
+    height={height ?? info.height}
     loading={loading}
     decoding="async"
     fetchpriority={fetchpriority}

@@ -2,7 +2,8 @@
   --navy:#0b172e;
   --navy-2:#14203a;
   --navy-dark:#06101f;
-  --ochre:#cf7629; /* Temporary sampled vector color; replace with exact master swatch */
+  --ochre:#cf7629; /* Verified from Package.ai actual vector fill, not duplicate printed hex. */
+  --ochre-text:#a34c18; /* Accessible derived text color on almond / paper. */
   --almond:#f2e5d7;
   --almond-light:#faf5ed;
   --blue:#2e86ab;
@@ -106,7 +107,7 @@ h2{font-size:clamp(3.2rem,5.4vw,6.65rem)}
 .featured-image .photo img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .featured-card:hover .photo img{transform:scale(1.045)}
 .featured-bottom{display:grid;grid-template-columns:45px 1fr 38px;gap:10px;align-items:center;padding:22px 0;border-bottom:1px solid var(--border)}
-.featured-ordinal{font-family:var(--serif);color:var(--ochre);font-style:italic;font-size:1.5rem}
+.featured-ordinal{font-family:var(--serif);color:var(--ochre-text);font-style:italic;font-size:1.5rem}
 .featured-bottom p{font-size:.66rem;text-transform:uppercase;color:var(--muted);letter-spacing:.1em;margin:0 0 7px}
 .featured-bottom h3{font-family:var(--serif);font-size:clamp(1.25rem,1.65vw,1.9rem);line-height:1.1;font-weight:400;letter-spacing:-.025em;margin:0}
 .arrow-circ{width:36px;height:36px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem}

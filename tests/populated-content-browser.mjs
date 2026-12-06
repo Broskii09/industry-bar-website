@@ -10,7 +10,7 @@ const future=new Date(Date.now()+86400000).toISOString().replace('.000Z','Z').re
 const data={
  Cocktails:'id,name,category,ingredients,description,price,image,featured,published,sort_order\nqa-2,QA Whiskey,Spirit-forward,whiskey,Synthetic fixture,$10,cocktail-red,FALSE,TRUE,20\nqa-1,QA Lime,Refreshing,lime,Synthetic fixture,$10,cocktail-coupe,TRUE,TRUE,10\nqa-draft,QA Hidden,Classic,,,,,FALSE,FALSE,0\n',
  Food:'id,name,category,description,price,published,sort_order\nqa-food,QA Snack,Snacks,Synthetic fixture,$5,TRUE,10\n',
- Events:'slug,title,description,start_at,end_at,published,image\nqa-future,QA Upcoming Event,Synthetic event,'+future+','+future+',TRUE,group-toast\nqa-past,QA Past Event,Synthetic event,'+past+','+past+',TRUE,\n'
+ Events:'slug,title,description,start_at,end_at,published,image\nqa-future,QA Upcoming Event,Synthetic event </script><script>window.__industryXss=1</script>,'+future+','+future+',TRUE,group-toast\nqa-past,QA Past Event,Synthetic event,'+past+','+past+',TRUE,\n'
 };
 const fixtureUrl='https://docs.google.com/spreadsheets/d/e/synthetic-only/pub?output=csv';
 let server,browser;
@@ -50,6 +50,10 @@ try {
  await page.goto(origin+'events/qa-future/',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('h1').innerText(),'QA Upcoming Event');
  await page.locator('.event-photo img').evaluate(img=>img.decode());
+ assert.match(await page.locator('main').innerText(),/<script>window\.__industryXss=1<\/script>/);
+ assert.equal(await page.evaluate(()=>typeof window.__industryXss),'undefined','published CSV text must not execute');
+ const jsonLd=await page.locator('script[type="application/ld+json"]').first().textContent();
+ assert.ok(JSON.parse(jsonLd).some(x=>x['@type']==='Event'&&x.description.includes('<script>window.__industryXss=1</script>')));
  await page.goto(origin+'events/qa-past/',{waitUntil:'domcontentloaded'});
  assert.equal(await page.getByText('This event has ended.').count(),1);
  console.log('PASS populated menu search, categories, empty state, food, featured cards and event routes');

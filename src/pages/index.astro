@@ -69,7 +69,7 @@ const demo = menu.source === 'demo';
       ) : (
         <div class="featured-grid cinema-featured-grid" data-reveal>
           {featured.map((item, index) => <a href={urlPath('menu/')} class="featured-card">
-            <div class="featured-image"><Photo slug={item.image || 'cocktail-coupe'} alt="Cocktail photography from Industry Bar" sizes="(max-width: 800px) 100vw, 31vw" /></div>
+            <div class="featured-image"><Photo slug={item.image || 'cocktail-coupe'} alt="" sizes="(max-width: 800px) 100vw, 31vw" /></div>
             <div class="featured-bottom"><span class="featured-ordinal">0{index+1}</span><div><p>{item.category}</p><h3>{item.name}</h3></div><span class="arrow-circ" aria-hidden="true">↗</span></div>
           </a>)}
         </div>

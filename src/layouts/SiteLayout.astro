@@ -5,23 +5,41 @@ import { site, urlPath, isPreview } from '../lib/site.js';
 import '../styles/global.css';
 import '../styles/art-direction.css';
 import '../styles/motion.css';
+import '../styles/accessibility.css';
 
 const {
   title = 'Industry Bar | Cocktails, Pool & Darts in Evansville, IN',
   description = site.description,
   image = urlPath('og.jpg'),
   schema = null,
+  noIndexPage = false,
 } = Astro.props;
-const canonical = Astro.url.href;
+const canonical = new URL(Astro.url.pathname, Astro.site || Astro.url.origin).href;
 const socialImage = new URL(image, Astro.site || Astro.url.origin).href;
-const noIndex = isPreview();
+const defaultSocialImage = image === urlPath('og.jpg');
+const preview = isPreview();
+const noIndex = preview || noIndexPage;
+const siteHome = new URL(urlPath('/'), Astro.site || Astro.url.origin).href;
+const time24 = (value: string) => {
+  const match = /^(\d{1,2}):(\d{2}) (AM|PM)$/.exec(value);
+  if (!match) throw new Error('Invalid approved hours format');
+  return String((Number(match[1]) % 12) + (match[3] === 'PM' ? 12 : 0)).padStart(2, '0') + ':' + match[2];
+};
 const organizationSchema = {
   '@context': 'https://schema.org', '@type': 'BarOrPub',
-  name: 'Industry Bar',
-  url: new URL(urlPath('/'), Astro.site || Astro.url.origin).href,
-  image: socialImage,
+  '@id': siteHome + '#industry-bar',
+  name: site.businessName,
+  url: siteHome,
+  image: new URL(urlPath('og.jpg'), siteHome).href,
+  logo: new URL(urlPath('brand/logo-wordmark.svg'), siteHome).href,
   description: site.description,
   address: { '@type': 'PostalAddress', ...site.address },
+  hasMenu: new URL(urlPath('menu/'), siteHome).href,
+  sameAs: [site.facebook, site.instagram].filter(Boolean),
+  ...(site.phone ? { telephone: site.phone } : {}),
+  openingHoursSpecification: site.hours.map(({day, open, close}) => ({
+    '@type': 'OpeningHoursSpecification', dayOfWeek: day, opens: time24(open), closes: time24(close)
+  })),
 };
 const jsonLd = [organizationSchema, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 ---
@@ -31,7 +49,8 @@ const jsonLd = [organizationSchema, ...(schema ? (Array.isArray(schema) ? schema
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0B172E" />
-    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {noIndex && <meta name="robots" content={preview ? 'noindex, nofollow' : 'noindex, follow'} />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -43,14 +62,13 @@ const jsonLd = [organizationSchema, ...(schema ? (Array.isArray(schema) ? schema
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {defaultSocialImage && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Industry Bar logo and a photograph of the pool table" /></>}
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {noIndex && <div class="preview-strip"><span aria-hidden="true">◉</span> TEST site</div>}
+    {preview && <div class="preview-strip"><span aria-hidden="true">◉</span> TEST site</div>}
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />

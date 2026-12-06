@@ -32,11 +32,11 @@ const food = foodData.items.filter(item=>item.published);
       )}
       {!demo && <><div class="section-heading-row"><h2>Cocktails</h2></div>
       {drinks.length > 0 ? <>
-        <div class="menu-toolbar"><label class="search-wrap"><span class="sr-only">Search cocktails by name or ingredient</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8"/></svg><input type="search" id="menu-search" placeholder="Search by name or ingredient" autocomplete="off" /></label><div class="filter-row" id="menu-filters" aria-label="Filter cocktails by category"><button type="button" data-filter="all" aria-pressed="true">All cocktails</button>{categories.map(category => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}</div></div>
+        <div class="menu-toolbar"><label class="search-wrap"><span class="sr-only">Search cocktails by name or ingredient</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8"/></svg><input type="search" id="menu-search" placeholder="Search by name or ingredient" autocomplete="off" /></label><div class="filter-row" id="menu-filters" role="group" aria-label="Filter cocktails by category"><button type="button" data-filter="all" aria-pressed="true">All cocktails</button>{categories.map(category => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}</div></div>
         <p class="result-line" id="menu-results-count" role="status" aria-live="polite">{drinks.length} {drinks.length === 1 ? 'cocktail' : 'cocktails'}</p>
         <div class="menu-grid" id="menu-grid">
           {drinks.map(item => <article class="menu-item" data-category={item.category} data-search={`${item.name} ${item.ingredients} ${item.description} ${item.category}`}>
-            <div class="menu-item-photo"><Photo slug={item.image || 'cocktail-coupe'} alt="Cocktail photograph" sizes="(max-width: 800px) 40vw, 18vw" /></div>
+            <div class="menu-item-photo"><Photo slug={item.image || 'cocktail-coupe'} alt="" sizes="(max-width: 800px) 40vw, 18vw" /></div>
             <div class="menu-item-info"><div class="menu-item-category">{item.category}</div><h3>{item.name}</h3><p>{item.ingredients}</p>{item.description && <small>{item.description}</small>}</div>
             {item.price && <strong class="menu-item-price">{item.price}</strong>}
           </article>)}

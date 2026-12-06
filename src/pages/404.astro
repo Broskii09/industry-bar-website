@@ -2,4 +2,4 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { urlPath } from '../lib/site.js';
 ---
-<SiteLayout title="Page Not Found | Industry Bar"><section class="section-ivory missing-page"><div class="container"><h1>Page not found</h1><p>That page may have moved or been deleted.</p><a class="button button-navy" href={urlPath('/')}>Back to home <span aria-hidden="true">↗</span></a></div></section></SiteLayout>
+<SiteLayout title="Page Not Found | Industry Bar" description="The requested Industry Bar page was not found." noIndexPage={true}><section class="section-ivory missing-page"><div class="container"><h1>Page not found</h1><p>That page may have moved or been deleted.</p><a class="button button-navy" href={urlPath('/')}>Back to home <span aria-hidden="true">↗</span></a></div></section></SiteLayout>
