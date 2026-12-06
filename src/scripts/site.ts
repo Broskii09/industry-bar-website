@@ -16,7 +16,12 @@ navButton?.addEventListener('click', () => {
   document.body.classList.toggle('nav-open', open);
 });
 nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeNav(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navButton?.getAttribute('aria-expanded') === 'true') {
+    closeNav();
+    navButton.focus();
+  }
+});
 window.addEventListener('resize', () => { if (window.innerWidth > 820) closeNav(); });
 
 const search = document.querySelector<HTMLInputElement>('#menu-search');
@@ -52,6 +57,8 @@ refreshMenu();
 const modal = document.querySelector<HTMLDialogElement>('#gallery-dialog');
 const modalImage = modal?.querySelector<HTMLImageElement>('img');
 const modalCaption = modal?.querySelector<HTMLElement>('[data-dialog-caption]');
+let galleryTrigger: HTMLButtonElement | null = null;
+modal?.addEventListener('close', () => { galleryTrigger?.focus(); galleryTrigger = null; });
 document.querySelectorAll<HTMLButtonElement>('[data-gallery-src]').forEach(button => {
   button.addEventListener('click', () => {
     if (!modal || !modalImage || !modalCaption) return;
@@ -60,6 +67,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-gallery-src]').forEach(butto
     modalImage.src = src;
     modalImage.alt = button.dataset.galleryAlt || '';
     modalCaption.textContent = button.dataset.galleryAlt || '';
+    galleryTrigger = button;
     modal.showModal();
   });
 });

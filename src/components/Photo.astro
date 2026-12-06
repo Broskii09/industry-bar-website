@@ -10,11 +10,13 @@ const {
   width = 1200,
   height = 800
 } = Astro.props;
+const largePhotos = new Set(['cocktail-coupe','group-toast','pool-action','pool-friends','team-bar']);
+const srcset = `${urlPath(`images/${slug}-640.webp`)} 640w, ${urlPath(`images/${slug}-1280.webp`)} 1280w${largePhotos.has(slug) ? `, ${urlPath(`images/${slug}-1920.webp`)} 1920w` : ''}`;
 ---
 <picture class={`photo ${className}`}>
   <source
     type="image/webp"
-    srcset={`${urlPath(`images/${slug}-640.webp`)} 640w, ${urlPath(`images/${slug}-1280.webp`)} 1280w`}
+    srcset={srcset}
     sizes={sizes}
   />
   <img

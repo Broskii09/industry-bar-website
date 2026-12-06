@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 
 const origin = 'http://127.0.0.1:4321/industry-bar-website/';
-const widths = [390, 768, 1024, 1440];
+const widths = [360, 390, 768, 1024, 1440];
 const failures = [];
 await mkdir('cinema-screenshots', { recursive: true });
 const browser = await chromium.launch({ headless:true });
@@ -53,6 +53,7 @@ try {
         assert.equal(await page.locator('#nav-toggle').getAttribute('aria-expanded'),'true');
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('#nav-toggle').getAttribute('aria-expanded'),'false');
+        assert.equal(await page.locator('#nav-toggle').evaluate(el=>el===document.activeElement),true);
       }
       console.log('PASS',width,'layout, photos, reveals, carousel, navigation');
     } catch(e) {failures.push(width+': '+e.message);console.log('FAIL',width,e.message);}

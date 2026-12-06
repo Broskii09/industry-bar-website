@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 const origin='http://127.0.0.1:4321/industry-bar-website/';
-const widths=[390,768,1024,1440];
+const widths=[360,390,768,1024,1440];
 const pages=['menu','about','gallery','visit'];
 const errors=[];
 await mkdir('subpage-screenshots',{recursive:true});
@@ -33,11 +33,15 @@ try {
     if(name==='about'){assert.equal(await page.locator('.story-paragraph p').count(),6);assert.equal(await page.locator('.owners-portrait img').count(),1);}
     if(name==='gallery'){
       assert.equal(await page.locator('[data-gallery-src]').count(),14);
+      if(width<=820){const tiles=page.locator('[data-gallery-src]');const last=await tiles.last().boundingBox();const first=await tiles.first().boundingBox();assert.ok(last && first && Math.abs(last.width-first.width)<2,'final mobile tile must fill its row');}
       await page.locator('[data-gallery-src]').first().click();
       assert.equal(await page.locator('#gallery-dialog').evaluate(d=>d.open),true);
       await page.locator('#gallery-dialog img').evaluate(async i=>{await i.decode();if(!i.naturalWidth)throw Error('Modal image failed');});
       await page.locator('[data-dialog-close]').click();
       assert.equal(await page.locator('#gallery-dialog').evaluate(d=>d.open),false);
+      await page.waitForFunction(()=>document.activeElement===document.querySelector('[data-gallery-src]'));
+      await page.locator('[data-gallery-src]').last().focus();
+      assert.equal(await page.locator('[data-gallery-src]').last().evaluate(el=>el.classList.contains('is-visible')),true);
     }
     if(name==='visit'){
       const rows=await page.locator('.hours-list-row').allTextContents();
@@ -45,6 +49,8 @@ try {
       assert.ok(rows.every((r,i)=>r.includes('3:00 AM')&&r.includes(i<4?'4:00 PM':'2:00 PM')));
       assert.equal(await page.locator('iframe[loading="lazy"]').count(),1);
       assert.equal(await page.locator('.map-directions').count(),1);
+      assert.ok((await page.locator('.map-directions').getAttribute('href')).startsWith('https://www.google.com/maps/'));
+      assert.equal(await page.locator('.visit-map-intro').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.map-frame')) & Node.DOCUMENT_POSITION_FOLLOWING)),true);
     }
     if(width===390||width===1440){await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(200);await page.screenshot({path:'subpage-screenshots/'+name+'-'+width+'.png',fullPage:true,animations:'disabled',timeout:30000});}
     console.log('PASS',width,name,'layout, images, reveals, page-specific checks');

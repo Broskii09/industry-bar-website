@@ -1,7 +1,7 @@
 name: Immersive subpages QA (no deployment)
 on:
   push:
-    branches: [review/immersive-subpages-dec2026]
+    branches: [review/immersive-subpages-dec2026, review/comprehensive-refinement-dec2026]
 permissions:
   contents: read
 jobs:
@@ -38,6 +38,8 @@ jobs:
         run: |
           node tests/home-cinema-browser.mjs
           node tests/subpage-cinema-browser.mjs
+      - name: Exercise populated content with isolated synthetic fixtures
+        run: node tests/populated-content-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

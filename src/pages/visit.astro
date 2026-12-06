@@ -25,7 +25,7 @@ const mapEmbed = 'https://maps.google.com/maps?q=Industry%20Bar%2C%20101%20SE%20
       <div class="visit-detail"><span>Parking</span><strong>Parking information coming soon</strong></div>
       <div class="visit-detail"><span>Updates</span><FacebookLink label="Industry Bar on Facebook" /></div>
     </div>
-    <div class="visit-map"><div class="map-frame"><iframe src={mapEmbed} title="Google Map showing Industry Bar at 101 SE 1st Street, Evansville, Indiana" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p class="map-footnote"><a href={maps} class="map-directions" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a></p></div>
+    <div class="visit-map"><div class="visit-map-intro"><p>{site.address.streetAddress} · {site.address.addressLocality}, Indiana</p><a href={maps} class="map-directions" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a></div><div class="map-frame"><iframe src={mapEmbed} title="Google Map showing Industry Bar at 101 SE 1st Street, Evansville, Indiana" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p class="map-footnote">If the embedded map is unavailable, use the Google Maps link above for directions.</p></div>
   </div></section>
 </SiteLayout>
 

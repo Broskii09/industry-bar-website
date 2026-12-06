@@ -1,0 +1,18 @@
+# Industry Bar — comprehensive refinement review
+
+Base: ac99dbe0ba9775effe5df4541a5cb264993ea9ff (immersive subpages).
+Target: review/comprehensive-refinement-dec2026. Main remains the deployed TEST branch; do not push or merge to main without owner approval.
+
+## Changes
+- Tighten homepage and footer spacing; balance About story and mobile gallery final row; shorten Visit hero and improve photographic text contrast.
+- Preserve embedded map, add always-visible directions link before it.
+- Reveal keyboard-focused sections; restore navigation and gallery focus.
+- Offer existing 1920px WebP derivatives for the five available photos.
+- Extend browser tests to 360px and add isolated synthetic populated content tests.
+- Preserve owner hours, story, logo assets, carousel, food/events, menu states, social links and static architecture.
+
+## Validation
+Review workflow: content tests, Astro build, Chromium and synthetic fixtures. No Pages deployment step. Verify exact-commit workflow status; this document does not claim tests passed. Synthetic fixtures are temporary and are not business content.
+
+## Remaining
+Fresh screenshot approval, hosted Google Maps rendering, actual Sheets integration, finalized master artwork and typography, production hosting and authorization. Do not restore older branches over the current code.
