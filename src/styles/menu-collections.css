@@ -40,3 +40,25 @@
  .menu-collection .menu-item:not(.menu-item-text-only) .menu-item-photo{width:60px;height:72px}
  .menu-collection .menu-item:not(.menu-item-text-only) .menu-item-price{grid-column:2;grid-row:2;padding:0}
 }
+
+/* Menu UX pass: preserve photography and item hierarchy; prioritise the actual list. */
+.menu-results-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.menu-results-row .result-line{margin:14px 0}
+.menu-reset{appearance:none;background:transparent;border:0;color:#a34c18;font:inherit;font-size:.85rem;font-weight:700;min-height:44px;padding:8px 0;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.menu-reset:hover{color:var(--navy)}
+.menu-reset:focus-visible{outline-offset:3px}
+.menu-empty-reset{margin-top:8px}
+.menu-connected .filter-row button{font-size:.82rem}
+.menu-connected .search-wrap{min-height:44px}
+@media(max-width:560px){
+ .menu-cinema-connected .menu-cinema-inner{min-height:168px;padding-block:20px}
+ .menu-cinema-connected .menu-cinema-title h1{margin-bottom:12px}
+ .sub-cinema-menu.menu-connected{padding-block:28px 40px}
+ .menu-connected .section-heading-row{margin-bottom:18px}
+ .menu-connected .section-heading-row h2{font-size:clamp(2.2rem,9vw,3.1rem)}
+ .menu-connected .menu-toolbar{padding-block:14px;gap:12px}
+ .menu-connected .filter-row{gap:7px}
+ .menu-connected .filter-row button{font-size:.76rem;padding-inline:10px}
+ .menu-connected .menu-results-row .result-line{margin-block:12px}
+ .menu-connected .menu-collections{gap:26px}
+}

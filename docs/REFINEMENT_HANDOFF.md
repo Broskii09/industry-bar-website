@@ -49,3 +49,6 @@ The configured GitHub repository secret is INDUSTRYBAR_COCKTAIL_MENU. Both Pages
 
 ## Controlled content release candidate
 Baseline e9c0741 deployed; hosted verification 47710749093 and review QA 47710744423 successful. Added explicit request, private worker, snapshot checks and status feedback. Review branch only; see CMS_RELEASE_AUTOMATION.md. Do not activate or promote until tested and separately authorized.
+
+## Customer UX review
+Controlled CMS run 47728246477 completed successfully and workbook status SUCCESS confirmed. Added review-only exact-deployed-artifact audit and narrow menu browsing improvements (compact connected mobile header and toolbar, readable filters, one-action reset and focus). Existing release unchanged; see POPULATED_UX_REVIEW.md.

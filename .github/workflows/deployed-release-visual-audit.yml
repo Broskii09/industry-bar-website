@@ -1,0 +1,49 @@
+name: Exact deployed TEST visual audit (no deployment)
+on:
+  push:
+    branches: [review/comprehensive-refinement-dec2026]
+    paths:
+      - '.github/workflows/deployed-release-visual-audit.yml'
+      - 'tests/deployed-release-visual-audit.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Retrieve exact successful Pages release (public content only)
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages-1
+          run-id: 47728246477
+          github-token: ${{ github.token }}
+          path: .release-baseline
+      - name: Serve immutable release on loopback
+        run: |
+          mkdir -p .release-baseline/site/industry-bar-website
+          tar -xf .release-baseline/artifact.tar -C .release-baseline/site/industry-bar-website
+          python3 -m http.server 4330 --bind 127.0.0.1 --directory .release-baseline/site > /tmp/release-audit.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl --silent --fail http://127.0.0.1:4330/industry-bar-website/ > /dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/release-audit.log
+          exit 1
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false playwright axe-core@4.11.3
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/deployed-release-visual-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-deployed-test-visual-audit
+          path: hosted-release-audit/
+          retention-days: 14

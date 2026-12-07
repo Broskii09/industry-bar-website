@@ -68,6 +68,7 @@ const resultCount = document.querySelector<HTMLElement>('#menu-results-count');
 const emptyState = document.querySelector<HTMLElement>('#menu-empty');
 const unavailableState = document.querySelector<HTMLElement>('#menu-unavailable');
 const menuToolbar = document.querySelector<HTMLElement>('[data-menu-toolbar]');
+const menuResets = [...document.querySelectorAll<HTMLButtonElement>('[data-menu-reset]')];
 const categoryButtons = [...(categories?.querySelectorAll<HTMLButtonElement>('button[data-filter]') || [])];
 const menuCollections = [...document.querySelectorAll<HTMLElement>('[data-menu-collection]')];
 const featuredFallback = document.querySelector<HTMLElement>('[data-featured-fallback]');
@@ -105,8 +106,16 @@ function refreshMenu() {
   if(menuToolbar)menuToolbar.hidden=available.length===0;
   if(unavailableState)unavailableState.hidden=available.length>0;
   if (emptyState) emptyState.hidden = shown > 0 || available.length === 0;
+  for (const reset of menuResets) reset.hidden = available.length === 0 || (filter === 'all' && !search?.value);
 }
 search?.addEventListener('input', refreshMenu);
+for (const reset of menuResets) reset.addEventListener('click', () => {
+  filter = 'all';
+  if (search) search.value = '';
+  refreshMenu();
+  // The clicked reset is hidden after clearing, so return focus to the search control.
+  search?.focus({preventScroll:true});
+});
 categories?.addEventListener('click', event => {
   const target = event.target as HTMLElement;
   const button = target.closest<HTMLButtonElement>('button[data-filter]');

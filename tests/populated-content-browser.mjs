@@ -57,6 +57,15 @@ try {
  await page.locator('#menu-empty').waitFor({state:'visible'});
  assert.equal(await page.locator('.menu-item:visible').count(),0);
  assert.equal(await page.locator('[data-menu-collection]:visible').count(),0);
+ await page.getByRole('button',{name:'Show all cocktails'}).click();
+ assert.equal(await page.locator('.menu-item:visible').count(),9);
+ assert.equal(await page.locator('#menu-search').inputValue(),'');
+ assert.equal(await page.locator('[data-filter="all"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#menu-search').evaluate(el=>el===document.activeElement),true);
+ assert.equal(await page.locator('[data-menu-reset]:visible').count(),0);
+ await page.locator('[data-filter="Classic"]').click();
+ await page.getByRole('button',{name:'Clear filters'}).click();
+ assert.equal(await page.locator('.menu-item:visible').count(),9);
  assert.equal(await page.getByText('QA Snack',{exact:true}).count(),1);
  await page.goto(origin+'events/qa-future/',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('h1').innerText(),'QA Upcoming Event');
@@ -93,6 +102,9 @@ try {
   await layoutPage.goto(origin+'menu/',{waitUntil:'domcontentloaded'});
   assert.equal(await layoutPage.locator('.menu-item:visible').count(),9);
   assert.equal(await layoutPage.locator('.menu-item-text-only:visible').count(),8);
+  const controls=await layoutPage.locator('#menu-filters button:visible').evaluateAll(buttons=>buttons.map(b=>({height:b.getBoundingClientRect().height,font:parseFloat(getComputedStyle(b).fontSize)})));
+  assert.ok(controls.every(b=>b.height>=44&&b.font>=12),'readable category touch controls '+width);
+  if(width<=390){const top=await layoutPage.locator('.menu-item:visible').first().evaluate(e=>e.getBoundingClientRect().top+scrollY);assert.ok(top<780,'first menu item should start in the first 780px at '+width+': '+top);}
   assert.ok(await layoutPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'populated menu must reflow at '+width);
   const bounds=await layoutPage.locator('.menu-item-text-only:visible').evaluateAll(rows=>rows.map(row=>{
    const item=row.getBoundingClientRect(),price=row.querySelector('.menu-item-price').getBoundingClientRect(),info=row.querySelector('.menu-item-info').getBoundingClientRect();
