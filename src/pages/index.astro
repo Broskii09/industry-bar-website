@@ -26,7 +26,6 @@ const demo = menu.source === 'demo';
         <div class="eyebrow light"><span class="eyebrow-line"></span> Downtown Evansville, Indiana</div>
         <h1 id="hero-title">Industry Bar</h1>
         <p class="hero-description">We're a neighborhood bar on the first floor of the McCurdy building.</p>
-        <HoursStatus />
         <div class="actions">
           <a href={urlPath('menu/')} class="button button-ochre">Menu <span aria-hidden="true">↗</span></a>
           <a href={urlPath('visit/')} class="button cinema-button-outline">Hours &amp; directions <span aria-hidden="true">↗</span></a>
@@ -39,6 +38,8 @@ const demo = menu.source === 'demo';
       <div class="cinema-hero-footer"><span>101 SE 1st St</span><a href="#experience">About the bar <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
+
+  <div class="home-hours-strip section-dark"><div class="container home-hours-inner"><HoursStatus /><a class="text-link pale" href={urlPath('visit/')}>Full hours <span aria-hidden="true">↗</span></a></div></div>
 
   <section id="experience" class="intro-band section-dark cinema-intro" aria-labelledby="home-owners-title">
     <div class="container cinema-intro-inner" data-reveal>

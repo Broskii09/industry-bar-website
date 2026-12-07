@@ -19,3 +19,6 @@ Plain text date YYYY-MM-DD and 24-hour HH:mm times (format A,C,D as text to avoi
 
 ## Tests
 Node Central/DST/overnight/overlap boundary checks, strict CSV schema, optional feed/fingerprint parity and backward compatibility. Browser fixture simulates clock changes from a different timezone and tests actual Home/Visit status updates and draft exclusion. Existing CMS, menu, events, seasonal, accessibility, navigation and gallery checks retained. Pages verification checks exact weekly/exception JSON in built/hosted Home and Visit in addition to existing cocktail verifier. Actual holiday publishing remains pending owner data and coordinated activation.
+
+## Layout regression resolution
+Initial hours QA run 47730204513 passed content/holiday fixture tests, but the tablet homepage hero exceeded its compact height budget. Moved the status to a dedicated compact strip immediately below the hero (existing hero, links, address and carousel unchanged); rerun all original layout checks without relaxing the threshold.

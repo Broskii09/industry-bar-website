@@ -5,9 +5,9 @@
 .business-hours-status[data-state] p:before{content:"";width:8px;height:8px;border-radius:50%;background:#a34c18;flex:0 0 8px;align-self:center}
 .business-hours-status[data-state=open] p:before{background:#217544}
 .business-hours-status small{display:block;font-size:.78rem;line-height:1.45;margin-top:4px;color:inherit}
-.cinema-hero .business-hours-status{color:var(--almond)}
-.cinema-hero .business-hours-status[data-state] p:before{background:#f6a960}
-.cinema-hero .business-hours-status[data-state=open] p:before{background:#8ce2a9}
+.home-hours-strip .business-hours-status{color:var(--almond)}
+.home-hours-strip .business-hours-status[data-state] p:before{background:#f6a960}
+.home-hours-strip .business-hours-status[data-state=open] p:before{background:#8ce2a9}
 .hours-exceptions{margin:14px 0 16px;padding:14px 0;border-top:2px solid var(--ochre);border-bottom:1px solid var(--rule)}
 .hours-exceptions h3{font-size:1.15rem;margin:0 0 6px}
 .hours-exceptions p{font-size:.84rem;margin:0 0 8px}
@@ -15,3 +15,9 @@
 .hours-exceptions li{font-size:.9rem;line-height:1.5;padding:8px 0}
 .hours-exceptions li span{display:block;font-size:.85rem;overflow-wrap:anywhere}
 @media(max-width:560px){.business-hours-status{margin-bottom:12px}.business-hours-status p{font-size:.88rem}}
+
+/* Keep the existing hero compact at tablet sizes; status is immediately below it. */
+.home-hours-strip{background:var(--navy-dark);border-top:1px solid #f2e5d733;padding:12px 0}
+.home-hours-inner{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.home-hours-inner .business-hours-status{margin:0;min-width:0;flex:1 1 230px}
+.home-hours-inner .text-link{flex:0 0 auto;min-height:44px}
