@@ -96,9 +96,12 @@ try {
  assert.equal(await scheduled.locator('.menu-item:visible').count(),9);
  assert.equal(await scheduled.locator('[data-menu-collection]:visible').count(),3);
  assert.equal(await scheduled.getByRole('button',{name:'Holiday',exact:true}).isVisible(),false);
+ await scheduled.clock.setFixedTime(new Date('2099-12-02T07:00:00Z'));
+ await scheduled.goto(origin,{waitUntil:'domcontentloaded'});
+ await scheduled.waitForFunction(()=>document.querySelector('[data-hours-status]')?.textContent?.includes('Closes today at 3 AM CT'));
  await scheduled.clock.setFixedTime(new Date('2099-12-02T07:00:00Z')); // 1 AM CT; prior service still open
  await scheduled.goto(origin+'visit/',{waitUntil:'domcontentloaded'});
- await scheduled.locator('[data-hours-status]').getByText(/Open now/).waitFor({state:'visible'});
+ await scheduled.waitForFunction(()=>document.querySelector('[data-hours-status]')?.textContent?.includes('Open now'));
  assert.match(await scheduled.locator('[data-hours-status]').innerText(),/Closes today at 3 AM CT/);
  assert.equal(await scheduled.getByText('QA holiday closure',{exact:true}).isVisible(),true);
  assert.equal(await scheduled.getByText('QA unpublished closure',{exact:true}).count(),0);
