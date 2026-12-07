@@ -23,7 +23,7 @@ try{
    const response=await page.goto(origin+path,{waitUntil:'domcontentloaded'});
    assert.equal(response?.status(),200,label);
    await page.evaluate(async()=>{
-    const images=[...document.images];
+    const images=[...document.images].filter(i=>!i.closest('dialog:not([open])'));
     for(const image of images)image.loading='eager';
     await Promise.allSettled(images.map(i=>i.decode()));
     await document.fonts.ready;
@@ -33,13 +33,31 @@ try{
    await page.screenshot({path:out+'/'+label+'-'+viewport.width+'.png',fullPage:true,animations:'disabled'});
    const metrics=await page.evaluate(()=>{
     const pos=s=>{const e=document.querySelector(s);return e?Math.round(e.getBoundingClientRect().top+scrollY):null};
-    return {height:document.documentElement.scrollHeight,overflow:document.documentElement.scrollWidth-innerWidth,firstCocktail:pos('.menu-item:not([hidden])'),menuToolbar:pos('.menu-toolbar'),heroHeight:Math.round(document.querySelector('main>section')?.getBoundingClientRect().height||0),brokenImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.getAttribute('src')),noindex:document.querySelector('meta[name="robots"]')?.content.includes('noindex'),visibleCocktails:document.querySelectorAll('.menu-item:not([hidden])').length,categoryControls:[...document.querySelectorAll('#menu-filters button:not([hidden])')].map(b=>({label:b.textContent.trim(),height:Math.round(b.getBoundingClientRect().height),fontSize:getComputedStyle(b).fontSize}))};
+    return {height:document.documentElement.scrollHeight,overflow:document.documentElement.scrollWidth-innerWidth,firstCocktail:pos('.menu-item:not([hidden])'),menuToolbar:pos('.menu-toolbar'),heroHeight:Math.round(document.querySelector('main>section')?.getBoundingClientRect().height||0),brokenImages:[...document.images].filter(i=>!i.closest('dialog:not([open])')&&i.complete&&!i.naturalWidth).map(i=>i.getAttribute('src')),noindex:document.querySelector('meta[name="robots"]')?.content.includes('noindex'),visibleCocktails:document.querySelectorAll('.menu-item:not([hidden])').length,categoryControls:[...document.querySelectorAll('#menu-filters button:not([hidden])')].map(b=>({label:b.textContent.trim(),height:Math.round(b.getBoundingClientRect().height),fontSize:getComputedStyle(b).fontSize}))};
    });
    await page.evaluate(axe.source);
    const violations=await page.evaluate(async()=>{const r=await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},iframes:false});return r.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}));});
    const item={page:label,...viewport,...metrics,violations,pageErrors:[...errors]};
    report.pages.push(item);
    if(metrics.overflow>2||metrics.brokenImages.length||!metrics.noindex||violations.length||errors.length)report.errors.push(label+' '+viewport.width+': inspect report');
+   if(label==='gallery'){
+    const tile=page.locator('.gallery-tile').first();
+    await tile.click();
+    const dialog=page.locator('#gallery-dialog');
+    await dialog.waitFor({state:'visible'});
+    const img=dialog.locator('img');
+    await img.evaluate(i=>i.decode());
+    assert.ok(await img.evaluate(i=>i.naturalWidth>0),'opened gallery photo loads');
+    const first=await img.getAttribute('src');
+    await dialog.getByRole('button',{name:'Next photo'}).click();
+    await img.evaluate(i=>i.decode());
+    assert.notEqual(await img.getAttribute('src'),first,'next gallery photo loads');
+    assert.ok(await img.evaluate(i=>i.naturalWidth>0));
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'hidden'});
+    assert.ok(await tile.evaluate(e=>document.activeElement===e),'gallery focus restored');
+    item.galleryInteraction='passed';
+   }
    if(label==='menu'){
     assert.equal(metrics.visibleCocktails,9,'exact first controlled release');
     const names=await page.locator('.menu-item:visible h4').allTextContents();
