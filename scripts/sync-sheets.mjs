@@ -14,7 +14,8 @@ const MAX_ROWS=5000;
 const schemas = {
   Cocktails:{required:['id','name','category','published'],allowed:['id','name','category','ingredients','description','price','image','featured','published','sort_order','available_from','available_until']},
   Food:{required:['id','name','published'],allowed:['id','name','category','description','price','published','sort_order']},
-  Events:{required:['slug','title','description','published'],allowed:['slug','title','description','start_at','end_at','start_local','end_local','image','published']}
+  Events:{required:['slug','title','description','published'],allowed:['slug','title','description','start_at','end_at','start_local','end_local','image','published']},
+  Hours:{required:['date','status','open','close','note','published'],allowed:['date','status','open','close','note','published']}
 };
 const fail = (row, message) => {throw new Error('Row '+row+': '+message);};
 const required = (value,name,row) => normalize(value) || fail(row,'Missing '+name);
@@ -180,6 +181,26 @@ export function mapEvents(rows){
       start_at,end_at,image:imageKey(r.image,n),published:true};
   });
 }
+// A row overrides the service period beginning on its local date, not the previous night's tail.
+export function mapHours(rows){
+ const dates=new Set();
+ return publishedRows(rows,(r,n)=>{
+  const date=availabilityDate(r.date,'date',n);
+  if(!date||date<'2000-01-01'||date>'2099-12-31')fail(n,'Hours date must be YYYY-MM-DD from 2000 through 2099');
+  unique(dates,date,n,'hours date');
+  const status=normalize(r.status).toLowerCase(),open=normalize(r.open),close=normalize(r.close);
+  if(!['closed','custom'].includes(status))fail(n,'Hours status must be closed or custom');
+  if(status==='closed'){
+   if(open||close)fail(n,'Closed service dates must have blank opening and closing times');
+  }else{
+   if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(open)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(close)||open===close)fail(n,'Custom hours require distinct HH:mm opening and closing times');
+   const endDate=close<open?new Date(Date.parse(date+'T00:00:00Z')+86400000).toISOString().slice(0,10):date;
+   localToIso(date+' '+open,n,'open');
+   localToIso(endDate+' '+close,n,'close');
+  }
+  return {date,status,open:open||null,close:close||null,note:text(r.note,'note',n,160),published:true};
+ }).sort((a,b)=>a.date.localeCompare(b.date));
+}
 export function validateCsvUrl(raw,redirect=false){
   let u;try{u=new URL(raw);}catch{throw new Error('Invalid CSV URL');}
   const host=u.hostname;
@@ -214,7 +235,8 @@ async function pull(raw){
 const feeds=[
   ['Cocktails','MENU_CSV_URL','menu.generated.json',mapMenu],
   ['Food','FOOD_CSV_URL','food.generated.json',mapFood],
-  ['Events','EVENTS_CSV_URL','events.generated.json',mapEvents]
+  ['Events','EVENTS_CSV_URL','events.generated.json',mapEvents],
+  ['Hours','HOURS_CSV_URL','hours.generated.json',mapHours]
 ];
 export async function prepareContent(env,loadCsv=pull,{requireMenu=false}={}){
   const production=env.SITE_MODE==='production';
@@ -223,6 +245,7 @@ export async function prepareContent(env,loadCsv=pull,{requireMenu=false}={}){
   const errors=[],prepared=[],snapshotRows={},generatedAt=new Date().toISOString();
   const expected=env.CMS_RELEASE_SNAPSHOT?ibCheckManifest(JSON.parse(env.CMS_RELEASE_SNAPSHOT)):null;
   if(expected&&!env.MENU_CSV_URL)throw Error('Approved release requires a connected cocktail feed');
+  if(expected&&Boolean(expected.Hours)!==Boolean(env.HOURS_CSV_URL))throw Error('Hours snapshot/feed mismatch: complete coordinated Hours activation before submitting releases');
   for(const [kind,key,file,map] of feeds){
     if(!env[key]){
       const value=kind==='Cocktails'?JSON.parse(fs.readFileSync(new URL('../src/data/menu.demo.json',import.meta.url),'utf8')):{source:'none',generatedAt:null,items:[]};

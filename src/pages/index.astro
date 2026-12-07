@@ -4,6 +4,7 @@ import Photo from '../components/Photo.astro';
 import { Picture } from 'astro:assets';
 import ownersPortrait from '../assets/owners-ally-zane.jpg';
 import HeroCarousel from '../components/HeroCarousel.astro';
+import HoursStatus from '../components/HoursStatus.astro';
 import menu from '../data/menu.generated.json';
 import eventsData from '../data/events.generated.json';
 import { urlPath, upcomingEvents, eventDate } from '../lib/site.js';
@@ -25,6 +26,7 @@ const demo = menu.source === 'demo';
         <div class="eyebrow light"><span class="eyebrow-line"></span> Downtown Evansville, Indiana</div>
         <h1 id="hero-title">Industry Bar</h1>
         <p class="hero-description">We're a neighborhood bar on the first floor of the McCurdy building.</p>
+        <HoursStatus />
         <div class="actions">
           <a href={urlPath('menu/')} class="button button-ochre">Menu <span aria-hidden="true">↗</span></a>
           <a href={urlPath('visit/')} class="button cinema-button-outline">Hours &amp; directions <span aria-hidden="true">↗</span></a>

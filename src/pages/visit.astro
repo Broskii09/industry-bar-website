@@ -4,6 +4,10 @@ import { site, directionsUrl } from '../lib/site.js';
 import Photo from '../components/Photo.astro';
 import FacebookLink from '../components/FacebookLink.astro';
 import SocialLink from '../components/SocialLink.astro';
+import HoursStatus from '../components/HoursStatus.astro';
+import overrides from '../data/hours.generated.json';
+import { hoursDateLabel, hoursPeriodLabel, upcomingHoursDate } from '../lib/business-hours.js';
+const notices=overrides.items.filter(item=>item.published);
 const maps = directionsUrl;
 const mapEmbed = 'https://maps.google.com/maps?q=Industry%20Bar%2C%20101%20SE%201st%20St%2C%20Evansville%2C%20IN%2047708&t=&z=16&ie=UTF8&iwloc=&output=embed';
 ---
@@ -16,10 +20,13 @@ const mapEmbed = 'https://maps.google.com/maps?q=Industry%20Bar%2C%20101%20SE%20
     <div class="visit-information" data-reveal>
       <div class="visit-detail"><span>Address</span><strong>{site.address.streetAddress}<br />{site.address.addressLocality}, {site.address.addressRegion} {site.address.postalCode}</strong></div>
       <div class="visit-detail"><span>Hours</span><div class="visit-hours">
+        <HoursStatus />
         <dl class="hours-list">
           {site.hours.map(({day, open, close}) => <div class="hours-list-row"><dt>{day}</dt><dd>{open} – {close}<span class="sr-only"> the following day</span></dd></div>)}
         </dl>
-        <p class="hours-note">Closing times are the following morning. Holiday hours may vary.</p>
+        <p class="hours-note">Regular closing times are the following morning. Holiday hours may vary.</p>
+        {notices.length>0 && <section class="hours-exceptions" data-hours-notices hidden={!notices.some(item=>upcomingHoursDate(item.date))} aria-labelledby="hours-exceptions-title"><h3 id="hours-exceptions-title">Special hours</h3><p>Dates indicate when service begins. The previous evening may continue past midnight.</p><ul>{notices.map(item=><li data-hours-date={item.date} hidden={!upcomingHoursDate(item.date)}><strong>{hoursDateLabel(item.date)}: {hoursPeriodLabel(item)}</strong>{item.note && <span>{item.note}</span>}</li>)}</ul></section>}
+
         <a class="hours-link" href={site.hoursUrl} target="_blank" rel="noopener noreferrer">Check holiday hours on Google Maps <span aria-hidden="true">↗</span></a>
       </div></div>
       {site.parking && <div class="visit-detail"><span>Parking</span><strong>{site.parking}</strong></div>}

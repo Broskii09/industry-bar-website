@@ -6,6 +6,7 @@ function ibWorkbookManifest(ss){
  const rows={};
  for(const kind of Object.keys(IB_RELEASE_FIELDS)){
   const s=ss.getSheetByName(kind);
+  if(!s&&kind==='Hours')continue; // legacy workbook before coordinated Hours activation
   if(!s)throw Error(kind+': missing content tab');
   if(s.getLastRow()>5001||s.getLastColumn()>IB_RELEASE_FIELDS[kind].length)throw Error(kind+': sheet exceeds supported bounds');
   rows[kind]=ibMatrixRows(kind,s.getDataRange().getDisplayValues());

@@ -1,0 +1,9 @@
+---
+import { site } from '../lib/site.js';
+import overrides from '../data/hours.generated.json';
+const config=JSON.stringify({weekly:site.hours,exceptions:overrides.items});
+---
+<div class="business-hours-status" data-hours-config={config}>
+  <p data-hours-status role="status" aria-live="polite">See posted hours for opening and closing times.</p>
+  <small>Based on posted hours · Holiday hours may vary.</small>
+</div>

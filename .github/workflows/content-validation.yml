@@ -34,6 +34,7 @@ jobs:
           MENU_CSV_URL: ${{ secrets.INDUSTRYBAR_COCKTAIL_MENU }}
           EVENTS_CSV_URL: ${{ secrets.EVENTS_CSV_URL }}
           FOOD_CSV_URL: ${{ secrets.FOOD_CSV_URL }}
+          HOURS_CSV_URL: ${{ secrets.HOURS_CSV_URL }}
         run: |
           if [ -n "$CMS_REQUEST_ID" ] || [ -n "$CMS_RELEASE_SNAPSHOT" ]; then
             if ! [[ "$CMS_REQUEST_ID" =~ ^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$ ]] || [ -z "$CMS_RELEASE_SNAPSHOT" ]; then

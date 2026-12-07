@@ -55,7 +55,7 @@ function ibPoll(c,s,a){
  a.runId=run.id;c.props.setProperty(IB_ACTIVE,JSON.stringify(a));
  const url=ibRunUrl(run.id);
  if(run.status!=='completed'){ibStatus(s,a.id,'RUNNING','GitHub workflow '+run.status+'; not yet verified.',url);return;}
- if(run.conclusion==='success')ibFinish(c,s,a,'SUCCESS',a.mode==='publish'?'TEST published and hosted cocktail data verified.':'CSV snapshot validated; no deployment.',url);
+ if(run.conclusion==='success')ibFinish(c,s,a,'SUCCESS',a.mode==='publish'?'TEST published and hosted content verified.':'CSV snapshot validated; no deployment.',url);
  else ibFinish(c,s,a,'FAILED','Workflow concluded '+run.conclusion+'. Check the run: failure before deployment preserves the prior site; a post-deploy verification failure may require recovery.',url);
 }
 function ibProcessRequest(){

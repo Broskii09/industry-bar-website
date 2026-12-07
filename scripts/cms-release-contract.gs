@@ -2,9 +2,10 @@
 const IB_RELEASE_FIELDS={
  Cocktails:['id','name','category','ingredients','description','price','image','featured','published','sort_order','available_from','available_until'],
  Food:['id','name','category','description','price','published','sort_order'],
- Events:['slug','title','description','start_at','end_at','start_local','end_local','image','published']
+ Events:['slug','title','description','start_at','end_at','start_local','end_local','image','published'],
+ Hours:['date','status','open','close','note','published']
 };
-const IB_RELEASE_REQUIRED={Cocktails:['id','name','category','published'],Food:['id','name','published'],Events:['slug','title','description','published']};
+const IB_RELEASE_REQUIRED={Cocktails:['id','name','category','published'],Food:['id','name','published'],Events:['slug','title','description','published'],Hours:['date','status','open','close','note','published']};
 function ibClean(value){return String(value??'').replace(/\r\n?/g,'\n').trim();}
 function ibFlag(value){
  const v=ibClean(value).toLowerCase();
@@ -34,14 +35,16 @@ function ibMatrixRows(kind,matrix){
  });
 }
 function ibManifest(rowsByKind,hash){
- return Object.fromEntries(Object.keys(IB_RELEASE_FIELDS).map(kind=>{
+ return Object.fromEntries(Object.keys(IB_RELEASE_FIELDS).filter(kind=>kind!=='Hours'||Object.prototype.hasOwnProperty.call(rowsByKind,'Hours')).map(kind=>{
   const rows=ibCanonical(kind,rowsByKind[kind]||[]);
   return [kind,{count:rows.length,hash:hash(JSON.stringify(rows))}];
  }));
 }
 function ibCheckManifest(manifest){
- if(!manifest||typeof manifest!=='object'||Array.isArray(manifest)||Object.keys(manifest).length!==3)throw Error('Invalid release snapshot');
- for(const kind of Object.keys(IB_RELEASE_FIELDS)){
+ if(!manifest||typeof manifest!=='object'||Array.isArray(manifest))throw Error('Invalid release snapshot');
+ const kinds=Object.keys(IB_RELEASE_FIELDS).filter(k=>k!=='Hours'||Object.prototype.hasOwnProperty.call(manifest,'Hours'));
+ if(Object.keys(manifest).length!==kinds.length)throw Error('Invalid release snapshot');
+ for(const kind of kinds){
   const v=manifest[kind];
   if(!v||Object.keys(v).length!==2||!Number.isInteger(v.count)||v.count<0||v.count>5000||!(/^[a-f0-9]{64}$/).test(v.hash))throw Error('Invalid release snapshot for '+kind);
  }
@@ -49,5 +52,5 @@ function ibCheckManifest(manifest){
 }
 function ibSameManifest(a,b){
  ibCheckManifest(a);ibCheckManifest(b);
- return Object.keys(IB_RELEASE_FIELDS).every(k=>a[k].count===b[k].count&&a[k].hash===b[k].hash);
+ return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>b[k]&&a[k].count===b[k].count&&a[k].hash===b[k].hash);
 }

@@ -1,4 +1,35 @@
 import { centralDate, isAvailable } from '../lib/cocktail-availability.js';
+import { hoursStatus, hoursMessage, upcomingHoursDate } from '../lib/business-hours.js';
+
+const hoursNodes=[...document.querySelectorAll<HTMLElement>('[data-hours-config]')].flatMap(node=>{
+  try{return [{node,config:JSON.parse(node.dataset.hoursConfig||'')}];}catch{return [];}
+});
+const hoursNotices=document.querySelector<HTMLElement>('[data-hours-notices]');
+function refreshBusinessHours(){
+  const now=new Date();
+  for(const {node,config} of hoursNodes){
+    try{
+      const result=hoursStatus(config.weekly,config.exceptions,now);
+      const text=hoursMessage(result),label=node.querySelector('[data-hours-status]');
+      if(label&&label.textContent!==text)label.textContent=text;
+      node.dataset.state=result.open?'open':'closed';
+    }catch{
+      const label=node.querySelector('[data-hours-status]');
+      if(label)label.textContent='See posted hours for opening and closing times.';
+      delete node.dataset.state;
+    }
+  }
+  if(hoursNotices){
+    for(const notice of hoursNotices.querySelectorAll<HTMLElement>('[data-hours-date]'))notice.hidden=!upcomingHoursDate(notice.dataset.hoursDate||'',now);
+    hoursNotices.hidden=!hoursNotices.querySelector('[data-hours-date]:not([hidden])');
+  }
+}
+if(hoursNodes.length){
+  refreshBusinessHours();
+  window.setInterval(refreshBusinessHours,30000);
+  window.addEventListener('pageshow',refreshBusinessHours);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBusinessHours();});
+}
 
 const navButton = document.querySelector<HTMLButtonElement>('#nav-toggle');
 const nav = document.querySelector<HTMLElement>('#mobile-nav');
